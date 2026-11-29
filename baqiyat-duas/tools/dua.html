@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Amiri"; src: url(fonts/Amiri-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: "Amiri"; src: url(fonts/Amiri-Regular.ttf); font-weight: 400; }
+  @font-face { font-family: "Amiri Quran"; src: url(fonts/AmiriQuran-Regular.ttf); }
+  @font-face { font-family: "Ruqaa"; src: url(fonts/ArefRuqaa-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: "Kufi"; src: url(fonts/ReemKufi.ttf); font-weight: 400 700; }
+  @font-face { font-family: "Readex"; src: url(fonts/ReadexPro.ttf); font-weight: 160 700; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #000; overflow: hidden; }
+  #card { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+          background: radial-gradient(60% 40% at 50% 38%, #1d2a4a 0%, #101a33 45%, #070d1f 100%); color: #f6ecd2; }
+  #glow { position: absolute; left: 190px; top: 260px; width: 700px; height: 900px; border-radius: 50%;
+          background: radial-gradient(closest-side, rgba(226,192,122,.16), rgba(226,192,122,0)); }
+  #stars, .full { position: absolute; inset: 0; }
+  .st { position: absolute; border-radius: 50%; background: #f3d79a; box-shadow: 0 0 6px rgba(243,215,154,.8); }
+  #shade { position: absolute; inset: 0; background: radial-gradient(70% 50% at 50% 62%, rgba(2,4,10,.2), rgba(2,4,10,.85)); opacity: 0; }
+  #frame { position: absolute; left: 54px; top: 54px; right: 54px; bottom: 54px; border: 1.5px solid rgba(226,192,122,.55); border-radius: 26px; }
+  #frame2 { position: absolute; left: 70px; top: 70px; right: 70px; bottom: 70px; border: 1px solid rgba(226,192,122,.18); border-radius: 20px; }
+  .knot { position: absolute; left: 532px; width: 16px; height: 16px; background: #e2c07a; transform: rotate(45deg); }
+  #title { position: absolute; top: 140px; left: 0; right: 0; text-align: center; font-family: "Ruqaa"; font-weight: 700; font-size: 70px; color: #e2c07a; }
+  #rule { position: absolute; top: 262px; left: 330px; width: 420px; height: 2px; background: linear-gradient(90deg, transparent, #e2c07a 25%, #e2c07a 75%, transparent); }
+  #rule i { position: absolute; left: 202px; top: -7px; width: 16px; height: 16px; background: #e2c07a; transform: rotate(45deg); }
+
+  #hook { position: absolute; left: 120px; right: 120px; top: 380px; height: 420px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #hook .h1 { font-family: "Amiri"; font-weight: 700; font-size: 68px; line-height: 1.6; color: #fbf3df; text-wrap: balance; text-shadow: 0 3px 18px rgba(0,0,0,.55); }
+  #hook .h1 em { font-style: normal; color: #e2c07a; }
+  #hook .h2 { margin-top: 22px; font-family: "Amiri"; font-size: 40px; color: #e2c07a; }
+
+  #dua { position: absolute; left: 110px; right: 110px; top: 330px; height: 430px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transform-origin: 50% 0; }
+  #duaText { font-family: "Amiri"; font-weight: 700; line-height: 1.75; color: #fbf3df; text-wrap: balance; text-shadow: 0 3px 18px rgba(0,0,0,.6); }
+  #duaText .w { display: inline-block; white-space: pre; }
+  #duaText.quran { font-family: "Amiri Quran"; font-weight: 400; line-height: 1.85; }
+  #dua.q { height: 480px; top: 320px; }
+  #duaText .q { color: #e2c07a; }
+  #duaSrc { font-family: "Amiri"; font-size: 40px; color: #e2c07a; margin-top: 18px; }
+
+  #scene { position: absolute; left: 0; top: 0; }
+  #cap { position: absolute; left: 110px; right: 110px; top: 1468px; height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .cue { position: absolute; left: 0; right: 0; opacity: 0; }
+  .cue .t { font-family: "Readex"; font-weight: 400; font-size: 40px; line-height: 1.55; color: #f6ecd2; text-wrap: balance; text-shadow: 0 2px 12px rgba(0,0,0,.7); }
+  .cue .t em { font-style: normal; color: #e2c07a; font-family: "Amiri"; font-weight: 700; font-size: 46px; }
+  .cue .s { margin-top: 8px; font-family: "Amiri"; font-size: 32px; color: rgba(226,192,122,.85); }
+  #logo { position: absolute; bottom: 110px; left: 0; right: 0; text-align: center; transform-origin: 50% 100%; }
+  #logo b { display: block; font-family: "Kufi"; font-weight: 600; font-size: 64px; line-height: 1.1;
+            background: linear-gradient(180deg, #f6dca0, #d4a85a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #logo span { display: block; font-family: "Readex"; font-weight: 300; font-size: 22px; color: rgba(226,192,122,.75); direction: ltr; letter-spacing: 1px; margin-top: 4px; }
+  svg text { font-family: "Readex"; }
+</style>
+</head>
+<body>
+<div id="card">
+  <div id="glow"></div>
+  <div id="stars"></div>
+  <div id="shade"></div>
+  <svg id="scene" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs>
+      <radialGradient id="halo"><stop offset="0" stop-color="#ffe7ae" stop-opacity=".9"/><stop offset=".35" stop-color="#e2c07a" stop-opacity=".35"/><stop offset="1" stop-color="#e2c07a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="chipFill" cx=".5" cy=".35"><stop offset="0" stop-color="#2a3a63"/><stop offset="1" stop-color="#0c1430"/></radialGradient>
+      <radialGradient id="smogG"><stop offset="0" stop-color="#05070c" stop-opacity=".95"/><stop offset="1" stop-color="#05070c" stop-opacity="0"/></radialGradient>
+      <linearGradient id="beamG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".55"/><stop offset=".6" stop-color="#e2c07a" stop-opacity=".16"/><stop offset="1" stop-color="#e2c07a" stop-opacity="0"/></linearGradient>
+      <linearGradient id="fireG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffcf73"/><stop offset=".45" stop-color="#e2603a"/><stop offset="1" stop-color="#8a1f1a" stop-opacity="0"/></linearGradient>
+      <radialGradient id="domeG" cx=".5" cy=".9" r=".8"><stop offset="0" stop-color="#e2c07a" stop-opacity=".02"/><stop offset=".8" stop-color="#e2c07a" stop-opacity=".10"/><stop offset="1" stop-color="#ffe2a0" stop-opacity=".22"/></radialGradient>
+      <linearGradient id="roadG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2c07a" stop-opacity=".30"/><stop offset="1" stop-color="#e2c07a" stop-opacity=".04"/></linearGradient>
+      <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+      <filter id="glowF" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <g id="gBack"></g>
+    <g id="gRoad"></g>
+    <g id="gTree"></g>
+    <path id="beam" fill="url(#beamG)"/>
+    <g id="gThreads"></g>
+    <g id="gSmog"></g>
+    <g id="gGround"></g>
+    <g id="gFire"></g>
+    <g id="gFigure"></g>
+    <g id="gDome"></g>
+    <g id="gWind"></g>
+    <g id="gParticles"></g>
+    <g id="gChips"></g>
+  </svg>
+  <div id="frame"></div><div id="frame2"></div>
+  <div class="knot" style="top:46px"></div><div class="knot" style="bottom:46px"></div>
+  <div id="title">دعاء من القرآن</div>
+  <div id="rule"><i></i></div>
+  <div id="hook"><div class="h1"></div><div class="h2"></div></div>
+  <div id="dua"><div id="duaText"></div><div id="duaSrc"></div></div>
+  <div id="cap"></div>
+  <div id="logo"><b>باقيات</b><span>@baqiiyaat</span></div>
+</div>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const GOLD = [226,192,122], GREY = [92,98,112];
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeIO = x => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; };
+const back = x => { x = clamp(x); const c = 1.6; return 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const win = (t,a,b)=>ease((t-a)/(b-a));
+const bell = (t,a,b,c,d)=> Math.min(win(t,a,b), 1 - win(t,c,d));
+const lerp = (a,b,k)=>a+(b-a)*k;
+const mix = (c1,c2,k)=>`rgb(${c1.map((v,i)=>Math.round(lerp(v,c2[i],k))).join(',')})`;
+function rnd(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+const $ = id => document.getElementById(id);
+
+// ---------- line icons (100x100) ----------
+const ICON = {
+  house: 'M18 52 L50 24 L82 52 M28 45 V80 H72 V45 M43 80 V60 H57 V80',
+  family: 'M38 28 m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 M64 36 m-7 0 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M20 80 Q20 50 38 50 Q56 50 56 80 M54 80 Q54 58 64 58 Q78 58 78 80',
+  wheat: 'M50 88 V22 M50 34 Q38 30 34 18 Q46 20 50 34 M50 34 Q62 30 66 18 Q54 20 50 34 M50 50 Q38 46 34 34 Q46 36 50 50 M50 50 Q62 46 66 34 Q54 36 50 50 M50 66 Q38 62 34 50 Q46 52 50 66 M50 66 Q62 62 66 50 Q54 52 50 66',
+  health: 'M50 80 C20 60 16 38 32 30 C42 25 50 32 50 38 C50 32 58 25 68 30 C84 38 80 60 50 80 Z M28 52 H41 L46 43 L53 61 L57 51 H72',
+  book: 'M50 30 Q35 22 18 27 V74 Q35 69 50 77 Q65 69 82 74 V27 Q65 22 50 30 Z M50 30 V77',
+  garden: 'M50 88 V58 M50 70 L38 62 M50 64 L62 56 M50 60 C28 62 20 46 30 37 C28 22 46 16 52 25 C63 16 80 27 73 40 C84 50 72 64 50 60 Z',
+  scale: 'M50 20 V78 M34 80 H66 M22 32 H78 M22 32 L12 56 H32 Z M78 32 L68 56 H88 Z',
+  shield: 'M50 16 L80 27 V50 C80 67 67 79 50 86 C33 79 20 67 20 50 V27 Z M37 50 L47 60 L64 41',
+  lamp: 'M50 12 V24 M36 24 H64 L58 34 Q74 44 67 62 Q61 77 50 79 Q39 77 33 62 Q26 44 42 34 Z M50 68 Q43 60 50 49 Q57 60 50 68',
+  mountain: 'M12 80 L40 34 L54 54 L64 42 L88 80 Z M40 34 L46 46 L36 50',
+  rings: 'M40 60 m-17 0 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 M62 60 m-17 0 a17 17 0 1 0 34 0 a17 17 0 1 0 -34 0 M62 28 L69 36 L62 43 L55 36 Z',
+  staff: 'M58 88 V36 Q58 18 44 18 Q30 18 30 31 Q30 40 38 40',
+  moon: 'M62 18 A34 34 0 1 0 82 62 A27 27 0 1 1 62 18 Z',
+  path: 'M24 88 Q46 62 38 46 Q31 30 46 14 M50 88 Q68 62 60 46 Q53 30 62 14',
+  key: 'M30 50 m-14 0 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0 M44 50 H86 M72 50 V62 M82 50 V60',
+  heart: 'M50 82 C18 60 14 36 32 28 C43 23 50 32 50 38 C50 32 57 23 68 28 C86 36 82 60 50 82 Z',
+  drop: 'M50 14 C38 34 26 48 26 62 A24 24 0 0 0 74 62 C74 48 62 34 50 14 Z M40 64 A10 10 0 0 0 50 74',
+  door: 'M28 86 V30 A22 22 0 0 1 72 30 V86 Z M50 18 V86 M42 56 H44 M56 56 H58',
+  star: 'M50 14 L59 40 L86 40 L64 56 L72 82 L50 66 L28 82 L36 56 L14 40 L41 40 Z',
+  sun: 'M50 50 m-14 0 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0 M50 14 V24 M50 76 V86 M14 50 H24 M76 50 H86 M25 25 L32 32 M68 68 L75 75 M75 25 L68 32 M32 68 L25 75',
+};
+
+let SPEC, chips = {}, threads = {}, stars = [], words = [], cues = [], parts = [], flames = [], smog = [], winds = [], dots = [];
+const HEART = [540, 1268];
+const F = {}; // figure parts
+
+function buildFigure() {
+  const g = $('gFigure');
+  F.halo = el('circle', { cx: 540, cy: 1180, r: 330, fill: 'url(#halo)', opacity: .3 }, g);
+  F.shadow = el('ellipse', { cx: 540, cy: 1402, rx: 220, ry: 20, fill: '#000', opacity: .45, filter: 'url(#soft)' }, g);
+  const st = { fill: '#0b1330', 'stroke-width': 3.2, 'stroke-linejoin': 'round' };
+  F.robe = el('path', { ...st, d: 'M540 1146 C500 1146 470 1156 458 1180 C446 1206 440 1250 428 1290 C412 1340 384 1372 352 1396 Q540 1420 728 1396 C696 1372 668 1340 652 1290 C640 1250 634 1206 622 1180 C610 1156 580 1146 540 1146 Z' }, g);
+  F.fold = el('path', { d: 'M540 1300 V1396 M470 1350 Q540 1372 610 1350', fill: 'none', 'stroke-width': 1.6, opacity: .35 }, g);
+  F.heartGlow = el('circle', { cx: HEART[0], cy: HEART[1], r: 90, fill: 'url(#halo)', opacity: 0 }, g);
+  F.heart = el('path', { d: heartPath(HEART[0], HEART[1], 30), 'stroke-width': 2 }, g);
+  const dg = el('g', {}, g); const r = rnd(7);
+  for (let i = 0; i < 7; i++) { const a = r() * 6.28, d = 4 + r() * 13;
+    dots.push(el('circle', { cx: HEART[0] + Math.cos(a) * d * 1.15, cy: HEART[1] - 4 + Math.sin(a) * d * .8, r: 3.5 + r() * 3.5, fill: '#05070c', stroke: '#2a2f3a', 'stroke-width': 1, opacity: 0 }, dg)); }
+  F.neck = el('path', { ...st, d: 'M526 1118 H554 V1150 H526 Z' }, g);
+  F.head = el('circle', { ...st, cx: 540, cy: 1082, r: 42 }, g);
+  F.cap = el('path', { d: 'M499 1070 Q540 1022 581 1070 Q540 1058 499 1070 Z', 'stroke-width': 2, opacity: .9 }, g);
+  F.armL = [el('path', { fill: 'none', 'stroke-width': 27, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g),
+            el('path', { fill: 'none', stroke: '#0b1330', 'stroke-width': 21, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g)];
+  F.armR = [el('path', { fill: 'none', 'stroke-width': 27, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g),
+            el('path', { fill: 'none', stroke: '#0b1330', 'stroke-width': 21, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g)];
+  F.handL = el('path', { fill: '#0b1330', 'stroke-width': 3 }, g);
+  F.handR = el('path', { fill: '#0b1330', 'stroke-width': 3 }, g);
+}
+function heartPath(x, y, s) { return `M${x} ${y + s * .9} C${x - s * 1.6} ${y - s * .1} ${x - s * 1.05} ${y - s * 1.25} ${x} ${y - s * .5} C${x + s * 1.05} ${y - s * 1.25} ${x + s * 1.6} ${y - s * .1} ${x} ${y + s * .9} Z`; }
+function cup(x, y, side, k) { // a cupped palm, opening upward when k=1
+  const a = lerp(side * 30, side * -8, k) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  const P = (px, py) => `${(x + px * c - py * s).toFixed(1)} ${(y + px * s + py * c).toFixed(1)}`;
+  return `M${P(-30, -8)} Q${P(-28, 16)} ${P(0, 17)} Q${P(26, 16)} ${P(30, -10)} Q${P(4, 2)} ${P(-30, -8)} Z M${P(-14, 4)} Q${P(0, 8)} ${P(16, 2)}`;
+}
+function poseFigure(S) {
+  const k = easeIO(S.arms), dimK = S.dim, col = mix(GOLD, GREY, dimK);
+  [F.robe, F.neck, F.head, F.handL, F.handR].forEach(e => e.setAttribute('stroke', col));
+  F.fold.setAttribute('stroke', col); F.cap.setAttribute('stroke', col); F.cap.setAttribute('fill', col);
+  [F.armL[0], F.armR[0]].forEach(e => e.setAttribute('stroke', col));
+  const breath = Math.sin(S.t * 1.3) * 2.2;
+  $('gFigure').setAttribute('transform', `translate(0 ${breath * .4})`);
+  for (const [side, arm, hand] of [[-1, F.armL, F.handL], [1, F.armR, F.handR]]) {
+    const sx = 540 + side * 74, sy = 1182;
+    const ex = lerp(540 + side * 98, 540 + side * 104, k), ey = lerp(1290, 1262, k);
+    const hx = lerp(540 + side * 70, 540 + side * 46, k), hy = lerp(1364, 1196 + breath, k);
+    const d = `M${sx} ${sy} C${sx + side * 16} ${sy + 40} ${ex} ${ey - 40} ${ex} ${ey} C${ex} ${ey + 14} ${lerp(ex, hx, .5)} ${lerp(ey, hy, .2) + 8 * k} ${hx} ${hy}`;
+    arm.forEach(a => a.setAttribute('d', d));
+    hand.setAttribute('d', cup(hx, hy - 4, side, k));
+  }
+  const hk = S.glow * (1 - dimK * .8);
+  F.heart.setAttribute('fill', mix([255, 226, 160], [70, 64, 58], clamp(dimK * 1.2)));
+  F.heart.setAttribute('stroke', col);
+  F.heart.setAttribute('transform', `translate(${HEART[0]} ${HEART[1]}) scale(${1 + .06 * Math.sin(S.t * 3.2) * hk}) translate(${-HEART[0]} ${-HEART[1]})`);
+  F.heartGlow.setAttribute('opacity', (hk * .95).toFixed(3));
+  F.heartGlow.setAttribute('r', 90 + hk * 60);
+  F.halo.setAttribute('opacity', (.12 + S.halo * .55) * (1 - dimK * .8));
+  dots.forEach((d, i) => { const on = clamp(S.dots * dots.length - i), off = clamp(S.clean * dots.length - (dots.length - 1 - i));
+    d.setAttribute('opacity', (on * (1 - off)).toFixed(3)); });
+  $('gFigure').style.opacity = S.figure;
+}
+
+// ---------- chips & threads ----------
+function buildChip(c) {
+  const g = el('g', { opacity: 0 }, $('gChips'));
+  el('circle', { r: 76, fill: 'url(#halo)', opacity: .45 }, g);
+  el('circle', { r: 60, fill: 'url(#chipFill)', stroke: '#e2c07a', 'stroke-opacity': .75, 'stroke-width': 2 }, g);
+  el('circle', { r: 52, fill: 'none', stroke: '#e2c07a', 'stroke-opacity': .18, 'stroke-width': 1 }, g);
+  el('path', { d: ICON[c.icon], transform: 'translate(-34 -34) scale(.68)', fill: 'none', stroke: '#e2c07a', 'stroke-width': 4.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+  const tx = el('text', { y: 104, 'text-anchor': 'middle', 'font-size': 31, 'font-weight': 500, fill: '#f6ecd2' }, g); tx.textContent = c.label;
+  chips[c.id] = { g, c };
+  const from = c.from || HEART, mx = (from[0] + c.x) / 2 + (c.x < 540 ? -40 : 40), my = Math.min(from[1], c.y) - 60;
+  const p = el('path', { d: `M${from[0]} ${from[1]} Q${mx} ${my} ${c.x} ${c.y}`, fill: 'none', stroke: '#e2c07a', 'stroke-width': 1.6, 'stroke-opacity': .45, pathLength: 1, 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1 }, $('gThreads'));
+  const balls = [0, 1, 2].map(() => el('circle', { r: 4.5, fill: '#ffe2a0', filter: 'url(#glowF)', opacity: 0 }, $('gThreads')));
+  threads[c.id] = { p, balls, len: 0 };
+}
+function poseChips(S, t) {
+  for (const id in chips) {
+    const { g, c } = chips[id], k = S.chips[id] || 0, th = threads[id];
+    const sc = back(k) * (k > 0 ? 1 : 0), bob = Math.sin(t * 1.4 + c.x * .01) * 6;
+    g.setAttribute('transform', `translate(${c.x} ${c.y + bob}) scale(${Math.max(sc, .001)})`);
+    g.setAttribute('opacity', clamp(k * 2).toFixed(3));
+    const tk = S.threads[id] ?? k;
+    th.p.setAttribute('stroke-dashoffset', (1 - ease(tk * 1.4)).toFixed(3));
+    th.p.setAttribute('opacity', clamp(tk * 3).toFixed(3));
+    if (!th.len) th.len = th.p.getTotalLength();
+    th.balls.forEach((b, i) => { const u = ((t * .45 + i / 3) % 1);
+      const pt = th.p.getPointAtLength(u * th.len); b.setAttribute('cx', pt.x); b.setAttribute('cy', pt.y + (u > .9 ? bob * (u - .9) * 10 : 0));
+      b.setAttribute('opacity', (clamp(tk * 2 - 1) * Math.sin(u * Math.PI) * .9).toFixed(3)); });
+  }
+}
+
+// ---------- fx ----------
+function buildFx() {
+  const r = rnd(99);
+  for (let i = 0; i < 46; i++) parts.push({ e: el('circle', { r: 1.6 + r() * 3, fill: '#ffe2a0', opacity: 0 }, $('gParticles')), x: r(), o: r(), sp: .35 + r() * .5, sw: r() * 6.28 });
+  for (let i = 0; i < 15; i++) { const x = 150 + i * 56 + (r() - .5) * 20, h = 90 + r() * 120 + (Math.abs(x - 540) < 200 ? 0 : 50);
+    flames.push({ e: el('path', { fill: 'url(#fireG)', opacity: 0 }, $('gFire')), x, h, w: 26 + r() * 20, ph: r() * 6.28 }); }
+  F.dome = el('path', { d: 'M282 1412 C282 1110 400 950 540 950 C680 950 798 1110 798 1412', fill: 'url(#domeG)', stroke: '#ffe2a0', 'stroke-width': 3, pathLength: 1, 'stroke-dasharray': '1 1', opacity: 0 }, $('gDome'));
+  F.dome2 = el('path', { d: 'M262 1412 C262 1090 390 925 540 925 C690 925 818 1090 818 1412', fill: 'none', stroke: '#e2c07a', 'stroke-width': 1.2, 'stroke-opacity': .5, pathLength: 1, 'stroke-dasharray': '1 1', opacity: 0 }, $('gDome'));
+  for (let i = 0; i < 9; i++) smog.push({ e: el('circle', { r: 120 + r() * 120, fill: 'url(#smogG)', opacity: 0 }, $('gSmog')), x: 260 + r() * 560, y: 880 + r() * 520, ph: r() * 6.28 });
+  for (let i = 0; i < 14; i++) winds.push({ e: el('path', { fill: 'none', stroke: '#c9d3ea', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: 0 }, $('gWind')), y: 930 + r() * 420, o: r(), len: 90 + r() * 160, sp: .7 + r() * .6 });
+  F.ground = el('ellipse', { cx: 540, cy: 1404, rx: 250, ry: 26, fill: 'none', stroke: '#ffe2a0', 'stroke-width': 3, opacity: 0 }, $('gGround'));
+  F.ground2 = el('ellipse', { cx: 540, cy: 1404, rx: 250, ry: 26, fill: '#e2c07a', opacity: 0, filter: 'url(#soft)' }, $('gGround'));
+  F.rings = [0, 1, 2].map(() => el('ellipse', { cx: 540, cy: 1404, fill: 'none', stroke: '#e2c07a', 'stroke-width': 1.5, opacity: 0 }, $('gGround')));
+  // tree + well (story scenes)
+  const tg = $('gTree'); F.tree = el('g', { opacity: 0 }, tg);
+  el('path', { d: 'M232 1404 C226 1300 250 1180 236 1080 M236 1150 C270 1100 300 1060 360 1040 M238 1120 C200 1080 180 1050 150 1030', fill: 'none', stroke: '#e2c07a', 'stroke-width': 7, 'stroke-linecap': 'round' }, F.tree);
+  el('path', { d: 'M110 1010 C70 950 110 880 170 880 C180 810 270 790 310 840 C360 790 460 810 460 880 C520 890 530 960 490 1000 C500 1050 430 1080 380 1060 C340 1100 260 1100 230 1060 C170 1090 100 1060 110 1010 Z', fill: 'rgba(226,192,122,.07)', stroke: '#e2c07a', 'stroke-width': 3 }, F.tree);
+  F.well = el('g', { opacity: 0 }, tg);
+  el('path', { d: 'M800 1330 V1396 Q860 1412 920 1396 V1330 M800 1330 Q860 1346 920 1330 Q860 1314 800 1330 Z M812 1330 V1250 M908 1330 V1250 M800 1250 H920 M860 1250 V1290', fill: 'rgba(11,19,48,.9)', stroke: '#e2c07a', 'stroke-width': 3, 'stroke-linejoin': 'round' }, F.well);
+  // road to a lit garden (knowledge)
+  const rg = $('gRoad'); F.road = el('g', { opacity: 0 }, rg);
+  F.roadFill = el('path', { d: 'M380 1410 C430 1180 500 900 528 760 L552 760 C580 900 650 1180 700 1410 Z', fill: 'url(#roadG)' }, F.road);
+  F.roadL = el('path', { d: 'M380 1410 C430 1180 500 900 528 760', fill: 'none', stroke: '#e2c07a', 'stroke-width': 2.4, pathLength: 1, 'stroke-dasharray': '1 1' }, F.road);
+  F.roadR = el('path', { d: 'M700 1410 C650 1180 580 900 552 760', fill: 'none', stroke: '#e2c07a', 'stroke-width': 2.4, pathLength: 1, 'stroke-dasharray': '1 1' }, F.road);
+  F.goal = el('g', { opacity: 0, transform: 'translate(540 712)' }, rg);
+  el('circle', { r: 150, fill: 'url(#halo)', opacity: .8 }, F.goal);
+  el('path', { d: 'M-70 46 V-10 C-70 -60 -36 -84 0 -96 C36 -84 70 -60 70 -10 V46', fill: 'rgba(11,19,48,.75)', stroke: '#ffe2a0', 'stroke-width': 3 }, F.goal);
+  el('path', { d: ICON.garden, transform: 'translate(-38 -50) scale(.76)', fill: 'none', stroke: '#ffe2a0', 'stroke-width': 4.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, F.goal);
+}
+function poseFx(S, t) {
+  // beam from the hands up
+  const b = S.beam, top = 300;
+  $('beam').setAttribute('d', `M${540 - 26} 1185 L${540 - 150} ${top} L${540 + 150} ${top} L${540 + 26} 1185 Z`);
+  $('beam').setAttribute('opacity', (b * (.85 + .15 * Math.sin(t * 2.4))).toFixed(3));
+  parts.forEach(p => { const dir = S.up > S.down ? 1 : -1, k = Math.max(S.up, S.down);
+    let u = (t * p.sp * .5 + p.o) % 1; if (dir < 0) u = 1 - u;
+    const y = lerp(1180, 330, u), spread = dir > 0 ? lerp(30, 150, u) : lerp(260, 380, 1 - u) * .9;
+    p.e.setAttribute('cx', 540 + (p.x - .5) * 2 * spread + Math.sin(t * 2 + p.sw) * 8);
+    p.e.setAttribute('cy', y); p.e.setAttribute('opacity', (k * Math.sin(u * Math.PI) * .95).toFixed(3)); });
+  // fire and shield
+  flames.forEach(f => { const k = S.fire * (1 - S.dome * .85), h = f.h * k * (1 + .18 * Math.sin(t * 7 + f.ph)), w = f.w * (.6 + .4 * k), x = f.x + Math.sin(t * 3 + f.ph) * 6, y = 1424;
+    f.e.setAttribute('d', `M${x - w} ${y} C${x - w} ${y - h * .45} ${x - w * .25} ${y - h * .6} ${x + Math.sin(t * 5 + f.ph) * 10} ${y - h} C${x + w * .25} ${y - h * .6} ${x + w} ${y - h * .45} ${x + w} ${y} Z`);
+    f.e.setAttribute('opacity', (k * .8).toFixed(3)); });
+  [F.dome, F.dome2].forEach((d, i) => { d.setAttribute('opacity', clamp(S.dome * 3).toFixed(3)); d.setAttribute('stroke-dashoffset', (1 - ease(S.dome * 1.2 - i * .1)).toFixed(3)); });
+  F.dome.setAttribute('stroke-opacity', (.65 + .35 * Math.sin(t * 2.2)).toFixed(3));
+  smog.forEach(s => { s.e.setAttribute('cx', s.x + Math.sin(t * .4 + s.ph) * 40); s.e.setAttribute('cy', s.y + Math.cos(t * .3 + s.ph) * 26); s.e.setAttribute('opacity', (S.smog * .85).toFixed(3)); });
+  $('shade').style.opacity = S.shade;
+  winds.forEach(w => { const u = (t * w.sp * .6 + w.o) % 1, x = lerp(1100, -200, u), y = w.y + Math.sin(u * 9) * 10;
+    w.e.setAttribute('d', `M${x} ${y} q${w.len * .5} -14 ${w.len} 0`); w.e.setAttribute('opacity', (S.wind * Math.sin(u * Math.PI) * .55).toFixed(3)); });
+  const gk = S.ground; F.ground.setAttribute('opacity', (gk * .9).toFixed(3)); F.ground2.setAttribute('opacity', (gk * .35).toFixed(3));
+  F.rings.forEach((r, i) => { const u = (t * .5 + i / 3) % 1; r.setAttribute('rx', 250 + u * 160); r.setAttribute('ry', 26 + u * 16); r.setAttribute('opacity', (gk * (1 - u) * .7).toFixed(3)); });
+  F.tree.setAttribute('opacity', S.tree); F.well.setAttribute('opacity', S.well);
+  F.road.setAttribute('opacity', clamp(S.road * 3)); [F.roadL, F.roadR].forEach(p => p.setAttribute('stroke-dashoffset', 1 - ease(S.road)));
+  F.roadFill.setAttribute('opacity', S.road);
+  F.goal.setAttribute('opacity', S.goal); F.goal.setAttribute('transform', `translate(540 ${712 + (1 - S.goal) * 30}) scale(${.85 + .15 * S.goal})`);
+}
+
+// ---------- setup ----------
+window.setup = async (spec, seed = 1) => {
+  SPEC = spec;
+  const S0 = $('stars'), r = rnd(seed * 131 + 17);
+  for (let i = 0; i < 70; i++) { const e = document.createElement('div'); e.className = 'st'; const s = 1.5 + r() * 3.5;
+    Object.assign(e.style, { width: s + 'px', height: s + 'px', left: (80 + r() * 920) + 'px', top: (80 + r() * 1760) + 'px' });
+    S0.appendChild(e); stars.push({ e, ph: r() * 6.28, sp: .6 + r() * 1.6, v: 4 + r() * 10 }); }
+  buildFx(); buildFigure();
+  (spec.chips || []).forEach(buildChip);
+  document.querySelector('#hook .h1').innerHTML = spec.hook.text;
+  document.querySelector('#hook .h2').textContent = spec.hook.sub || '';
+  const tx = $('duaText'); let gi = 0;
+  tx.innerHTML = spec.dua.words.map((w, i) => {
+    if (w === '|') { gi++; return null; }
+    return { w, g: gi };
+  }).filter(Boolean).map((o, i, a) => `<span class="w" data-g="${o.g}">${i === 0 ? '<span class="q">﴿</span>' : ''}${o.w}${i === a.length - 1 ? '<span class="q">﴾</span>' : ''}</span>`).join(' ');
+  words = [...tx.querySelectorAll('.w')];
+  $('duaSrc').textContent = spec.dua.source;
+  const cap = $('cap');
+  cues = spec.cues.map(c => { const d = document.createElement('div'); d.className = 'cue';
+    d.innerHTML = `<div class="t">${c.text}</div>${c.src ? `<div class="s">${c.src}</div>` : ''}`; cap.appendChild(d); return { ...c, d }; });
+  await document.fonts.ready;
+  if (spec.dua.quran) { tx.classList.add('quran'); $('dua').classList.add('q'); }
+  const box = $('dua'); let fs = spec.dua.size || 74; tx.style.fontSize = fs + 'px';
+  while (fs > 34 && tx.offsetHeight + 80 > box.clientHeight) { fs -= 2; tx.style.fontSize = fs + 'px'; }
+  const hk = document.querySelector('#hook .h1'); let hs = 68;
+  while (hs > 44 && $('hook').scrollHeight > $('hook').clientHeight) { hs -= 2; hk.style.fontSize = hs + 'px'; }
+};
+
+window.setT = t => {
+  const S = { t, arms: 0, glow: .45, halo: 0, dim: 0, dots: 0, clean: 0, beam: 0, up: 0, down: 0, chips: {}, threads: {}, fire: 0, dome: 0, smog: 0, shade: 0, wind: 0, ground: 0,
+              tree: 0, well: 0, road: 0, goal: 0, figure: 1, hook: 0, dua: 0, duaSmall: 0, hl: -1, hlK: 0, end: 0, starsK: 1 };
+  SPEC.run(t, S, { win: (a, b) => win(t, a, b), bell: (a, b, c, d) => bell(t, a, b, c, d) });
+  // chrome
+  const intro = win(t, 0, 1.2);
+  stars.forEach(s => { s.e.style.opacity = (.2 + .6 * (0.5 + 0.5 * Math.sin(t * s.sp + s.ph))) * win(t, 0, 1.5) * S.starsK; s.e.style.transform = `translateY(${-t * s.v}px)`; });
+  $('frame').style.opacity = intro; $('frame2').style.opacity = win(t, .2, 1.4);
+  document.querySelectorAll('.knot').forEach(k => k.style.opacity = intro);
+  const tk = win(t, .3, 1.3); $('title').style.opacity = tk; $('title').style.transform = `translateY(${(1 - tk) * 16}px)`;
+  $('rule').style.opacity = win(t, .7, 1.6);
+  $('glow').style.opacity = (0.75 + 0.25 * Math.sin(t * 0.6)) * (1 - S.shade * .7);
+  const lk = win(t, .5, 1.5); $('logo').style.opacity = lk; $('logo').style.transform = `translateY(${(1 - lk) * 12}px) scale(${1 + S.end * .35})`;
+  // hook
+  const h = $('hook'); h.style.opacity = S.hook; h.style.transform = `translateY(${(1 - S.hook) * 18}px)`;
+  // dua: words reveal from duaAt
+  const d = $('dua'); d.style.opacity = S.dua;
+  const sm = easeIO(S.duaSmall); d.style.transform = `translateY(${-sm * 10}px) scale(${1 - sm * .3})`;
+  const w0 = SPEC.dua.at, per = SPEC.dua.per || Math.min(.42, 4.2 / words.length);
+  words.forEach((w, i) => { const k = win(t, w0 + i * per, w0 + i * per + .8), g = +w.dataset.g;
+    const lit = S.hl < 0 ? 1 : (g === S.hl ? 1 : 1 - .72 * S.hlK);
+    w.style.opacity = k * lit; w.style.transform = `translateY(${(1 - k) * 14}px)`; w.style.filter = k < 1 ? `blur(${(1 - k) * 5}px)` : '';
+    const on = g === S.hl && S.hlK > 0; w.style.color = on ? mix([251, 243, 223], [240, 204, 128], S.hlK) : '';
+    w.style.textShadow = on ? `0 0 ${28 * S.hlK}px rgba(240,204,128,${.55 * S.hlK}), 0 3px 18px rgba(0,0,0,.6)` : ''; });
+  const srcK = win(t, w0 + words.length * per + .3, w0 + words.length * per + 1.2); $('duaSrc').style.opacity = srcK * (1 - sm * .3);
+  // captions
+  cues.forEach(c => { const k = bell(t, c.a, c.a + .45, c.b - .35, c.b); c.d.style.opacity = k; c.d.style.transform = `translateY(${(1 - k) * 12}px)`; });
+  poseFx(S, t); poseFigure(S); poseChips(S, t);
+};
+</script>
+</body>
+</html>
