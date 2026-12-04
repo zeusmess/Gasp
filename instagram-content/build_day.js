@@ -17,6 +17,8 @@ const path = require('path');
 const adhan = require('adhan');
 const { AYAT, FRIDAY, ADHKAR, QDUAS, HADITH } = require('./plan-data');
 const { verse, surahName, BASMALA, forFont } = require('./lib-quran');
+const BG = require('./bg');
+const fileUrl = f => 'file://' + f;
 
 const START = '2026-11-05', END = '2026-12-31';
 const TZ = 'Africa/Cairo';
@@ -157,6 +159,8 @@ async function buildReel(page, plan, post, base, cache) {
   segs[0].start = 0;
   segs[segs.length - 1].end = t + OUTRO;
   const T = t + OUTRO;
+  const bgf = BG.frames(post.bg, 1080, 1920);
+  await page.evaluate(s => window.setBg(s), fileUrl(bgf.at(0)));
   await page.evaluate(([p, d, sg]) => window.setupSegments(p, d, sg), [{ theme: post.theme, pill: post.pill, font: 'quran' }, plan.label, segs]);
 
   const args = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-'];
@@ -171,7 +175,7 @@ async function buildReel(page, plan, post, base, cache) {
     '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', base + '.mp4');
   const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = 0, n = Math.ceil(T * FPS); f < n; f++) {
-    await page.evaluate(x => window.setSegT(x), f / FPS);
+    await page.evaluate(([s, x]) => window.setBg(s).then(() => window.setSegT(x)), [fileUrl(bgf.at(f / FPS)), f / FPS]);
     const buf = await page.screenshot({ type: 'jpeg', quality: 92 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
   }
@@ -208,6 +212,7 @@ async function buildImage(page, plan, post, base) {
       '', pick(CTAS, n), '', isDua ? TAGS.qdua : TAGS.ayah].join('\n');
     title = isDua ? 'دعاء من القرآن' : 'آية اليوم';
   }
+  await page.evaluate(s => window.setBg(s), fileUrl(BG.still(post.bg, 1080, post.kind === 'story' ? 1920 : 1350)));
   await page.evaluate(([p, d, v]) => window.setup(p, d, v), [{ theme: post.theme, pill: post.pill, prayer: '', ...card }, plan.label, post.kind === 'story']);
   await page.evaluate(() => window.setT(99, 99));
   await page.screenshot({ path: base + '.png' });
@@ -218,16 +223,23 @@ async function buildImage(page, plan, post, base) {
 // TikTok version of a feed image: the vertical design, gently moving, with a recitation underneath
 async function buildPhotoVideo(page, plan, post, base, cache, card, caption) {
   if (post.type === 'hadith' && fs.existsSync(voiceoverPath(plan.date))) return buildVoiceVideo(page, plan, post, base, card, caption);
-  const [s, a] = post.bgAyah, rc = post.reciter;
+  const [s, a] = post.bgAyah;
   const file = `${pad3(s)}${pad3(a)}.mp3`;
-  const local = path.join(cache, rc.dir); fs.mkdirSync(local, { recursive: true });
-  let audioPath = path.join(local, file);
-  if (!(fs.existsSync(audioPath) && fs.statSync(audioPath).size > 1000)) {
-    try { execFileSync('curl', ['-sSf', '--max-time', '60', '--retry', '3', '-o', audioPath, AUDIO_URL(file, rc.dir)]); }
-    catch (e) { console.warn('audio unavailable', rc.dir, file); audioPath = null; }
+  // the day's reciter; if his recording of this ayah is missing, the next Egyptian reciter in the list
+  let rc = post.reciter, audioPath = null;
+  for (let k = 0, i0 = RECITERS.indexOf(post.reciter); k < RECITERS.length && !audioPath; k++) {
+    rc = RECITERS[(i0 + k) % RECITERS.length];
+    const local = path.join(cache, rc.dir); fs.mkdirSync(local, { recursive: true });
+    const f = path.join(local, file);
+    if (fs.existsSync(f) && fs.statSync(f).size > 1000) { audioPath = f; break; }
+    try { execFileSync('curl', ['-sSf', '--max-time', '60', '--retry', '3', '-o', f, AUDIO_URL(file, rc.dir)], { stdio: 'ignore' }); audioPath = f; }
+    catch (e) { fs.rmSync(f, { force: true }); console.warn('audio unavailable', rc.dir, file); }
   }
+  if (!audioPath) rc = post.reciter;
   const T = Math.max(8, (audioPath ? duration(audioPath) : 8) + 1.5);
   await page.setViewportSize({ width: 1080, height: 1920 });
+  const bgf = BG.frames(post.bg, 1080, 1920);
+  await page.evaluate(s => window.setBg(s), fileUrl(bgf.at(0)));
   await page.evaluate(([p, d]) => window.setup(p, d, true), [{ theme: post.theme, pill: post.pill, prayer: '', ...card }, plan.label]);
   const args = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-'];
   if (audioPath) args.push('-i', audioPath, '-filter_complex', `[1:a]aresample=44100,adelay=400:all=1,apad,afade=t=out:st=${(T - 1).toFixed(2)}:d=1[a]`, '-map', '0:v', '-map', '[a]');
@@ -235,7 +247,7 @@ async function buildPhotoVideo(page, plan, post, base, cache, card, caption) {
   args.push('-t', T.toFixed(2), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'medium', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', base + '-tiktok.mp4');
   const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = 0, n = Math.ceil(T * FPS); f < n; f++) {
-    await page.evaluate(x => window.setT(x + 10, 1e9), f / FPS);   // text fully shown, background drifts
+    await page.evaluate(([s, x]) => window.setBg(s).then(() => window.setT(x + 10, 1e9)), [fileUrl(bgf.at(f / FPS)), f / FPS]);   // text fully shown, background moves
     const buf = await page.screenshot({ type: 'jpeg', quality: 92 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
   }
@@ -257,6 +269,8 @@ const voiceoverPath = date => path.join(__dirname, 'cache', 'voiceover', `${date
 async function buildVoiceVideo(page, plan, post, base, card, caption) {
   const vo = voiceoverPath(plan.date), D0 = 0.9, T = duration(vo) + D0 + 2.2;
   await page.setViewportSize({ width: 1080, height: 1920 });
+  const bgf = BG.frames(post.bg, 1080, 1920);
+  await page.evaluate(s => window.setBg(s), fileUrl(bgf.at(0)));
   await page.evaluate(([p, d]) => window.setup(p, d, true), [{ theme: post.theme, pill: post.pill, prayer: '', ...card }, plan.label]);
   const args = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-i', vo,
     '-f', 'lavfi', '-i', `anoisesrc=color=brown:amplitude=0.6:r=44100:d=${T.toFixed(2)}`,
@@ -267,7 +281,7 @@ async function buildVoiceVideo(page, plan, post, base, card, caption) {
     '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', base + '-tiktok.mp4'];
   const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = 0, n = Math.ceil(T * FPS); f < n; f++) {
-    await page.evaluate(x => window.setT(x, 1e9), f / FPS);   // arch draws in, words appear one by one
+    await page.evaluate(([s, x]) => window.setBg(s).then(() => window.setT(x, 1e9)), [fileUrl(bgf.at(f / FPS)), f / FPS]);   // arch draws in, words appear one by one
     const buf = await page.screenshot({ type: 'jpeg', quality: 92 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
   }
@@ -299,6 +313,7 @@ async function main() {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
   await page.goto('file://' + path.join(__dirname, 'template.html'));
   const done = [];
+  plan.posts.forEach((p, i) => { p.bg = BG.pickBg(p.theme, plan.idx * 3 + i); });
   for (const post of plan.posts) {
     if (only && !only.includes(post.id)) continue;
     const base = path.join(outDir, `${post.time.replace(':', '')}-${post.id}`);
@@ -307,10 +322,11 @@ async function main() {
     if (post.kind === 'dual') { const v = await buildPhotoVideo(page, plan, post, base, cache, r.card, r.caption); r = { ...r, ...v }; fs.writeFileSync(base + '-tiktok.txt', v.tiktokCaption + '\n'); }
     delete r.card;
     fs.writeFileSync(base + '.txt', r.caption + '\n');
-    done.push({ id: post.id, kind: post.kind, time: post.time, ...r });
-    console.log(`${post.time} ${post.id}${post.kind === 'video' ? `  ${post.ayah.slice(0, 3).join(':')}  ${r.seconds}s  audio=${r.audio}` : ''}${post.kind === 'dual' ? `  tiktok ${r.bgAyah} ${r.reciter} ${r.seconds}s audio=${r.audio}` : ''}`);
+    done.push({ id: post.id, kind: post.kind, time: post.time, background: `mixkit ${post.bg}`, ...r });
+    console.log(`${post.time} ${post.id}${post.kind === 'video' ? `  ${post.ayah.slice(0, 3).join(':')}  ${r.seconds}s  audio=${r.audio}` : ''}  bg=${post.bg}${post.kind === 'dual' ? `  tiktok ${r.bgAyah} ${r.reciter} ${r.seconds}s audio=${r.audio}` : ''}`);
   }
   await browser.close();
+  BG.cleanup();
   // merge with posts already built for this date (when --only is used)
   const pj = path.join(outDir, 'posts.json');
   let prev = []; try { prev = JSON.parse(fs.readFileSync(pj, 'utf8')).posts.filter(p => p.version === 2); } catch {}

@@ -61,10 +61,27 @@
   .dots i.on { background: var(--acc); opacity: 1; width: 40px; }
 
   .spark { position: absolute; border-radius: 50%; background: var(--acc); }
+  /* real moving background (nature video frames) under the same glass */
+  #bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  #tint { position: absolute; inset: 0; display: none; }
+  .photo #bgimg, .photo #tint { display: block; }
+  .photo #blobs { display: none; }
+  .photo #geo { opacity: .07; }
+  .photo #grain { opacity: .05; }
+  .photo #tint { background: linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.12) 30%, rgba(0,0,0,.18) 70%, rgba(0,0,0,.55) 100%); }
+  .photo.fajr    { --ink:#fffaf2; --g1:rgba(255,255,255,.24); --g2:rgba(16,26,70,.30); }
+  .photo.maghrib { --ink:#fff4ea; --g1:rgba(255,255,255,.22); --g2:rgba(36,19,62,.32); }
+  .photo.isha    { --ink:#f5eedd; --g1:rgba(255,255,255,.18); --g2:rgba(6,11,28,.40); }
+  .photo.dhuhr   { --ink:#fbfff9; --acc:#bff0cf; --soft:rgba(251,255,249,.82); --g1:rgba(255,255,255,.24); --g2:rgba(10,40,28,.34);
+                   --line:rgba(191,240,207,.55); --chip:rgba(255,255,255,.16); --shadow:rgba(0,20,10,.55); --base:#0f2a1e; }
+  .photo.asr     { --ink:#fff8f0; --acc:#ffd29a; --soft:rgba(255,248,240,.82); --g1:rgba(255,255,255,.24); --g2:rgba(50,22,8,.34);
+                   --line:rgba(255,210,154,.55); --chip:rgba(255,255,255,.16); --shadow:rgba(30,10,0,.55); --base:#3a1d0c; }
+  .photo.dhuhr #text, .photo.asr #text { text-shadow: 0 2px 14px var(--shadow); }
 </style>
 </head>
 <body>
 <div id="card">
+  <img id="bgimg" alt=""><div id="tint"></div>
   <div id="blobs" class="layer"></div>
   <div id="sparks" class="layer"></div>
   <svg id="grain" class="layer"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
@@ -105,10 +122,19 @@ function archD(x, y, w, h) {
          `C${x + r*1.45} ${y + r*0.18} ${x + w} ${sh - r*0.62} ${x + w} ${sh} V${y+h} Z`;
 }
 
+
+// background: a frame of a nature video (null = the original colour blobs)
+let BG = null;
+window.setBg = async (src) => {
+  const card = document.getElementById('card'), img = document.getElementById('bgimg');
+  BG = src; card.classList.toggle('photo', !!src);
+  if (!src) return;
+  if (img.getAttribute('src') !== src) { img.src = src; try { await img.decode(); } catch (e) {} }
+};
 window.setup = async (post, day, vertical) => {
   P = post; W = 1080; H = vertical ? 1920 : 1350;
   const card = document.getElementById('card');
-  card.className = post.theme;
+  card.className = post.theme + (BG ? ' photo' : '');
   card.style.setProperty('--w', W + 'px'); card.style.setProperty('--h', H + 'px');
 
   const aw = 840, ax = (W - aw) / 2;

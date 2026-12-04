@@ -31,6 +31,9 @@ Each day Instagram and TikTok get the same posts at the same times; only the pra
    Exit code 4 means the series has not started yet, exit code 3 means it is over (after 2026-12-31): report that and stop.
    Note in the report any line saying `audio unavailable` (the Reel was rendered silent,
    usually because `everyayah.com` is not in the environment's allowed network domains).
+   Backgrounds are moving nature/mosque clips from Mixkit (`bg.js`, downloaded from `assets.mixkit.co` into `cache/`).
+   If a clip cannot be downloaded the build stops: check that `assets.mixkit.co` is allowed in the environment.
+   TikTok recitations rotate Egyptian reciters only; a missing ayah falls back to the next reciter.
 5. **Push.** `git add instagram-content/out/$D && git commit -m "Daily posts for $D"` and
    `git push origin claude/instagram-post-scheduling-lh0001`. Take the commit SHA.
 6. **Schedule.** `node payloads.js $D <sha>` prints one entry per post that is still in the future.
