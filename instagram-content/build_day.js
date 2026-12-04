@@ -18,7 +18,7 @@ const adhan = require('adhan');
 const { AYAT, FRIDAY, ADHKAR, QDUAS, HADITH } = require('./plan-data');
 const { verse, surahName, BASMALA, forFont } = require('./lib-quran');
 const BG = require('./bg');
-const fileUrl = f => 'file://' + f;
+const fileUrl = f => f ? 'file://' + f : null;   // null: no clip, the colour background is used
 
 const START = '2026-11-05', END = '2026-12-31';
 const TZ = 'Africa/Cairo';

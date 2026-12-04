@@ -33,6 +33,10 @@ const vf = (w, h) => `setpts=PTS/0.85,scale=${w}:${h}:force_original_aspect_rati
 
 // frames for a video: returns { at(t) -> file path }
 function frames(id, w, h, maxSec = 20) {
+  try { return framesOrThrow(id, w, h, maxSec); }
+  catch (e) { console.warn('background unavailable', id, e.message.split('\n')[0]); return { n: 0, at: () => null }; }
+}
+function framesOrThrow(id, w, h, maxSec) {
   const dir = path.join(CACHE, 'bgframes', `${id}-${w}x${h}`);
   if (!fs.existsSync(path.join(dir, 'done'))) {
     fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
@@ -49,6 +53,10 @@ function frames(id, w, h, maxSec = 20) {
 
 // one still frame for an image post
 function still(id, w, h, sec = 3) {
+  try { return stillOrThrow(id, w, h, sec); }
+  catch (e) { console.warn('background unavailable', id, e.message.split('\n')[0]); return null; }
+}
+function stillOrThrow(id, w, h, sec) {
   const dir = path.join(CACHE, 'bgframes'); fs.mkdirSync(dir, { recursive: true });
   const f = path.join(dir, `${id}-${w}x${h}-still.jpg`);
   if (!fs.existsSync(f)) execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(sec), '-i', clip(id), '-frames:v', '1', '-vf', vf(w, h), '-q:v', '1', f]);
