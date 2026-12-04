@@ -24,12 +24,19 @@ const FPS = 30, INTRO = 0.3, OUTRO = 1.8;
 const RECITER = 'Minshawy_Murattal_128kbps';
 const AUDIO_URL = (f, r = RECITER) => `https://everyayah.com/data/${r}/${f}`;
 // reciters that take turns under the TikTok photo-videos
-const RECITERS = [
+const RECITERS = [ // Egyptian reciters only
   { dir: 'Minshawy_Murattal_128kbps', name: 'الشيخ محمد صديق المنشاوي' },
   { dir: 'Abdul_Basit_Murattal_192kbps', name: 'الشيخ عبد الباسط عبد الصمد' },
   { dir: 'Husary_128kbps', name: 'الشيخ محمود خليل الحصري' },
-  { dir: 'Alafasy_128kbps', name: 'الشيخ مشاري العفاسي' },
-  { dir: 'MaherAlMuaiqly128kbps', name: 'الشيخ ماهر المعيقلي' },
+  { dir: 'Mustafa_Ismail_48kbps', name: 'الشيخ مصطفى إسماعيل' },
+  { dir: 'Mohammad_al_Tablaway_128kbps', name: 'الشيخ محمد محمود الطبلاوي' },
+  { dir: 'Minshawy_Mujawwad_192kbps', name: 'الشيخ محمد صديق المنشاوي (مجوّد)' },
+  { dir: 'Muhammad_Jibreel_128kbps', name: 'الشيخ محمد جبريل' },
+  { dir: 'Abdul_Basit_Mujawwad_128kbps', name: 'الشيخ عبد الباسط عبد الصمد (مجوّد)' },
+  { dir: 'mahmoud_ali_al_banna_32kbps', name: 'الشيخ محمود علي البنا' },
+  { dir: 'Ahmed_Neana_128kbps', name: 'الشيخ أحمد نعينع' },
+  { dir: 'Husary_128kbps_Mujawwad', name: 'الشيخ محمود خليل الحصري (مجوّد)' },
+  { dir: 'Ali_Hajjaj_AlSuesy_128kbps', name: 'الشيخ علي حجاج السويسي' },
 ];
 const CAIRO = new adhan.Coordinates(30.0444, 31.2357);
 
@@ -90,7 +97,7 @@ function planFor(dateStr) {
   const sunrise = cairoMinutes(pt.sunrise), sunset = pmin.M;
   const bg = AYAT.filter(a => a[1] === a[2] && verse(a[0], a[1]).length < 140);
   const dual = (id, n, extra) => ({ id, kind: 'dual', ...extra,
-    bgAyah: pick(bg, idx * 4 + n), reciter: pick(RECITERS, idx * 4 + n) });
+    bgAyah: pick(bg, idx * 4 + n), reciter: pick(RECITERS, idx * 5 + n) });
   posts.push(dual('sunrise', 0, { type: 'dhikr', time: hhmm(round5(sunrise + 10)), theme: 'fajr', pill: 'مع الشروق', item: pick(ADHKAR.F, idx + 3) }));
   // one hadith a day, read by a narrator voice over a soft rain ambience (no music), near TikTok's midday peak
   posts.push(dual('hadith', 1, { type: 'hadith', time: friday ? '13:30' : '12:30', theme: 'dhuhr', pill: 'حديث اليوم', item: pick(HADITH, idx) }));
