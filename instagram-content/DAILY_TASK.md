@@ -39,7 +39,16 @@ Each day Instagram and TikTok get the same posts at the same times; only the pra
 6. **Schedule.** `node payloads.js $D <sha>` prints one entry per post that is still in the future.
    For each entry call Metricool `createScheduledPost` with its `blogId`, `date` and `info`
    (pass `info` as a JSON string). Do not change the caption text.
+   While Metricool is blocked by its account limit (every publish fails), skip this and rely on step 6b.
+6b. **TikTok on Buffer.** `node tiktok_entries.js $D <sha>` prints the day's TikTok posts still in the future.
+   For each, Buffer `create_post` on the TikTok channel `6aff60adece6dfde5f252ec4`, `schedulingType: automatic`,
+   `mode: customScheduled`, `dueAt` as printed, `text` unchanged, and one asset: `{video:{url}}` or
+   `{image:{url, metadata:{altText}}}`. Buffer's free plan holds at most 10 scheduled posts: first check
+   `list_posts` (status scheduled) for organization `6aff6074baea5abaa374e052`, schedule only as many as fit,
+   earliest first, and for the rest call `send_later` at 08:00 Cairo time with a message asking to schedule
+   the remaining TikTok posts of $D on Buffer (by id). Skip a post already scheduled on Buffer at that time.
 7. **Report.** One short message in Egyptian Arabic: the times of the posts and stories, the ayah of each Reel,
-   whether the recitation audio was included, and any post that failed.
+   whether the recitation audio was included, how many TikTok posts went to Buffer, and any post that failed
+   (check Buffer `list_posts` with status error/sent for the previous day).
 
 Never invent or retype Quran text: it comes only from `quran-json` via `build_day.js`.
