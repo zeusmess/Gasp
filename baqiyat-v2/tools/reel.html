@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Amiri"; src: url(ic/fonts/Amiri-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: "Amiri Quran"; src: url(ic/fonts/AmiriQuran-Regular.ttf); }
+  @font-face { font-family: "Readex"; src: url(ic/fonts/ReadexPro-Light.ttf); font-weight: 300; }
+  @font-face { font-family: "Readex"; src: url(ic/fonts/ReadexPro-Medium.ttf); font-weight: 500; }
+  @font-face { font-family: "Readex"; src: url(ic/fonts/ReadexPro-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: "Kufi Ink"; src: url(ic/fonts/ReemKufiInk-Regular.ttf); }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #000; overflow: hidden; }
+  #card { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #f5eedd;
+          --acc: #e2c07a; --ink: #f5eedd; --soft: rgba(245,238,221,.74); --navy: #071230; }
+  #bg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+
+  #arch, #archShadow { position: absolute; left: 0; top: 0; }
+  #archGlass { position: absolute;
+     background: linear-gradient(165deg, rgba(255,255,255,.17) 0%, rgba(255,255,255,.05) 38%, rgba(10,20,52,.30) 100%), rgba(6,14,38,.30);
+     backdrop-filter: blur(26px) saturate(150%); -webkit-backdrop-filter: blur(26px) saturate(150%); }
+  #archGlass::before { content: ""; position: absolute; inset: 0;
+     background: radial-gradient(85% 30% at 26% 0%, rgba(255,255,255,.34), rgba(255,255,255,0) 70%),
+                 radial-gradient(60% 24% at 82% 100%, rgba(226,192,122,.16), rgba(226,192,122,0) 70%); }
+  .glass-chip { background: rgba(255,255,255,.10); backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+     border: 1.5px solid rgba(255,255,255,.42); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.5), 0 8px 24px rgba(0,0,0,.35); }
+
+  #content { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .pill { font-family: "Readex"; font-weight: 500; font-size: 26px; color: var(--ink); letter-spacing: .5px;
+          padding: 10px 28px 12px; border-radius: 99px; display: inline-flex; gap: 12px; align-items: center; }
+  .pill b { width: 9px; height: 9px; border-radius: 50%; background: var(--acc); display: inline-block; box-shadow: 0 0 12px var(--acc); }
+  .label { font-family: "Readex"; font-weight: 700; font-size: 54px; color: var(--acc); margin-top: 30px; line-height: 1.3; text-shadow: 0 2px 16px rgba(0,0,0,.5); }
+  .sub { font-family: "Readex"; font-weight: 300; font-size: 26px; color: var(--soft); margin-top: 10px; }
+  .rule { width: 64px; height: 3px; border-radius: 3px; background: var(--acc); margin: 28px 0 40px; }
+  #text { font-family: "Amiri"; font-weight: 700; line-height: 1.85; color: var(--ink); text-wrap: balance; text-shadow: 0 2px 18px rgba(0,0,0,.65); }
+  #text.quran { font-family: "Amiri Quran"; font-weight: 400; line-height: 2.05; }
+  #text .w { display: inline-block; white-space: pre; }
+  .orn { color: var(--acc); }
+  .source { margin-top: 30px; font-family: "Readex"; font-weight: 300; font-size: 27px; color: var(--soft); }
+
+  #head { position: absolute; left: 0; right: 0; top: 176px; display: flex; justify-content: center; }
+  #day { font-family: "Readex"; font-weight: 500; font-size: 27px; color: var(--ink); padding: 10px 30px 12px; border-radius: 99px; }
+
+  #logo { position: absolute; z-index: 1; isolation: isolate; left: 0; right: 0; top: 1352px; display: flex; flex-direction: column; align-items: center; }
+  #logo .row { display: flex; align-items: center; gap: 22px; direction: rtl; }
+  @font-palette-values --gold { font-family: "Kufi Ink"; override-colors: 0 #a87b38, 1 #d7ad62, 2 #f7e0a6; }
+  #logo .name { font-palette: --gold; font-family: "Kufi Ink"; font-size: 92px; line-height: 1; color: var(--acc);
+                text-shadow: 0 0 28px rgba(226,192,122,.45), 0 3px 14px rgba(0,0,0,.6); padding-bottom: 8px; }
+  #logo .handle { font-family: "Readex"; font-weight: 300; font-size: 25px; letter-spacing: 2px; color: rgba(245,238,221,.8);
+                  direction: ltr; margin-top: 8px; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  #logo::before { content: ""; position: absolute; left: 50%; top: 60px; width: 640px; height: 260px; transform: translate(-50%,-50%);
+                  background: radial-gradient(closest-side, rgba(4,10,30,.42), rgba(4,10,30,0)); z-index: -1; }
+  #card.dawn #logo::before, #card.asr #logo::before { background: radial-gradient(closest-side, rgba(28,14,36,.62), rgba(28,14,36,0)); width: 760px; height: 300px; }
+  #card.dawn #logo .name, #card.asr #logo .name { text-shadow: 0 0 22px rgba(226,192,122,.35), 0 3px 12px rgba(20,8,20,.85); }
+  #mark { width: 96px; height: 120px; position: relative; }
+  #markGlass { position: absolute; inset: 0; background: linear-gradient(170deg, rgba(255,255,255,.26), rgba(255,255,255,.06) 55%, rgba(10,20,52,.25));
+               backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); }
+  #mark svg { position: absolute; inset: 0; overflow: visible; }
+</style>
+</head>
+<body>
+<div id="card">
+  <canvas id="bg" width="1080" height="1920"></canvas>
+  <svg id="archShadow"><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="30"/></filter></defs><path id="archShadowPath" fill="rgba(0,0,0,.42)" filter="url(#sh)"/></svg>
+  <div id="archGlass"></div>
+  <svg id="arch"><defs><linearGradient id="edge" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient></defs>
+    <path id="archPath" fill="none" stroke="url(#edge)" stroke-width="2.5"/><path id="archPath2" fill="none" stroke="rgba(226,192,122,.55)" stroke-width="1.2" opacity=".8"/></svg>
+  <svg id="crown" viewBox="-50 -50 100 100" style="position:absolute;width:60px;height:60px;filter:drop-shadow(0 0 10px rgba(226,192,122,.6))"><g fill="none" stroke="#e2c07a" stroke-width="3"><rect x="-26" y="-26" width="52" height="52"/><rect x="-26" y="-26" width="52" height="52" transform="rotate(45)"/><circle r="9" fill="#e2c07a" stroke="none"/></g></svg>
+  <div id="head"><span id="day" class="glass-chip"></span></div>
+  <div id="content">
+    <div class="pill glass-chip" id="pill"></div>
+    <div class="label" id="label"></div>
+    <div class="sub" id="sub" style="display:none"></div>
+    <div class="rule" id="rule"></div>
+    <div id="text"></div>
+    <div class="source" id="source"></div>
+  </div>
+  <div id="logo">
+    <div class="row">
+      <div id="mark"><div id="markGlass"></div>
+        <svg viewBox="0 0 96 120"><path id="markPath" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2"/>
+          <path id="markPath2" fill="none" stroke="#e2c07a" stroke-width="1.2" opacity=".75"/>
+          <g transform="translate(48 70)" style="filter:drop-shadow(0 0 8px #f3d9a0)"><g fill="#e2c07a"><rect x="-14" y="-14" width="28" height="28"/><rect x="-14" y="-14" width="28" height="28" transform="rotate(45)"/></g><circle r="6" fill="#fff6dc"/></g></svg>
+      </div>
+      <div class="name">باقيات</div>
+    </div>
+    <div class="handle">@baqiiyaat</div>
+  </div>
+</div>
+
+<script id="fs" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+uniform vec2 uRes; uniform float uT; uniform float uSeed; uniform int uMode;
+out vec4 o;
+float h11(float p){ p = fract(p*.1031); p *= p+33.33; p *= p+p; return fract(p); }
+float h21(vec2 p){ vec3 p3 = fract(vec3(p.xyx)*.1031); p3 += dot(p3, p3.yzx+33.33); return fract((p3.x+p3.y)*p3.z); }
+vec2 h22(vec2 p){ vec3 p3 = fract(vec3(p.xyx)*vec3(.1031,.1030,.0973)); p3 += dot(p3, p3.yzx+33.33); return fract((p3.xx+p3.yz)*p3.zy); }
+float n2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+  return mix(mix(h21(i),h21(i+vec2(1,0)),f.x), mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x), f.y); }
+float fbm(vec2 p){ float a=.5, s=0.; mat2 r=mat2(.8,.6,-.6,.8); for(int i=0;i<5;i++){ s+=a*n2(p); p=r*p*2.03+11.7; a*=.5; } return s; }
+float n1(float x){ float i=floor(x), f=fract(x); f=f*f*(3.-2.*f); return mix(h11(i), h11(i+1.), f); }
+
+// dune height, in uv.y units, for a layer
+float dune(float x, float base, float amp, float fr, float sd){
+  return base + amp*( .55*sin(x*fr + sd*6.1) + .3*sin(x*fr*2.13 + sd*2.7) + .35*(n1(x*fr*1.7 + sd*40.) - .5) + .12*(n1(x*fr*6. + sd*9.) - .5) );
+}
+float sdBox(vec2 p, vec2 b){ vec2 d=abs(p)-b; return length(max(d,0.))+min(max(d.x,d.y),0.); }
+
+void main(){
+  vec2 uv = gl_FragCoord.xy/uRes;            // y up
+  float A = uRes.x/uRes.y;
+  vec2 p = vec2(uv.x*A, uv.y);
+  float t = uT, sd = uSeed;
+  bool dawn = uMode==2 || uMode==3, qiyam = uMode==1, asr = uMode==3;
+  float hz = .215;
+  if (fract(sd*3.1) > .5) p.x = A - p.x;      // mirror the scene for variety                            // horizon
+
+  // ---------- sky ----------
+  vec3 top = vec3(.010,.024,.075), mid = vec3(.035,.075,.165), low = vec3(.085,.19,.29);
+  if (qiyam){ top = vec3(.006,.014,.05); mid = vec3(.02,.045,.115); low = vec3(.05,.11,.2); }
+  if (dawn){ top = vec3(.07,.12,.27); mid = vec3(.36,.33,.50); low = vec3(.98,.66,.42); }
+  if (asr){ top = vec3(.11,.22,.46); mid = vec3(.45,.52,.66); low = vec3(1.,.80,.55); }
+  float y = clamp((uv.y-hz)/(1.-hz), 0., 1.);
+  vec3 col = mix(low, mid, smoothstep(0., .42, y));
+  col = mix(col, top, smoothstep(.35, 1., y));
+  if (!dawn && !qiyam) col += vec3(.10,.06,.13)*exp(-max(uv.y-hz,0.)*9.);   // last light of dusk
+
+  // moon / sun
+  float moonMask = 0.;
+  vec2 mc = asr ? vec2((.14+.1*fract(sd*3.7))*A, hz+.20-t*.0004) : dawn ? vec2((.12+.12*fract(sd*3.7))*A, hz+.03+t*.0008) : vec2((.80+.08*fract(sd*5.3))*A, .885 - .03*fract(sd*1.9));
+  float md = length(p-mc);
+  if (dawn){
+    col += vec3(1.,.72,.42)*exp(-md*5.5)*.55 + vec3(1.,.85,.6)*exp(-md*22.)*.6;
+    col = mix(col, vec3(1.,.93,.78), smoothstep(.034,.031,md));
+  } else {
+    float r = .038;
+    float disc = smoothstep(r, r-.0018, md);
+    float cut = smoothstep(r*.92, r*.92-.0018, length(p-mc-vec2(.017,.011)));
+    float cres = disc*(1.-cut);
+    col += vec3(.95,.86,.62)*exp(-md*7.)*.22 + vec3(.9,.85,.7)*exp(-md*20.)*.14;
+    moonMask = disc;
+    col = mix(col, vec3(1.,.95,.80), cres);
+  }
+
+  // stars (slow sky rotation)
+  float starAmt = dawn ? smoothstep(.55,.95,uv.y)*.25 : (qiyam ? 1.25 : 1.);
+  vec2 piv = vec2(.2*A, 1.25);
+  float ang = t*.0035 + sd;
+  vec2 q = mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*(p-piv);
+  float st = 0.;
+  for (int L=0; L<3; L++){
+    float sc = L==0 ? 34. : (L==1 ? 75. : 150.);
+    vec2 g = q*sc + float(L)*17.3 + sd*31.;
+    vec2 id = floor(g), f = fract(g);
+    vec2 sp = h22(id);
+    float b = h21(id+3.1);
+    if (b > (L==0 ? .55 : .35)) {
+      float d = length(f - .15 - .7*sp);
+      float tw = .6 + .4*sin(t*(1.2+2.5*h21(id+7.)) + 6.28*h21(id+9.));
+      float rr = (L==0 ? .085 : (L==1 ? .06 : .045));
+      st += smoothstep(rr, 0., d) * pow(b, 3.) * tw * (L==0 ? 1.6 : 1.);
+    }
+  }
+  // milky way
+  float band = exp(-pow(dot(q, normalize(vec2(.55,1.))) + .05, 2.)*28.);
+  float mw = band*fbm(q*4.5+sd)*(qiyam?.5:.32)*(dawn?0.:1.);
+  col += vec3(.45,.5,.75)*mw*.55;
+  st *= 1. + mw*3.;
+  col += vec3(1.,.97,.9)*st*starAmt*smoothstep(hz, hz+.12, uv.y)*(1.-moonMask);
+
+  // shooting star
+  if (!dawn){
+    float per = 9.; float k = floor((t+sd*20.)/per); float lt = mod(t+sd*20., per);
+    vec2 s0 = vec2((.15+.6*h11(k+sd))*A, .72+.2*h11(k*1.7+sd)); vec2 dir = normalize(vec2(-.8,-.45));
+    float life = lt/0.9;
+    if (life < 1. && h11(k*3.3) > .35){
+      vec2 head = s0 + dir*life*.28;
+      vec2 rel = p-head; float along = dot(rel,-dir); float perp = length(rel+dir*along);
+      float tail = smoothstep(.14,0.,along)*step(0.,along)*smoothstep(.0028,0.,perp);
+      col += vec3(1.,.95,.85)*tail*sin(3.1416*life)*1.2;
+    }
+  }
+
+  // clouds, lit by the moon/sun
+  float cx = p.x*1.5 + t*.022 + sd*13.;
+  float cn = fbm(vec2(cx, p.y*5.2 + sd*5.));
+  float cb = smoothstep(hz+.05, hz+.18, uv.y)*(1.-smoothstep(.78, .95, uv.y));
+  float cd = smoothstep(.47, .82, cn)*cb;
+  vec3 cc = asr ? mix(vec3(.92,.86,.82), vec3(1.,.95,.86), smoothstep(.6,.9,cn)) : dawn ? mix(vec3(.95,.62,.52), vec3(1.,.86,.7), smoothstep(.6,.9,cn)) : mix(vec3(.08,.13,.24), vec3(.36,.40,.50), smoothstep(.65,.95,cn)*exp(-md*2.2)*1.4+.15);
+  col = mix(col, cc, cd*(dawn ? .6 : .7));
+
+  // haze over the horizon
+  float drift = t*.006;
+  float hzN = fbm(vec2(p.x*3.+drift*4., uv.y*9.));
+  vec3 hazeC = asr ? vec3(1.,.86,.66) : dawn ? vec3(1.,.74,.55) : vec3(.12,.22,.36);
+  col = mix(col, hazeC, exp(-abs(uv.y-hz-.01)*30.)*(.35+.3*hzN));
+
+  // ---------- dunes (parallax pan) ----------
+  float cam = t*.0045 + sd*7.;
+  vec3 farC = dawn ? vec3(.55,.36,.32) : vec3(.075,.125,.215);
+  vec3 midC = dawn ? vec3(.40,.25,.22) : vec3(.048,.085,.155);
+  vec3 nearC = dawn ? vec3(.24,.15,.13) : vec3(.026,.048,.095);
+  vec3 litC = dawn ? vec3(1.,.66,.40) : vec3(.30,.37,.54);
+  if (asr){ farC = vec3(.66,.50,.38); midC = vec3(.56,.40,.28); nearC = vec3(.40,.27,.18); litC = vec3(1.,.82,.56); }
+
+  // far dunes + mosque
+  float xf = p.x + cam*.35;
+  float h0 = dune(xf, hz+.012, .016, 7., sd);
+  float xm;
+  xm = (.84+.05*fract(sd*2.9))*A + cam*.35;          // fixed in world, drifts with the far layer
+  float mx = xf - xm;
+  float mb = dune(xm, hz+.012, .016, 7., sd) - .004;
+  vec2 mp = vec2(mx, uv.y - mb);
+  float m = 1e3;
+  m = min(m, sdBox(mp - vec2(0., .011), vec2(.036, .011)));                   // prayer hall
+  m = min(m, sdBox(mp - vec2(0., .025), vec2(.019, .004)));                   // drum
+  m = min(m, length((mp - vec2(0., .036))*vec2(1., 1.12)) - .0175);           // dome
+  m = min(m, max(abs(mp.x)*2.2 + (mp.y - .062), -(mp.y - .046)));             // dome tip
+  m = min(m, sdBox(mp - vec2(0., .066), vec2(.0007, .004)));                  // finial
+  for (int i=0;i<2;i++){ float sx = i==0 ? .05 : -.05;
+    m = min(m, sdBox(mp - vec2(sx, .040), vec2(.0026, .040)));               // minaret shaft
+    m = min(m, sdBox(mp - vec2(sx, .062), vec2(.0045, .0014)));              // balcony
+    m = min(m, sdBox(mp - vec2(sx, .072), vec2(.0019, .009)));               // upper shaft
+    m = min(m, max(abs(mp.x - sx)*3.2 + (mp.y - .091), -(mp.y - .080)));     // cone
+    m = min(m, sdBox(mp - vec2(sx, .094), vec2(.0005, .003)));
+  }
+  m = min(m, sdBox(mp - vec2(.075, .006), vec2(.022, .006)));
+  m = min(m, sdBox(mp - vec2(-.075, .006), vec2(.022, .006)));
+  float mosque = smoothstep(.0011, 0., m);
+  vec3 mosC = farC*.62;
+  float win = 0.;
+  for (int i=-2;i<=2;i++){ vec2 w = mp - vec2(float(i)*.012, .010);
+    float d = min(sdBox(w, vec2(.0022,.003)), length(w - vec2(0.,.003)) - .0022);
+    win += smoothstep(.0012, 0., d); }
+  win *= mosque * (dawn ? .3 : (.8+.2*sin(t*.7+sd)));
+  col = mix(col, mosC, mosque);
+  col += vec3(1.,.74,.38)*win*.55;
+  col += vec3(1.,.8,.45)*exp(-length(mp-vec2(0.,.012))*30.)*.08*(dawn?.3:1.)*(1.-mosque);
+
+  if (uv.y < h0){ float e = h0-uv.y; col = mix(farC*1.08, farC, smoothstep(0.,.02,e)); col += litC*.10*smoothstep(.008,0.,e); }
+
+  // mid dunes
+  float xmid = p.x + cam*.7;
+  float h1 = dune(xmid, hz-.04, .035, 4.2, sd+.31);
+  float h1r = dune(xmid+.004, hz-.04, .035, 4.2, sd+.31);
+  if (uv.y < h1){
+    float e = h1-uv.y, slope = (h1r-h1)/.004;
+    float side = dawn ? smoothstep(-.2,.6,-slope) : smoothstep(-.3,.5,slope);
+    col = mix(midC, midC + litC*.22, side*smoothstep(.09,0.,e));
+    col += litC*.35*smoothstep(.006,0.,e)*(.4+.6*side);
+    float ripple = sin((xmid*140. + e*300.) + n2(vec2(xmid*20., e*40.))*4.);
+    col *= 1. + .03*ripple*smoothstep(.0,.05,e);
+  }
+  // mist between mid and near
+  float mist = fbm(vec2(p.x*2.2 - t*.02, uv.y*14.));
+  col = mix(col, hazeC*(dawn?.9:.8), smoothstep(hz-.01, hz-.08, uv.y)*smoothstep(hz-.16, hz-.08, uv.y)*mist*.45);
+
+  // near dunes
+  float xn = p.x + cam*1.25;
+  float h2 = dune(xn, hz-.11, .05, 2.6, sd+.77);
+  float h2r = dune(xn+.004, hz-.11, .05, 2.6, sd+.77);
+  if (uv.y < h2){
+    float e = h2-uv.y, slope = (h2r-h2)/.004;
+    float side = dawn ? smoothstep(-.2,.6,-slope) : smoothstep(-.3,.5,slope);
+    col = mix(nearC, nearC + litC*.16, side*smoothstep(.16,0.,e));
+    col += litC*.28*smoothstep(.005,0.,e)*(.4+.6*side);
+    float ripple = sin((xn*90. + e*220.) + n2(vec2(xn*12., e*30.))*5.);
+    col *= 1. + .05*ripple*smoothstep(.0,.08,e);
+    // blowing sand on the crest
+    float sand = fbm(vec2(xn*30. - t*.9, e*60.))*smoothstep(.03,0.,e);
+    col += litC*sand*.10;
+  }
+
+  // vignette + grain
+  vec2 vc = uv-.5; col *= 1. - .38*dot(vc*vec2(1.1,.8), vc*vec2(1.1,.8));
+  col += (h21(gl_FragCoord.xy) - .5)*.012;
+  col = pow(max(col,0.), vec3(.95));
+  o = vec4(col, 1.);
+}
+</script>
+<script>
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const win = (t,a,b)=>ease((t-a)/(b-a));
+let words = [], archLen = 0, gl, prog, U = {}, MODE = 0, SEED = 0;
+
+function initGL(){
+  const c = document.getElementById('bg');
+  gl = c.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false });
+  const vs = gl.createShader(gl.VERTEX_SHADER);
+  gl.shaderSource(vs, '#version 300 es\nin vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }'); gl.compileShader(vs);
+  const fs = gl.createShader(gl.FRAGMENT_SHADER);
+  gl.shaderSource(fs, document.getElementById('fs').textContent.trim()); gl.compileShader(fs);
+  if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(fs));
+  prog = gl.createProgram(); gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); gl.useProgram(prog);
+  const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  ['uRes','uT','uSeed','uMode'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+  gl.uniform2f(U.uRes, c.width, c.height);
+}
+function drawBg(t){
+  gl.uniform1f(U.uT, t); gl.uniform1f(U.uSeed, SEED); gl.uniform1i(U.uMode, MODE);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.finish();
+}
+
+function archD(x, y, w, h) {
+  const r = w / 2, sh = y + r * 1.05;
+  return `M${x} ${y+h} V${sh} C${x} ${sh - r*0.62} ${x + r*0.55} ${y + r*0.18} ${x + r} ${y} ` +
+         `C${x + r*1.45} ${y + r*0.18} ${x + w} ${sh - r*0.62} ${x + w} ${sh} V${y+h} Z`;
+}
+
+// post: { mode: 'night'|'qiyam'|'dawn', seed, pill, label, sub, text, source, font }
+window.setup = async (post, day) => {
+  MODE = { night: 0, qiyam: 1, dawn: 2, asr: 3 }[post.mode] ?? 0; SEED = post.seed ?? 0.37;
+  if (!gl) initGL();
+  document.getElementById('card').className = post.mode || 'night';
+  const W = 1080, H = 1920, aw = 860, ax = (W - aw) / 2, ay = 280, ah = 1030;
+  const svg = document.getElementById('arch'); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  document.getElementById('archPath').setAttribute('d', archD(ax, ay, aw, ah));
+  document.getElementById('archPath2').setAttribute('d', archD(ax + 18, ay + 24, aw - 36, ah - 42));
+  archLen = document.getElementById('archPath').getTotalLength();
+  const sv = document.getElementById('archShadow'); sv.setAttribute('width', W); sv.setAttribute('height', H);
+  document.getElementById('archShadowPath').setAttribute('d', archD(ax + 30, ay + 46, aw - 60, ah - 20));
+  Object.assign(document.getElementById('archGlass').style, { left: ax + 'px', top: ay + 'px', width: aw + 'px', height: ah + 'px',
+    clipPath: `path('${archD(0, 0, aw, ah)}')` });
+  Object.assign(document.getElementById('crown').style, { left: (W/2 - 30) + 'px', top: (ay + aw*0.16) + 'px' });
+  const c = document.getElementById('content'), ct = ay + aw * 0.28;
+  Object.assign(c.style, { left: (ax + 60) + 'px', top: ct + 'px', width: (aw - 120) + 'px', height: (ay + ah - ct - 40) + 'px' });
+  // logo mark: small glass mihrab
+  document.getElementById('markPath').setAttribute('d', archD(2, 2, 92, 116));
+  document.getElementById('markPath2').setAttribute('d', archD(9, 10, 78, 103));
+  document.getElementById('markGlass').style.clipPath = `path('${archD(2, 2, 92, 116)}')`;
+
+  document.getElementById('day').textContent = day;
+  document.getElementById('pill').innerHTML = `<b></b>${post.pill}`;
+  fillSeg(post);
+  await document.fonts.ready;
+  fit(post);
+};
+function fits(){ const c = document.getElementById('content');
+  return [...c.children].reduce((h, e) => h + (e.offsetParent ? e.offsetHeight : 0), 0) + 150 < c.clientHeight; }
+function fit(sg){ const tx = document.getElementById('text');
+  let fs = sg.quran || sg.font === 'quran' ? 76 : 72; tx.style.fontSize = fs + 'px';
+  while (fs > 34 && !fits()) { fs -= 2; tx.style.fontSize = fs + 'px'; } sg.fs = fs; }
+
+function fillSeg(sg) {
+  document.getElementById('label').textContent = sg.label;
+  const sub = document.getElementById('sub'); sub.style.display = sg.sub ? '' : 'none'; sub.textContent = sg.sub || '';
+  document.getElementById('source').textContent = sg.source || '';
+  const tx = document.getElementById('text'); const quran = sg.quran || sg.font === 'quran';
+  tx.className = quran ? 'quran' : '';
+  const [o, cl] = quran ? ['﴿', '﴾'] : ['«', '»'];
+  const ws = sg.text.split(' ').reduce((a, w) => (/^[ۖ-ۜ]$/.test(w) && a.length ? (a[a.length-1] += ' ' + w) : a.push(w), a), []);
+  const open = sg.open !== false, close = sg.close !== false;
+  tx.innerHTML = ws.map((w, i) => `<span class="w">${i===0&&open?`<span class="orn">${o}</span>`:''}${w}${i===ws.length-1&&close?`<span class="orn">${cl}</span>`:''}</span>`).join(' ');
+  words = [...tx.querySelectorAll('.w')];
+  if (sg.fs) tx.style.fontSize = sg.fs + 'px';
+}
+
+function frame(t, still) {
+  const a = still ? 1 : win(t, 0.1, 2.0);
+  ['archPath','archPath2'].forEach(id => { const p = document.getElementById(id);
+    p.style.strokeDasharray = archLen; p.style.strokeDashoffset = archLen * (1 - a); });
+  const g = still ? 1 : win(t, 0.5, 2.0);
+  document.getElementById('archGlass').style.opacity = g;
+  document.getElementById('archShadow').style.opacity = g;
+  const fade = (id, a0, a1) => { const k = still ? 1 : win(t, a0, a1); const e = document.getElementById(id);
+    e.style.opacity = k; e.style.transform = `translateY(${(1-k)*18}px)`; };
+  fade('head', 0.2, 1.0); fade('crown', 1.2, 2.0); fade('logo', 0.4, 1.4); fade('pill', 0.8, 1.6);
+  document.getElementById('rule').style.width = (still ? 64 : 64 * win(t, 1.4, 2.2)) + 'px';
+}
+
+// single-screen mode (dua / hadith): words reveal once
+window.setT = (t, still) => {
+  drawBg(t); frame(t + 1.6, still);
+  const fade = (id, a0, a1) => { const k = still ? 1 : win(t, a0, a1); const e = document.getElementById(id);
+    e.style.opacity = k; e.style.transform = `translateY(${(1-k)*14}px)`; };
+  fade('label', 0.1, 0.7);
+  const w0 = 0.15, per = Math.min(0.12, 1.6 / Math.max(words.length, 1));
+  words.forEach((w, i) => { const k = still ? 1 : win(t, w0 + i*per, w0 + i*per + 0.7);
+    w.style.opacity = k; w.style.transform = `translateY(${(1-k)*12}px)`; w.style.filter = k < 1 ? `blur(${(1-k)*5}px)` : ''; });
+  const end = w0 + words.length*per + 0.3; fade('source', end, end + 0.8);
+};
+
+// segment mode (recitations with several screens)
+let SEG = null, curSeg = -1;
+window.setupSegments = async (post, day, segs) => {
+  await window.setup(Object.assign({}, post, segs[0]), day);
+  SEG = segs; curSeg = -1;
+  for (const sg of SEG) { sg.fs = null; fillSeg(sg); fit(sg); }
+};
+window.setSegT = (t) => {
+  drawBg(t); frame(t + 2.2, false);
+  let i = SEG.findIndex(sg => t >= sg.start && t < sg.end); if (i < 0) i = t < SEG[0].start ? 0 : SEG.length - 1;
+  if (i !== curSeg) { fillSeg(SEG[i]); curSeg = i; }
+  const sg = SEG[i];
+  const fadeOut = i < SEG.length - 1 ? clamp((sg.end - t) / 0.35) : 1;
+  const show = (id, a0, a1) => { const k = win(t, a0, a1) * fadeOut; const e = document.getElementById(id);
+    e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 14}px)`; };
+  const s0 = sg.start + 0.05;
+  show('label', s0, s0 + 0.6); show('sub', s0 + 0.2, s0 + 0.8);
+  const span = Math.min((sg.end - sg.start) * 0.55, Math.max(1.2, words.length * 0.28));
+  const per = span / Math.max(words.length, 1), w0 = s0 + 0.3;
+  words.forEach((w, j) => { const k = win(t, w0 + j * per, w0 + j * per + 0.6) * fadeOut;
+    w.style.opacity = k; w.style.transform = `translateY(${(1 - k) * 12}px)`; w.style.filter = k < 1 ? `blur(${(1 - k) * 4}px)` : ''; });
+  show('source', w0 + span + 0.2, w0 + span + 0.8);
+};
+</script>
+</body>
+</html>
