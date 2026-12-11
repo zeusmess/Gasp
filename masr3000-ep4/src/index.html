@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مصر 3000 — الحلقة 4: واحد كمان ونطلع</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --night:#070B1F; --night2:#09030F; --violet:#5A1585; --deep:#24093F;
+  --sun:#FFE14D; --orange:#FF7A2F; --pink:#FF2E88; --neon:#29F3FF; --gold:#FFC64A;
+  --sand0:#F7D88E; --sand1:#F2A65A; --sand2:#E07A3C; --pyr0:#B5652F; --pyr1:#8E4A22;
+  --ink:#2B1608;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000;}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--night);font-family:'Readex Pro',sans-serif;color:#fff}
+.layer{position:absolute;inset:0}
+.abs{position:absolute}
+.display{font-family:'Lalezar',sans-serif;font-weight:400;line-height:1.15}
+.latin{font-family:'Unbounded',sans-serif;direction:ltr;unicode-bidi:isolate}
+.grad{background:linear-gradient(100deg,var(--sun),var(--orange) 50%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.center{left:0;right:0;text-align:center}
+/* captions */
+#caps{position:absolute;left:60px;right:60px;top:1370px;height:200px;display:flex;align-items:center;justify-content:center}
+.cap{position:absolute;max-width:960px;padding:18px 34px;border-radius:26px;background:rgba(7,11,31,.72);border:2px solid rgba(255,255,255,.12);font-size:56px;font-weight:700;line-height:1.35;text-align:center;opacity:0}
+.cap b{color:var(--sun);font-weight:700}
+/* speech bubbles */
+.bubble{position:absolute;padding:22px 34px;border-radius:40px;background:#fff;color:#1C1030;font-family:'Lalezar';font-size:64px;line-height:1.2;text-align:center;box-shadow:0 14px 0 rgba(0,0,0,.25);opacity:0;white-space:nowrap}
+.bubble:after{content:"";position:absolute;bottom:-34px;width:0;height:0;border:22px solid transparent;border-top:36px solid #fff}
+.bubble.tl:after{right:70%} .bubble.tr:after{left:70%} .bubble.tc:after{left:46%}
+.bubble.neon{background:#0B0F2A;color:var(--neon);border:4px solid var(--neon);box-shadow:0 0 34px rgba(41,243,255,.6)}
+.bubble.neon:after{border-top-color:var(--neon)}
+/* header */
+#hdr{position:absolute;top:150px;left:0;right:0;display:flex;justify-content:center;gap:16px;align-items:center;opacity:0}
+.pill{padding:10px 26px;border-radius:999px;font-size:30px;font-weight:700}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- ============ S0/S1 INTRO ============ -->
+<div id="intro" class="layer" style="background:radial-gradient(circle at 50% 38%,#5A1585 0%,#24093F 45%,#09030F 100%)">
+  <svg class="abs" style="left:0;top:0" width="1080" height="1920" aria-hidden="true">
+    <g id="introRays" transform="translate(540 700)" opacity=".18">
+      <g fill="#FF7A2F"></g>
+    </g>
+  </svg>
+  <svg id="logoEye" class="abs" style="left:330px;top:330px" width="420" height="514" viewBox="580 580 842 1031" aria-hidden="true">
+    <defs><linearGradient id="eyeG" gradientUnits="userSpaceOnUse" x1="700" y1="620" x2="1300" y2="1571"><stop offset="0" stop-color="#FFE14D"/><stop offset=".5" stop-color="#FF7A2F"/><stop offset="1" stop-color="#FF2E88"/></linearGradient></defs>
+    <g fill="none" stroke="url(#eyeG)" class="draw">
+      <path d="M670.5 999.5 L824.6 845.2 A249 249 0 0 1 1176.4 845.2 L1331.5 999.5 L1176.4 1153.8 A249 249 0 0 1 824.6 1153.8 Z" stroke-width="72"/>
+      <circle cx="1000" cy="999.5" r="92.5" stroke-width="71"/>
+      <path d="M770.9 727.2 A373 373 0 0 1 1306 807.1" stroke-width="56" stroke-linecap="round"/>
+      <path d="M930 1236 L930 1420 Q930 1482 872 1506" stroke-width="56" stroke-linecap="round"/>
+      <path d="M1080 1230 L1220 1370 Q1262 1420 1240 1480 Q1210 1546 1146 1546 Q1080 1544 1064 1478 Q1058 1420 1121 1402" stroke-width="50" stroke-linecap="round"/>
+    </g>
+    <rect id="eyeGem" x="975" y="974.5" width="50" height="50" transform="rotate(45 1000 999.5)" fill="#29F3FF"/>
+  </svg>
+  <div id="logoWord" class="abs center" style="top:880px;display:flex;justify-content:center;align-items:center;gap:22px">
+    <div class="display" style="font-size:150px;text-shadow:0 8px 40px rgba(255,46,136,.55)">مصر</div>
+    <svg viewBox="0 0 430 150" width="250" height="87" aria-hidden="true"><defs><linearGradient id="numG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="430" y2="150"><stop offset="0" stop-color="#FFE14D"/><stop offset=".5" stop-color="#FF7A2F"/><stop offset="1" stop-color="#FF2E88"/></linearGradient></defs><g fill="none" stroke="url(#numG)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M23.5 35.6 A27 27 0 1 1 48 74 A30 30 0 1 1 20.8 116.7"/><ellipse cx="152" cy="76" rx="36" ry="56"/><ellipse cx="262" cy="76" rx="36" ry="56"/><ellipse cx="372" cy="76" rx="36" ry="56"/></g><rect x="363" y="67" width="18" height="18" transform="rotate(45 372 76)" fill="#29F3FF"/></svg>
+  </div>
+  <div id="epBadge" class="abs center" style="top:1090px;display:flex;justify-content:center">
+    <div class="pill" style="font-size:44px;padding:14px 40px;background:linear-gradient(90deg,#FFE14D,#FF7A2F);color:#1C1030">الحلقة 4</div>
+  </div>
+  <!-- redacted episode title -->
+  <div id="redact" class="abs center" style="top:1200px;display:flex;justify-content:center;align-items:center;gap:20px">
+    <div class="display" style="font-size:64px;color:#fff">العنوان:</div>
+    <div style="width:430px;height:72px;background:#000;border:3px solid #FF2E88;border-radius:10px;position:relative;overflow:hidden">
+      <div class="latin" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;letter-spacing:.3em;color:#FF2E88">CLASSIFIED</div>
+    </div>
+  </div>
+  <!-- the one thing -->
+  <div id="oneThing" class="abs center display" style="top:650px;font-size:120px;opacity:0"><span class="grad">حاجة واحدة بس</span></div>
+  <div id="counterWrap" class="abs center" style="top:850px;opacity:0">
+    <div class="display" style="font-size:72px;color:#fff;opacity:.85">ما اتغيّرتش من</div>
+    <div style="display:flex;justify-content:center;align-items:baseline;gap:44px;margin-top:6px">
+      <div id="counter" class="latin" style="font-size:190px;font-weight:700;color:#29F3FF;text-shadow:0 0 40px rgba(41,243,255,.6)">0</div>
+      <div class="display" style="font-size:96px">سنة</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ S2/S3 ANCIENT 3000 BC ============ -->
+<div id="bc" class="layer" style="opacity:0">
+  <svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+    <defs>
+      <linearGradient id="skyBC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A3E8F"/><stop offset=".22" stop-color="#F2A65A"/><stop offset=".45" stop-color="#F7D88E"/></linearGradient>
+      <radialGradient id="sunG"><stop offset="0" stop-color="#FFF3C4"/><stop offset=".45" stop-color="#FFD36B"/><stop offset="1" stop-color="#FFBE5A" stop-opacity="0"/></radialGradient>
+      <linearGradient id="nile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C6E8A"/><stop offset="1" stop-color="#0B2235"/></linearGradient>
+      <linearGradient id="sailG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6DF"/><stop offset="1" stop-color="#EBD3A4"/></linearGradient>
+    </defs>
+    <rect width="1080" height="1000" fill="url(#skyBC)"/>
+    <circle id="sunBC" cx="540" cy="560" r="260" fill="url(#sunG)"/>
+    <circle cx="540" cy="560" r="120" fill="#FFE9A8"/>
+    <!-- far pyramids -->
+    <g id="pyrBC">
+      <polygon points="70,930 300,640 530,930" fill="#B5652F"/><polygon points="300,640 530,930 340,930" fill="#8E4A22"/>
+      <polygon points="430,930 660,610 890,930" fill="#C2713A"/><polygon points="660,610 890,930 700,930" fill="#8E4A22"/>
+      <polygon points="800,930 940,750 1080,930" fill="#B5652F"/><polygon points="940,750 1080,930 970,930" fill="#8E4A22"/>
+      <polygon points="652,610 668,610 676,622 644,622" fill="#FFE14D"/>
+    </g>
+    <!-- dunes -->
+    <path d="M0 900 Q180 860 360 905 T720 900 T1080 895 V960 H0Z" fill="#D7944E"/>
+    <!-- palms -->
+    <g fill="#3C2A1A">
+      <path d="M110 960 Q120 820 100 720" stroke="#3C2A1A" stroke-width="16" fill="none"/>
+      <g transform="translate(100 720)"><path d="M0 0 Q-70 -20 -120 30 Q-60 0 0 8Z"/><path d="M0 0 Q70 -30 130 20 Q60 -5 0 8Z"/><path d="M0 0 Q-30 -70 -90 -80 Q-30 -40 0 6Z"/><path d="M0 0 Q40 -70 100 -70 Q30 -40 0 6Z"/></g>
+      <path d="M980 960 Q965 850 990 770" stroke="#3C2A1A" stroke-width="14" fill="none"/>
+      <g transform="translate(990 770) scale(.85)"><path d="M0 0 Q-70 -20 -120 30 Q-60 0 0 8Z"/><path d="M0 0 Q70 -30 130 20 Q60 -5 0 8Z"/><path d="M0 0 Q-30 -70 -90 -80 Q-30 -40 0 6Z"/><path d="M0 0 Q40 -70 100 -70 Q30 -40 0 6Z"/></g>
+    </g>
+    <rect y="955" width="1080" height="965" fill="url(#nile)"/>
+    <g id="waves" stroke="#7FD3E8" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5">
+      <path d="M60 1050 q30 -14 60 0 t60 0"/><path d="M820 1090 q30 -14 60 0 t60 0"/><path d="M180 1290 q30 -14 60 0 t60 0"/>
+      <path d="M760 1320 q30 -14 60 0 t60 0"/><path d="M420 1620 q30 -14 60 0 t60 0"/><path d="M90 1720 q30 -14 60 0 t60 0"/><path d="M850 1680 q30 -14 60 0 t60 0"/>
+    </g>
+    <!-- reflection of sun -->
+    <g fill="#FFD36B" opacity=".55"><rect x="470" y="980" width="140" height="8" rx="4"/><rect x="490" y="1010" width="100" height="7" rx="4"/><rect x="510" y="1040" width="60" height="6" rx="3"/></g>
+  </svg>
+
+  <!-- felucca + boatman -->
+  <div id="boat" class="abs" style="left:90px;top:600px;width:900px;height:738px">
+    <svg width="900" height="738" viewBox="0 0 780 640" aria-hidden="true">
+      <!-- mast + sail -->
+      <rect x="420" y="40" width="14" height="470" fill="#5A3A1E"/>
+      <path d="M434 50 L700 460 L434 470Z" fill="url(#sailG)" stroke="#C9A66B" stroke-width="4"/>
+      <!-- eye emblem on sail -->
+      <g transform="translate(540 330) scale(.11)" fill="none" stroke="#B5652F" stroke-width="70">
+        <path d="M-330 0 L-175 -154 A249 249 0 0 1 176 -154 L331 0 L176 154 A249 249 0 0 1 -175 154Z"/><circle r="92"/>
+      </g>
+      <!-- sign on mast -->
+      <g id="signBC">
+        <rect x="250" y="150" width="170" height="86" rx="10" fill="#F3E2B8" stroke="#5A3A1E" stroke-width="6"/>
+        <line x1="420" y1="170" x2="434" y2="170" stroke="#5A3A1E" stroke-width="6"/>
+        <text x="335" y="210" text-anchor="middle" font-family="Lalezar" font-size="54" fill="#2B1608">الهرم</text>
+      </g>
+      <!-- hull -->
+      <path d="M40 480 Q390 560 760 470 L700 560 Q390 610 100 560Z" fill="#7A4A24"/>
+      <path d="M40 480 Q390 560 760 470 L752 490 Q390 580 52 500Z" fill="#A9693A"/>
+      <path d="M120 520 L700 520" stroke="#5A3A1E" stroke-width="4" opacity=".5"/>
+      <!-- boatman (stern, left side = facing right/center) -->
+      <g id="boatman" transform="translate(200 300)">
+        <!-- oar -->
+        <path d="M80 30 L-60 300" stroke="#5A3A1E" stroke-width="12" stroke-linecap="round"/>
+        <ellipse cx="-66" cy="306" rx="20" ry="44" transform="rotate(28 -66 306)" fill="#7A4A24"/>
+        <!-- body -->
+        <path d="M30 100 Q80 80 130 100 L150 200 Q80 215 12 200Z" fill="#F4F0E6"/>
+        <rect x="18" y="150" width="128" height="22" fill="#2E6FB5"/>
+        <!-- arms -->
+        <path d="M40 115 Q20 70 70 40" stroke="#B9774A" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <path d="M120 115 Q140 90 100 45" stroke="#B9774A" stroke-width="26" stroke-linecap="round" fill="none"/>
+        <!-- head -->
+        <g id="bmHead" transform="translate(82 30)">
+          <path d="M-52 -10 Q-56 -72 0 -78 Q56 -72 52 -10 L64 50 L-64 50Z" fill="#FFC64A"/>
+          <g stroke="#2E6FB5" stroke-width="9"><line x1="-58" y1="0" x2="58" y2="0"/><line x1="-60" y1="20" x2="60" y2="20"/><line x1="-62" y1="40" x2="62" y2="40"/></g>
+          <ellipse cx="0" cy="-8" rx="38" ry="46" fill="#B9774A"/>
+          <path d="M-52 -36 Q0 -60 52 -36 L52 -46 Q0 -84 -52 -46Z" fill="#FFC64A"/>
+          <g stroke="#1C1030" stroke-width="5" stroke-linecap="round" fill="none"><path d="M-26 -16 L-6 -16 L4 -10"/><path d="M8 -16 L28 -16 L36 -10"/></g>
+          <circle cx="-15" cy="-11" r="5" fill="#1C1030"/><circle cx="18" cy="-11" r="5" fill="#1C1030"/>
+          <ellipse id="bmMouth" cx="2" cy="18" rx="12" ry="5" fill="#5A1A1A"/>
+          <path d="M-10 36 L14 36 L10 52 L-6 52Z" fill="#2E6FB5"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <!-- era stamp -->
+  <div id="eraBC" class="abs" style="top:250px;left:0;right:0;display:flex;justify-content:center">
+    <div style="padding:12px 36px;border:5px solid #2B1608;border-radius:14px;transform:rotate(-4deg);background:rgba(255,243,196,.85);display:flex;gap:18px;align-items:center">
+      <span class="latin" style="font-size:64px;font-weight:700;color:#2B1608">3000</span>
+      <span class="display" style="font-size:64px;color:#2B1608">قبل الميلاد</span>
+    </div>
+  </div>
+  <div id="labelFerry" class="abs" style="left:540px;top:1260px;opacity:0">
+    <div class="pill display" style="font-size:52px;padding:10px 30px;background:#FFE14D;color:#2B1608;transform:rotate(3deg)">المعدية = أول مواصلة</div>
+  </div>
+  <div id="waitDots" class="abs display" style="left:120px;top:620px;font-size:90px;color:#2B1608;opacity:0">...</div>
+  <div id="bubbleBC" class="bubble tc" style="left:150px;top:620px">واحد كمان ونطلع!</div>
+</div>
+
+<!-- ============ S4 WARP ============ -->
+<div id="warp" class="layer" style="opacity:0;background:#05020C">
+  <svg class="abs" width="1080" height="1920" aria-hidden="true">
+    <g id="warpLines" transform="translate(540 900)"></g>
+  </svg>
+  <div class="abs center" style="top:780px">
+    <div id="yearRoll" class="latin" style="font-size:170px;font-weight:700;color:#fff;text-shadow:0 0 30px #FF2E88, 0 0 60px #29F3FF">3000</div>
+    <div id="yearEra" class="display" style="font-size:70px;color:#29F3FF;margin-top:10px">قبل الميلاد</div>
+  </div>
+</div>
+
+<!-- ============ S5/S7 FUTURE 3000 AD ============ -->
+<div id="ad" class="layer" style="opacity:0">
+  <svg class="abs" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">
+    <defs>
+      <linearGradient id="skyAD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#09030F"/><stop offset=".3" stop-color="#24093F"/><stop offset=".52" stop-color="#5A1585"/><stop offset=".56" stop-color="#FF2E88"/></linearGradient>
+      <radialGradient id="mars" cx=".35" cy=".35"><stop offset="0" stop-color="#FF9A5A"/><stop offset=".7" stop-color="#D2452C"/><stop offset="1" stop-color="#7A1F1A"/></radialGradient>
+      <linearGradient id="glassP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#29F3FF" stop-opacity=".35"/><stop offset="1" stop-color="#29F3FF" stop-opacity=".03"/></linearGradient>
+      <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A0E52"/><stop offset="1" stop-color="#070B1F"/></linearGradient>
+    </defs>
+    <rect width="1080" height="1080" fill="url(#skyAD)"/>
+    <g id="stars" fill="#fff"></g>
+    <g id="marsG"><circle cx="820" cy="330" r="110" fill="url(#mars)"/><ellipse cx="820" cy="330" rx="190" ry="34" fill="none" stroke="#FFC64A" stroke-width="5" opacity=".7" transform="rotate(-14 820 330)"/></g>
+    <!-- skyline -->
+    <g id="skyline" fill="#12082A" stroke="#FF2E88" stroke-width="3">
+      <rect x="0" y="760" width="90" height="300"/><rect x="100" y="690" width="70" height="370"/><rect x="180" y="800" width="110" height="260"/>
+      <rect x="800" y="720" width="80" height="340"/><rect x="890" y="660" width="60" height="400"/><rect x="960" y="780" width="120" height="280"/>
+      <path d="M125 690 L135 610 L145 690" /><path d="M915 660 L920 560 L925 660"/>
+    </g>
+    <g fill="#29F3FF" opacity=".8" id="windows"></g>
+    <!-- glass pyramids -->
+    <g stroke="#29F3FF" stroke-width="5" stroke-linejoin="round">
+      <polygon points="250,1060 520,700 790,1060" fill="url(#glassP)"/>
+      <line x1="520" y1="700" x2="580" y2="1060" opacity=".6"/>
+      <polygon points="600,1060 760,850 920,1060" fill="url(#glassP)"/>
+    </g>
+    <circle cx="520" cy="700" r="16" fill="#FFE14D"/><line x1="520" y1="700" x2="520" y2="0" stroke="#FFE14D" stroke-width="6" opacity=".25" id="beam"/>
+    <!-- grid floor -->
+    <rect y="1060" width="1080" height="860" fill="url(#floorG)"/>
+    <g id="grid" stroke="#29F3FF" stroke-width="2.5" opacity=".45"></g>
+  </svg>
+
+  <!-- flying microbus -->
+  <div id="bus" class="abs" style="left:150px;top:760px;width:780px;height:470px">
+    <svg width="780" height="470" viewBox="0 0 780 470" aria-hidden="true">
+      <defs>
+        <linearGradient id="busBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D8DCEB"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#29F3FF" stop-opacity=".8"/><stop offset="1" stop-color="#29F3FF" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="390" cy="420" rx="340" ry="44" fill="url(#glow)" id="underglow"/>
+      <!-- thruster flames -->
+      <g id="flames">
+        <path d="M170 360 Q190 450 210 360Z" fill="#FF2E88"/><path d="M180 360 Q190 420 200 360Z" fill="#FFE14D"/>
+        <path d="M570 360 Q590 450 610 360Z" fill="#FF2E88"/><path d="M580 360 Q590 420 600 360Z" fill="#FFE14D"/>
+      </g>
+      <rect x="150" y="335" width="80" height="34" rx="10" fill="#3B3F5C"/><rect x="550" y="335" width="80" height="34" rx="10" fill="#3B3F5C"/>
+      <!-- roof sign -->
+      <g id="roofSign">
+        <rect x="250" y="12" width="280" height="76" rx="14" fill="#0B0F2A" stroke="#FFE14D" stroke-width="5"/>
+        <text x="390" y="68" text-anchor="middle" font-family="Lalezar" font-size="54" fill="#FFE14D">المريخ</text>
+        <rect x="370" y="88" width="40" height="16" fill="#3B3F5C"/>
+      </g>
+      <!-- body -->
+      <path d="M60 140 Q66 104 110 104 L600 104 Q650 104 690 150 L740 230 Q752 250 752 280 L752 330 Q752 352 728 352 L52 352 Q30 352 30 330 L30 180 Q30 140 60 140Z" fill="url(#busBody)" stroke="#1C1030" stroke-width="6"/>
+      <!-- stripe -->
+      <path d="M32 262 L752 262 L752 300 L32 300Z" fill="#1F6FB5"/>
+      <path d="M32 300 L752 300 L752 310 L32 310Z" fill="#29F3FF"/>
+      <!-- windows (rear->front) -->
+      <g fill="#3A2C6E" stroke="#1C1030" stroke-width="5">
+        <rect x="58" y="130" width="110" height="100" rx="12"/><rect x="186" y="130" width="110" height="100" rx="12"/>
+        <rect x="314" y="130" width="110" height="100" rx="12" id="doorWin"/><rect x="442" y="130" width="110" height="100" rx="12"/>
+        <path d="M570 130 L620 130 Q650 130 670 160 L712 232 L570 232Z"/>
+      </g>
+      <!-- passengers silhouettes (packed!) -->
+      <g fill="#1A1238">
+        <circle cx="90" cy="190" r="26"/><circle cx="140" cy="196" r="24"/><circle cx="218" cy="190" r="26"/><circle cx="268" cy="196" r="22"/>
+        <circle cx="474" cy="190" r="26"/><circle cx="524" cy="196" r="24"/>
+      </g>
+      <g id="mummyInBus" opacity="0">
+        <circle cx="370" cy="188" r="28" fill="#E9E1C8"/><g stroke="#B9AE8E" stroke-width="4"><line x1="344" y1="180" x2="396" y2="174"/><line x1="344" y1="196" x2="396" y2="190"/></g>
+        <circle cx="360" cy="186" r="4" fill="#1C1030"/><circle cx="380" cy="184" r="4" fill="#1C1030"/>
+      </g>
+      <!-- robot driver -->
+      <g id="robot" transform="translate(630 190)">
+        <rect x="-38" y="-30" width="76" height="62" rx="14" fill="#9AA3C7" stroke="#1C1030" stroke-width="4"/>
+        <rect x="-28" y="-20" width="56" height="40" rx="8" fill="#0B0F2A"/>
+        <circle cx="-12" cy="-4" r="7" fill="#29F3FF"/><circle cx="12" cy="-4" r="7" fill="#29F3FF"/>
+        <rect id="robMouth" x="-12" y="9" width="24" height="5" rx="2" fill="#29F3FF"/>
+        <!-- tarboosh -->
+        <path d="M-24 -30 L-18 -62 L18 -62 L24 -30Z" fill="#C8202E" stroke="#1C1030" stroke-width="4"/>
+        <path d="M14 -60 Q34 -50 30 -28" stroke="#1C1030" stroke-width="4" fill="none"/><circle cx="30" cy="-26" r="5" fill="#1C1030"/>
+      </g>
+      <!-- door line + wheels-turned-thrusters line -->
+      <line x1="314" y1="240" x2="314" y2="350" stroke="#1C1030" stroke-width="4"/><line x1="424" y1="240" x2="424" y2="350" stroke="#1C1030" stroke-width="4"/>
+      <rect x="730" y="250" width="22" height="34" rx="6" fill="#FFE14D"/>
+      <rect x="30" y="250" width="16" height="34" rx="5" fill="#FF2E88"/>
+      <text x="200" y="335" font-family="Unbounded" font-weight="700" font-size="24" fill="#1C1030" direction="ltr">CAI ✦ 3000</text>
+    </svg>
+  </div>
+
+  <!-- mummy runner -->
+  <div id="mummy" class="abs" style="left:1100px;top:920px;width:220px;height:380px">
+    <svg width="220" height="380" viewBox="0 0 220 380" aria-hidden="true">
+      <g id="mLegA"><rect x="70" y="230" width="38" height="130" rx="18" fill="#E9E1C8" stroke="#8E846A" stroke-width="4"/></g>
+      <g id="mLegB"><rect x="112" y="230" width="38" height="130" rx="18" fill="#DCD3B6" stroke="#8E846A" stroke-width="4"/></g>
+      <rect x="56" y="110" width="108" height="140" rx="40" fill="#E9E1C8" stroke="#8E846A" stroke-width="4"/>
+      <g stroke="#B9AE8E" stroke-width="5"><line x1="58" y1="140" x2="162" y2="128"/><line x1="58" y1="170" x2="162" y2="160"/><line x1="58" y1="200" x2="162" y2="190"/><line x1="58" y1="228" x2="162" y2="220"/></g>
+      <g id="mArm"><rect x="10" y="120" width="110" height="34" rx="17" fill="#E9E1C8" stroke="#8E846A" stroke-width="4" transform="rotate(-25 110 137)"/></g>
+      <circle cx="110" cy="70" r="54" fill="#E9E1C8" stroke="#8E846A" stroke-width="4"/>
+      <g stroke="#B9AE8E" stroke-width="5"><line x1="60" y1="52" x2="160" y2="44"/><line x1="58" y1="88" x2="162" y2="80"/></g>
+      <circle cx="90" cy="68" r="11" fill="#fff"/><circle cx="128" cy="66" r="11" fill="#fff"/><circle cx="86" cy="68" r="5" fill="#1C1030"/><circle cx="124" cy="66" r="5" fill="#1C1030"/>
+      <ellipse id="mMouth" cx="106" cy="98" rx="12" ry="9" fill="#5A1A1A"/>
+      <path id="mTrail" d="M160 60 Q210 40 230 70" stroke="#E9E1C8" stroke-width="12" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div id="eraAD" class="abs" style="top:250px;left:0;right:0;display:flex;justify-content:center;opacity:0">
+    <div style="padding:12px 36px;border:4px solid #29F3FF;border-radius:14px;transform:rotate(3deg);background:rgba(7,11,31,.75);box-shadow:0 0 30px rgba(41,243,255,.5);display:flex;gap:18px;align-items:center">
+      <span class="latin" style="font-size:64px;font-weight:700;color:#29F3FF">3000</span>
+      <span class="display" style="font-size:64px;color:#fff">ميلاديًا</span>
+    </div>
+  </div>
+  <div id="adCards" class="abs" style="left:0;right:0;top:1330px;height:360px">
+    <div id="adc1" class="abs center display" style="top:0;font-size:84px;opacity:0"><span class="grad">الميكروباص بقى بيطير</span></div>
+    <div id="adc2" class="abs center display" style="top:120px;font-size:84px;opacity:0">والسواق.. <span style="color:#29F3FF">روبوت</span></div>
+  </div>
+  <div id="bubbleR1" class="bubble neon tr" style="left:280px;top:580px">المريخ.. المريخ..</div>
+  <div id="bubbleR2" class="bubble neon tr" style="left:120px;top:580px">العاصمة الجديدة عالقمر!</div>
+  <div id="bubbleR3" class="bubble neon tr" style="left:300px;top:580px">واحد كمان ونطلع!</div>
+  <div id="bubbleM1" class="bubble tr" style="left:520px;top:580px">استنى يا اسطى!</div>
+  <div id="bubbleM2" class="bubble tr" style="left:330px;top:580px;font-size:58px">أنا جاي من الأسرة الرابعة!</div>
+  <div id="bubbleR4" class="bubble neon tr" style="left:420px;top:580px">اركب يا حاج..</div>
+  <div id="bubbleR5" class="bubble neon tr" style="left:300px;top:580px;font-size:72px">فاضل واحد كمان!</div>
+</div>
+
+<!-- ============ S6 COMPARE ============ -->
+<div id="cmp" class="layer" style="opacity:0;background:radial-gradient(circle at 50% 30%,#2A0E52 0%,#09030F 75%)">
+  <svg class="abs" width="1080" height="1920" aria-hidden="true"><g id="cmpGrid" stroke="#29F3FF" stroke-width="1.5" opacity=".12"></g></svg>
+  <div id="cmpTitle" class="abs center display" style="top:400px;font-size:96px">في <span class="latin" style="font-size:84px;color:#29F3FF">6000</span> سنة..</div>
+  <!-- right column (read first) -->
+  <div class="abs" style="right:60px;top:620px;width:480px;display:flex;flex-direction:column;gap:26px;align-items:stretch">
+    <div id="colAhead" class="display" style="font-size:66px;text-align:center;color:#FFE14D;opacity:0">اللي اتغيّر</div>
+    <div class="row" id="row1" style="opacity:0;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-radius:24px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14)">
+      <span class="display" style="font-size:52px">العجلة</span>
+      <svg width="60" height="30" viewBox="0 0 60 30" aria-hidden="true"><path d="M58 15 H8 M20 3 L6 15 L20 27" stroke="#FF7A2F" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="display" style="font-size:52px;color:#29F3FF">صاروخ</span>
+    </div>
+    <div class="row" id="row2" style="opacity:0;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-radius:24px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14)">
+      <span class="display" style="font-size:52px">البردي</span>
+      <svg width="60" height="30" viewBox="0 0 60 30" aria-hidden="true"><path d="M58 15 H8 M20 3 L6 15 L20 27" stroke="#FF7A2F" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="display" style="font-size:52px;color:#29F3FF">شاشة</span>
+    </div>
+    <div class="row" id="row3" style="opacity:0;display:flex;align-items:center;justify-content:space-between;padding:18px 26px;border-radius:24px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.14)">
+      <span class="display" style="font-size:52px">الفرعون</span>
+      <svg width="60" height="30" viewBox="0 0 60 30" aria-hidden="true"><path d="M58 15 H8 M20 3 L6 15 L20 27" stroke="#FF7A2F" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span style="display:flex;align-items:center;gap:10px"><span class="latin" style="font-size:26px;font-weight:700;background:#FF2E88;padding:4px 10px;border-radius:8px">LIVE</span><span class="display" style="font-size:52px;color:#29F3FF">لايف</span></span>
+    </div>
+  </div>
+  <!-- left column -->
+  <div class="abs" style="left:60px;top:620px;width:420px;display:flex;flex-direction:column;gap:26px;align-items:center">
+    <div id="colBhead" class="display" style="font-size:66px;text-align:center;color:#FF2E88;opacity:0">اللي ما اتغيّرش</div>
+    <div id="stamp" style="opacity:0;margin-top:40px;width:400px;padding:30px 20px;border:8px solid #FF2E88;border-radius:22px;transform:rotate(-8deg);text-align:center;box-shadow:0 0 40px rgba(255,46,136,.5);background:rgba(255,46,136,.08)">
+      <div class="display" style="font-size:86px;line-height:1.15;color:#fff">واحد كمان<br>ونطلع</div>
+    </div>
+  </div>
+  <div id="cmpFoot" class="abs center display" style="top:1360px;font-size:64px;opacity:0;color:rgba(255,255,255,.9)">الريّس هو هو.. <span class="grad">بس اتحدّث</span></div>
+</div>
+
+<!-- ============ S8 END CARD ============ -->
+<div id="end" class="layer" style="opacity:0;background:radial-gradient(circle at 50% 35%,#5A1585 0%,#24093F 45%,#09030F 100%)">
+  <svg id="endEye" class="abs" style="left:395px;top:300px" width="290" height="355" viewBox="580 580 842 1031" aria-hidden="true">
+    <g fill="none" stroke="url(#eyeG)">
+      <path d="M670.5 999.5 L824.6 845.2 A249 249 0 0 1 1176.4 845.2 L1331.5 999.5 L1176.4 1153.8 A249 249 0 0 1 824.6 1153.8 Z" stroke-width="72"/>
+      <circle cx="1000" cy="999.5" r="92.5" stroke-width="71"/>
+      <path d="M770.9 727.2 A373 373 0 0 1 1306 807.1" stroke-width="56" stroke-linecap="round"/>
+      <path d="M930 1236 L930 1420 Q930 1482 872 1506" stroke-width="56" stroke-linecap="round"/>
+      <path d="M1080 1230 L1220 1370 Q1262 1420 1240 1480 Q1210 1546 1146 1546 Q1080 1544 1064 1478 Q1058 1420 1121 1402" stroke-width="50" stroke-linecap="round"/>
+    </g>
+    <rect x="975" y="974.5" width="50" height="50" transform="rotate(45 1000 999.5)" fill="#29F3FF"/>
+  </svg>
+  <div id="endWord" class="abs center display" style="top:680px;font-size:120px">مصر <span class="latin grad" style="font-size:104px;font-weight:700">3000</span></div>
+  <div id="endEp" class="abs center" style="top:850px"><div class="display" style="font-size:58px;color:rgba(255,255,255,.85)">الحلقة 4: <span style="color:#FFE14D">واحد كمان ونطلع</span></div></div>
+  <div id="endNext" class="abs center" style="top:990px">
+    <div class="display" style="font-size:52px;color:#29F3FF">الحلقة الجاية</div>
+    <div class="display" style="font-size:110px;margin-top:4px"><span class="grad">الطابور</span></div>
+  </div>
+  <div id="endCta" class="abs" style="top:1290px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:22px">
+    <div style="display:flex;align-items:center;gap:16px;padding:18px 40px;border-radius:999px;background:linear-gradient(90deg,#FFE14D,#FF7A2F);color:#1C1030;font-size:44px;font-weight:700">
+      <svg id="bell" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" fill="none" stroke="#1C1030" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      <span>تابعنا وفعّل الجرس</span>
+    </div>
+    <div class="latin" style="font-size:40px;font-weight:700">@masr_3000</div>
+  </div>
+</div>
+
+<!-- ============ GLOBAL ============ -->
+<div id="hdr">
+  <div class="pill" style="background:rgba(7,11,31,.7);border:2px solid rgba(255,255,255,.2)">مصر <span class="latin" style="font-size:24px">3000</span></div>
+  <div class="pill" style="background:linear-gradient(90deg,#FFE14D,#FF7A2F);color:#1C1030">الحلقة 4</div>
+</div>
+<div id="caps"></div>
+<svg id="grain" width="1080" height="1920" aria-hidden="true"><filter id="nz"><feTurbulence id="turb" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#nz)"/></svg>
+<div id="vig"></div>
+<div id="flash"></div>
+</div>
+
+<script src="gsap.min.js"></script>
+<script>
+// ---------- deterministic helpers ----------
+let seed=12345; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+// build procedural bits
+(function(){
+  const rays=$('#introRays g'); for(let i=0;i<24;i++){el('path',{d:'M-14 0 L14 0 L4 -1100 L-4 -1100Z',transform:`rotate(${i*15})`},rays)}
+  const st=$('#stars'); for(let i=0;i<90;i++){el('circle',{cx:rnd()*1080,cy:rnd()*700,r:rnd()*2.6+0.6,opacity:0.3+rnd()*0.7},st)}
+  const w=$('#windows'); [[0,760,90],[100,690,70],[180,800,110],[800,720,80],[890,660,60],[960,780,120]].forEach(([x,y,wd])=>{for(let r=y+20;r<1040;r+=38)for(let c=x+12;c<x+wd-14;c+=24)if(rnd()>.45)el('rect',{x:c,y:r,width:12,height:18},w)});
+  const g=$('#grid'); for(let i=-12;i<=12;i++)el('line',{x1:540+i*30,y1:1060,x2:540+i*190,y2:1920},g);
+  for(let k=0;k<12;k++){const y=1060+Math.pow(k/11,2)*860;el('line',{x1:0,y1:y,x2:1080,y2:y,class:'hl'},g)}
+  const cg=$('#cmpGrid'); for(let x=0;x<=1080;x+=60)el('line',{x1:x,y1:0,x2:x,y2:1920},cg); for(let y=0;y<=1920;y+=60)el('line',{x1:0,y1:y,x2:1080,y2:y},cg);
+  const wl=$('#warpLines'); for(let i=0;i<70;i++){const a=rnd()*360,l=200+rnd()*900,c=['#29F3FF','#FF2E88','#FFE14D','#fff'][i%4];el('line',{x1:0,y1:60+rnd()*120,x2:0,y2:60+l,stroke:c,'stroke-width':2+rnd()*6,'stroke-linecap':'round',transform:`rotate(${a})`,class:'wl'},wl)}
+})();
+
+// ---------- captions (narrator only, whole-word phrases) ----------
+const CAPS=[
+ [2.81,5.24,'الحلقة الرابعة من مصر <span class="latin" style="font-size:46px">3000</span>'],
+ [5.32,7.00,'النهارده هنثبت إن فيه'],
+ [7.04,8.84,'<b>حاجة واحدة بس</b> في مصر'],
+ [8.88,11.10,'ما اتغيّرتش من <span class="latin" style="font-size:46px">6000</span> سنة'],
+ [11.50,13.74,'سنة <span class="latin" style="font-size:46px">3000</span> قبل الميلاد'],
+ [13.78,15.84,'أول مواصلة عامة في التاريخ:'],
+ [15.94,16.98,'<b>المعدية</b>'],
+ [17.06,19.40,'والريّس قاعد.. <b>ومستني</b>'],
+];
+const capBox=$('#caps');
+const tl=gsap.timeline({paused:true,defaults:{ease:'power3.out'}});
+CAPS.forEach(([a,b,h])=>{const d=document.createElement('div');d.className='cap';d.innerHTML=h;capBox.appendChild(d);
+  tl.fromTo(d,{autoAlpha:0,y:24,filter:'blur(10px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:.22},a)
+    .to(d,{autoAlpha:0,y:-10,duration:.15,ease:'power2.in'},b)});
+
+// helper: talking mouth
+function talk(sel,start,end,prop='scaleY',amp=2.2,per=.12){
+  const n=Math.max(1,Math.floor((end-start)/per));
+  tl.fromTo(sel,{[prop]:1},{[prop]:amp,duration:per/2,repeat:n,yoyo:true,ease:'sine.inOut',transformOrigin:'50% 50%'},start).set(sel,{[prop]:1},end);
+}
+function bubble(sel,a,b){tl.fromTo(sel,{autoAlpha:0,scale:.4,rotation:-6},{autoAlpha:1,scale:1,rotation:0,duration:.35,ease:'back.out(2.2)'},a).to(sel,{autoAlpha:0,scale:.85,duration:.15,ease:'power2.in'},b)}
+
+// ================= S0 logo (0 - 2.6) =================
+const drawPaths=[...document.querySelectorAll('#logoEye .draw > *')];
+drawPaths.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
+tl.set('#intro',{autoAlpha:1},0)
+  .to(drawPaths,{strokeDashoffset:0,duration:1.1,stagger:.12,ease:'power2.inOut'},0.05)
+  .fromTo('#eyeGem',{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.4,ease:'back.out(3)'},1.0)
+  .fromTo('#logoWord',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.5},1.1)
+  .fromTo('#epBadge',{autoAlpha:0,scale:.5},{autoAlpha:1,scale:1,duration:.45,ease:'back.out(2.5)'},1.6)
+  .fromTo('#redact',{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.4},2.0)
+  .fromTo('#introRays',{rotation:0,svgOrigin:'540 700'},{rotation:40,duration:11,ease:'none'},0)
+// 4.2: logo floats up small, keep the mystery
+  .to(['#logoEye'],{y:-140,scale:.55,duration:.7,ease:'power3.inOut'},6.6)
+  .to(['#logoWord','#epBadge','#redact'],{autoAlpha:0,y:-40,duration:.35,ease:'power2.in'},6.6)
+  .fromTo('#oneThing',{autoAlpha:0,scale:1.4},{autoAlpha:1,scale:1,duration:.35,ease:'back.out(2)'},7.04)
+  .fromTo('#counterWrap',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.35},8.88);
+const cnt={v:0};
+tl.to(cnt,{v:6000,duration:1.3,ease:'power2.out',onUpdate:()=>{$('#counter').textContent=Math.round(cnt.v)}},9.6)
+  .fromTo('#counter',{scale:1},{scale:1.12,duration:.12,yoyo:true,repeat:1,transformOrigin:'50% 50%'},10.9)
+  .to('#intro',{autoAlpha:0,duration:.3},11.2);
+
+// ================= S2 BC (11.2 - 22.5) =================
+tl.set('#bc',{autoAlpha:1},11.2)
+  .fromTo('#bc',{scale:1.12},{scale:1,duration:11.3,ease:'none',transformOrigin:'50% 40%'},11.2)
+  .fromTo('#eraBC',{autoAlpha:0,scale:2.2,rotation:8},{autoAlpha:1,scale:1,rotation:0,duration:.35,ease:'power4.in'},11.5)
+  .fromTo('#boat',{x:-60},{x:0,duration:3,ease:'power2.out'},11.2)
+  .to('#boat',{y:-14,rotation:-1.2,duration:.9,repeat:11,yoyo:true,ease:'sine.inOut',transformOrigin:'50% 80%'},11.2)
+  .to('#waves path',{x:24,duration:1.2,repeat:8,yoyo:true,ease:'sine.inOut',stagger:.15},11.2)
+  .fromTo('#labelFerry',{autoAlpha:0,scale:.4},{autoAlpha:1,scale:1,duration:.35,ease:'back.out(2.4)'},15.94)
+  .to('#labelFerry',{autoAlpha:0,duration:.2},18.8)
+  .fromTo('#waitDots',{autoAlpha:0},{autoAlpha:1,duration:.1},18.5)
+  .to('#waitDots',{autoAlpha:.2,duration:.25,repeat:3,yoyo:true},18.6)
+  .set('#waitDots',{autoAlpha:0},19.55)
+  // boatman shouts at 19.6
+  .to('#bmHead',{rotation:-8,y:-6,duration:.2,svgOrigin:'82 80'},19.5)
+  .fromTo('#signBC',{rotation:0},{rotation:6,duration:.12,repeat:9,yoyo:true,svgOrigin:'427 170'},19.6);
+talk('#bmMouth',19.62,21.4,'scaleY',3,.14);
+bubble('#bubbleBC',19.6,21.9);
+tl.to('#bc',{autoAlpha:0,duration:.25},22.35);
+
+// ================= S4 WARP (22.3 - 24.1) =================
+const years=[['3000','قبل الميلاد'],['2026','ميلاديًا'],['2500','ميلاديًا'],['2999','ميلاديًا']];
+const yr={i:0};
+tl.set('#warp',{autoAlpha:1},22.35)
+  .fromTo('#warpLines',{rotation:0,scale:.3,svgOrigin:'540 900'},{rotation:120,scale:2.2,duration:1.75,ease:'power2.in'},22.35)
+  .fromTo('#yearRoll',{scale:1},{scale:1.25,duration:1.7,ease:'power2.in'},22.35)
+  .to(yr,{i:3.99,duration:1.4,ease:'power1.in',onUpdate:()=>{const y=years[Math.floor(yr.i)];$('#yearRoll').textContent=y[0];$('#yearEra').textContent=y[1]}},22.6)
+  .to('#flash',{opacity:1,duration:.08,ease:'none'},24.05)
+  .set('#warp',{autoAlpha:0},24.13)
+  .to('#flash',{opacity:0,duration:.45,ease:'power2.out'},24.13);
+
+// ================= S5 AD (24.1 - 33.4) =================
+tl.set('#ad',{autoAlpha:1},24.12)
+  .set('#hdr',{autoAlpha:1},24.12)
+  .fromTo('#ad',{scale:1.15},{scale:1,duration:1.2,ease:'power3.out',transformOrigin:'50% 45%'},24.12)
+  .fromTo('#eraAD',{autoAlpha:0,scale:2.2,rotation:-8},{autoAlpha:1,scale:1,rotation:0,duration:.35,ease:'power4.in'},24.3)
+  .fromTo('#bus',{x:900,y:-120,rotation:-6},{x:0,y:0,rotation:0,duration:1.1,ease:'power3.out'},25.0)
+  .to('#bus',{y:-18,duration:.8,repeat:25,yoyo:true,ease:'sine.inOut'},26.1)
+  .to('#flames',{scaleY:.6,duration:.07,repeat:300,yoyo:true,svgOrigin:'390 360'},24.12)
+  .to('#underglow',{opacity:.5,duration:.4,repeat:50,yoyo:true},24.12)
+  .to('#beam',{opacity:.05,duration:.6,repeat:30,yoyo:true},24.12)
+  .to('#grid .hl',{y:'+=40',duration:1,repeat:23,ease:'none'},24.12)
+  .fromTo('#adc1',{autoAlpha:0,y:30,filter:'blur(10px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:.3},25.4)
+  .fromTo('#adc2',{autoAlpha:0,y:30,filter:'blur(10px)'},{autoAlpha:1,y:0,filter:'blur(0px)',duration:.3},26.4)
+  .fromTo('#robot',{scale:1},{scale:1.25,duration:.18,yoyo:true,repeat:1,svgOrigin:'630 190'},26.4)
+  .to(['#adc1','#adc2'],{autoAlpha:0,duration:.2},27.5)
+  .fromTo('#roofSign',{scale:1},{scale:1.12,duration:.15,repeat:5,yoyo:true,svgOrigin:'390 50'},27.85);
+talk('#robMouth',27.85,33.2,'scaleX',2.4,.12);
+bubble('#bubbleR1',27.85,29.62); bubble('#bubbleR2',29.66,31.3); bubble('#bubbleR3',31.68,33.35);
+tl.to('#ad',{autoAlpha:0,duration:.25},33.4).set('#hdr',{autoAlpha:0},33.4);
+
+// ================= S6 COMPARE (33.6 - 40.3) =================
+tl.set('#cmp',{autoAlpha:1},33.6)
+  .fromTo('#cmpTitle',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.4},33.7)
+  .fromTo('#colAhead',{autoAlpha:0,x:60},{autoAlpha:1,x:0,duration:.3},34.2)
+  .fromTo('#row1',{autoAlpha:0,x:80},{autoAlpha:1,x:0,duration:.35,ease:'back.out(1.6)'},34.7)
+  .fromTo('#row2',{autoAlpha:0,x:80},{autoAlpha:1,x:0,duration:.35,ease:'back.out(1.6)'},35.5)
+  .fromTo('#row3',{autoAlpha:0,x:80},{autoAlpha:1,x:0,duration:.35,ease:'back.out(1.6)'},36.3)
+  .fromTo('#colBhead',{autoAlpha:0,x:60},{autoAlpha:1,x:0,duration:.3},37.3)
+  .fromTo('#stamp',{autoAlpha:0,scale:3,rotation:-30},{autoAlpha:1,scale:1,rotation:-8,duration:.28,ease:'power4.in'},38.0)
+  .fromTo('#cmp',{x:0},{x:14,duration:.05,repeat:5,yoyo:true,ease:'none'},38.28)
+  .fromTo('#cmpFoot',{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.35},38.9)
+  .to('#cmp',{autoAlpha:0,duration:.2},40.25);
+
+// ================= S7 MUMMY (40.4 - 46.9) =================
+tl.set('#ad',{autoAlpha:1,scale:1},40.4).set('#hdr',{autoAlpha:1},40.4)
+  .set(['#bubbleR1','#bubbleR2','#bubbleR3'],{autoAlpha:0},40.4)
+  .fromTo('#ad',{filter:'saturate(0)'},{filter:'saturate(1)',duration:.4,immediateRender:false},40.4)
+  .fromTo('#mummy',{x:0},{x:-420,duration:2.0,ease:'power1.out'},40.6)
+  .to('#mLegA',{rotation:30,duration:.1,repeat:19,yoyo:true,svgOrigin:'89 240'},40.6)
+  .to('#mLegB',{rotation:-30,duration:.1,repeat:19,yoyo:true,svgOrigin:'131 240'},40.6)
+  .to('#mArm',{rotation:20,duration:.15,repeat:13,yoyo:true,svgOrigin:'110 137'},40.6)
+  .to('#mummy',{y:-14,duration:.1,repeat:19,yoyo:true,ease:'sine.inOut'},40.6)
+  // hop into door
+  .to('#mummy',{x:-560,y:-200,scale:.5,duration:.45,ease:'power2.in'},43.55)
+  .set('#mummy',{autoAlpha:0},44.0)
+  .set('#mummyInBus',{opacity:1},44.0)
+  .fromTo('#bus',{scaleY:1},{scaleY:.92,duration:.1,yoyo:true,repeat:1,transformOrigin:'50% 100%'},44.0);
+talk('#mMouth',41.0,43.4,'scaleY',1.8,.12);
+bubble('#bubbleM1',41.0,42.0); bubble('#bubbleM2',42.05,43.5);
+bubble('#bubbleR4',44.15,44.95); bubble('#bubbleR5',45.0,46.7);
+talk('#robMouth',45.0,46.55,'scaleX',2.4,.12);
+tl.to('#ad',{autoAlpha:0,duration:.25},46.85).set('#hdr',{autoAlpha:0},46.85);
+
+// ================= S8 END (47.0 - 54) =================
+tl.set('#end',{autoAlpha:1},47.0)
+  .fromTo('#endEye',{scale:0,rotation:-90,transformOrigin:'50% 50%'},{scale:1,rotation:0,duration:.6,ease:'back.out(1.8)'},47.0)
+  .fromTo('#endWord',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.4},47.3)
+  .fromTo('#endEp',{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.4},47.6)
+  .fromTo('#endNext',{autoAlpha:0,scale:.6},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(2)'},48.4)
+  .fromTo('#endCta',{autoAlpha:0,y:40},{autoAlpha:1,y:0,duration:.45},49.2)
+  .to('#bell',{rotation:18,duration:.08,repeat:9,yoyo:true,transformOrigin:'50% 10%'},49.8)
+  .to('#endEye',{y:-10,duration:1.2,repeat:3,yoyo:true,ease:'sine.inOut'},47.6)
+  .to({}, {duration:.01},54);
+
+// grain flicker (deterministic via seed per frame)
+window.DURATION=54;
+window.seek=function(t){ tl.seek(t,false); $('#turb').setAttribute('seed', 1+Math.floor(t*12)%7); };
+window.ready=document.fonts.ready.then(()=>{window.seek(0);return true});
+</script>
+</body>
+</html>
