@@ -3,17 +3,15 @@
 Runs once a day (early morning, Cairo time) until 2026-12-31. The series started
 2026-11-05; Nov 5–6 were built by hand.
 
-Instagram keeps the full day (5 Stories + 6 Reels). TikTok gets **3 posts a day** only (engagement plan
-approved by Youssef on 2026-12-14: at ~11 a day only the first 5–6 got views and weekly views fell 47%).
+Instagram gets 5 Stories + **2 Reels a day**, TikTok **3 posts a day** (Youssef's engagement plan, 2026-12-14:
+posting ~11 a day left most posts with almost no reach; on TikTok weekly views fell 47%).
 
 | time (Cairo) | Instagram | TikTok |
 |---|---|---|
 | after each of the 5 prayers | dua / dhikr Story | — |
-| 10:00 and 18:00 | Reel with a recitation | — |
-| sunrise+10, sunset-20, 20:00 | design (dhikr / ayah / Quranic dua) with a recitation, as a Reel | — |
 | 12:30 (Friday 13:30) | hadith of the day Reel | hadith of the day |
 | 17:00 | — | verse of the day (even days) or Quranic dua (odd days): the sunset / 20:00 video |
-| 21:00 | — | recitation: the 18:00 Reel cut to 10–15 s (`*-reel2-tiktok.mp4`) |
+| 21:00 | recitation Reel (`*-reel2.mp4`, full) | recitation: the same Reel cut to 10–15 s (`*-reel2-tiktok.mp4`) |
 
 TikTok videos are 10–15 s; recitation audio and the ayah text start on the first frame (no silent or slow intro).
 Hashtags: `#باقيات` plus three topic tags; never `#الباقيات_الصالحات` (the page name is «باقيات»).
@@ -45,14 +43,16 @@ Never delete anything already published.
 6. **Schedule.** `node payloads.js $D <sha>` prints one entry per post that is still in the future.
    For each entry call Metricool `createScheduledPost` with its `blogId`, `date` and `info`
    (pass `info` as a JSON string). Do not change the caption text.
-   While Metricool is blocked by its account limit (every publish fails), skip this and rely on step 6b.
+   While Metricool is blocked by its account limit (every publish fails), skip this and rely on steps 6b and 6c.
+   Note: `payloads.js` still lists the old full schedule (every post on both networks); if Metricool is used again,
+   send only the posts that `tiktok_entries.js` and `instagram_entries.js` print, at their times.
 6b. **TikTok on Buffer.** `node tiktok_entries.js $D <sha>` prints the day's 3 TikTok posts still in the future
    (12:30 hadith, 17:00 verse or Quranic dua, 21:00 recitation). For each, Buffer `create_post` on the TikTok channel
    `6aff60adece6dfde5f252ec4`, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` as printed, `text` unchanged,
    and one asset `{video:{url}}`. Three posts always fit in Buffer's 10-post limit, so no `send_later` is needed for TikTok.
    Skip a post already scheduled on Buffer at that time.
 6c. **Instagram on Buffer.** `node instagram_entries.js $D <sha>` prints the day's Instagram posts still in the future
-   (5 dua Stories and 6 Reels). For each, Buffer `create_post` on the Instagram channel `6b205295b77058c040c32105`
+   (5 dua Stories and 2 Reels: 12:30 hadith, 21:00 recitation). For each, Buffer `create_post` on the Instagram channel `6b205295b77058c040c32105`
    (@baqiiyaat, business), `schedulingType: automatic`, `mode: customScheduled`, `dueAt` as printed, and:
    - story: `metadata:{instagram:{type:'story', shouldShareToFeed:false}}`, no text,
      asset `{image:{url, metadata:{altText:'دعاء بعد الصلاة'}}}`;
