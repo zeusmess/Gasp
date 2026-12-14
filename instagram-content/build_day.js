@@ -144,7 +144,7 @@ async function buildReel(page, plan, post, base, cache) {
   let audio = true;
   for (const p of pieces) { p.path = await fetchAudio(p.file, cache); if (!p.path) audio = false; }
 
-  const label = `سورة ${surahName(s)}`, sub = audio ? 'بصوت الشيخ محمد صديق المنشاوي' : '';
+  const label = `سورة ${surahName(s)}`, sub = '';  // no reciter name on the design
   const segs = []; let t = INTRO;
   for (const p of pieces) {
     const total = audio ? duration(p.path) : p.texts.reduce((x, y) => x + Math.max(3.5, y.length * 0.11), 0);
