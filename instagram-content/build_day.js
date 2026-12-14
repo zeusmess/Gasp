@@ -59,12 +59,12 @@ const CTAS = [
 ];
 const TAGS = {
   dua: '#دعاء #أدعية #ذكر_الله #اسلام #الباقيات_الصالحات',
-  reel: '#قرآن #تلاوة_خاشعة #المنشاوي #قرآن_كريم #الباقيات_الصالحات',
+  reel: '#قرآن #تلاوة_خاشعة #قرآن_كريم #الباقيات_الصالحات',
   hadith: '#حديث_شريف #سنة_نبوية #حديث #اسلام #الباقيات_الصالحات',
   qdua: '#دعاء #أدعية_قرآنية #قرآن #ربنا #الباقيات_الصالحات',
   ayah: '#آية #قرآن #آيات_قرآنية #تدبر #الباقيات_الصالحات',
 };
-const REEL_HOOKS = ['اسمعها للآخر 🎧', 'تلاوة تريّح القلب 🤍', 'آية النهارده 🎧', 'خد دقيقة مع كلام الله 🤍', 'صوت الشيخ المنشاوي 🎧'];
+const REEL_HOOKS = ['اسمعها للآخر 🎧', 'تلاوة تريّح القلب 🤍', 'آية النهارده 🎧', 'خد دقيقة مع كلام الله 🤍', 'تلاوة خاشعة 🎧'];
 
 function cairoMinutes(date) {
   const f = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false });
@@ -186,10 +186,10 @@ async function buildReel(page, plan, post, base, cache) {
 
   const caption = [pick(REEL_HOOKS, plan.idx + (post.id === 'reel2' ? 2 : 0)), '',
     `﴿${ayahRange(post.ayah)}﴾`, refShort(post.ayah).replace('[', '[سورة '),
-    audio ? '🎧 بصوت الشيخ محمد صديق المنشاوي' : null, '',
+    '',
     pick(CTAS, plan.idx + (post.id === 'reel2' ? 1 : 0)), '', TAGS.reel].filter(x => x !== null).join('\n');
   return { audio, seconds: +T.toFixed(1), caption, file: path.basename(base) + '.mp4', cover: path.basename(base) + '-cover.png',
-    title: `${label} | تلاوة الشيخ المنشاوي` };
+    title: `${label} | تلاوة خاشعة` };
 }
 
 async function buildImage(page, plan, post, base) {
@@ -255,7 +255,7 @@ async function buildPhotoVideo(page, plan, post, base, cache, card, caption) {
   if (await new Promise(r => ff.on('close', r)) !== 0) throw new Error('ffmpeg failed for ' + post.id);
   await page.screenshot({ path: base + '-tiktok-cover.png' });
   const lines = caption.split('\n'), tags = lines.pop();
-  const tkCaption = [...lines, audioPath ? `🎧 في الخلفية: ${refShort(post.bgAyah).replace('[', '[سورة ')} بصوت ${rc.name}` : null, '', tags + ' #قرآن_كريم']
+  const tkCaption = [...lines, audioPath ? `🎧 في الخلفية: ${refShort(post.bgAyah).replace('[', '[سورة ')}` : null, '', tags + ' #قرآن_كريم']
     .filter(x => x !== null).join('\n').replace(/\n{3,}/g, '\n\n');
   return { tiktokFile: path.basename(base) + '-tiktok.mp4', tiktokCover: path.basename(base) + '-tiktok-cover.png',
     tiktokCaption: tkCaption, audio: !!audioPath, reciter: rc.name, bgAyah: post.bgAyah.slice(0, 2).join(':'), seconds: +T.toFixed(1) };
