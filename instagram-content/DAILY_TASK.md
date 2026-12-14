@@ -47,8 +47,16 @@ Each day Instagram and TikTok get the same posts at the same times; only the pra
    `list_posts` (status scheduled) for organization `6aff6074baea5abaa374e052`, schedule only as many as fit,
    earliest first, and for the rest call `send_later` at 08:00 Cairo time with a message asking to schedule
    the remaining TikTok posts of $D on Buffer (by id). Skip a post already scheduled on Buffer at that time.
+6c. **Instagram on Buffer.** `node instagram_entries.js $D <sha>` prints the day's Instagram posts still in the future
+   (5 dua Stories and 6 Reels). For each, Buffer `create_post` on the Instagram channel `6b205295b77058c040c32105`
+   (@baqiiyaat, business), `schedulingType: automatic`, `mode: customScheduled`, `dueAt` as printed, and:
+   - story: `metadata:{instagram:{type:'story', shouldShareToFeed:false}}`, no text,
+     asset `{image:{url, metadata:{altText:'دعاء بعد الصلاة'}}}`;
+   - reel: `metadata:{instagram:{type:'reel', shouldShareToFeed:true}}`, `text` unchanged, asset `{video:{url}}`.
+   The 10-post limit applies per channel: handle the overflow the same way as 6b, in the same 08:00 `send_later`.
+   Create posts one at a time; after a worker restart check `list_posts` before continuing, so nothing is duplicated.
 7. **Report.** One short message in Egyptian Arabic: the times of the posts and stories, the ayah of each Reel,
-   whether the recitation audio was included, how many TikTok posts went to Buffer, and any post that failed
+   whether the recitation audio was included, how many TikTok and Instagram posts went to Buffer, and any post that failed
    (check Buffer `list_posts` with status error/sent for the previous day).
 
 Never invent or retype Quran text: it comes only from `quran-json` via `build_day.js`.
