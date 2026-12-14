@@ -1,13 +1,30 @@
 // TikTok posts for Buffer: node tiktok_entries.js <date> <sha>
-// Prints one JSON entry per TikTok post still in the future: { id, dueAt, kind: 'video'|'image', url, text, altText }.
-// Uses payloads.js so captions and media are exactly the ones prepared for Metricool.
-const { execFileSync } = require('child_process');
+// Three posts a day (Cairo time), from the day's posts.json:
+//   12:30 (Friday 13:30)  hadith of the day
+//   17:00                 verse of the day (even days) or a dua from the Quran (odd days)
+//   21:00                 recitation (the evening Reel, cut to 10–15 s)
+// Prints one JSON entry per post still in the future: { id, dueAt, kind: 'video', url, text, altText }.
+const fs = require('fs');
+const path = require('path');
 const [date, sha] = process.argv.slice(2);
-const out = execFileSync('node', [__dirname + '/payloads.js', date, sha], { stdio: ['ignore', 'pipe', 'ignore'] }).toString();
-const list = JSON.parse(out.slice(out.indexOf('[')));
-const res = list.filter(e => e.info.providers.some(p => p.network === 'tiktok')).map(e => {
-  const url = e.info.media[0];
-  return { id: e.id, dueAt: e.date, kind: /\.mp4$/.test(url) ? 'video' : 'image', url, text: e.info.text,
-    altText: e.info.text.split('\n').filter(Boolean).slice(0, 2).join(': ').replace(/[🤲🤍🎧]/g, '').trim() };
-});
+if (!date || !sha) { console.error('usage: node tiktok_entries.js <date> <commit-sha>'); process.exit(2); }
+const { posts } = JSON.parse(fs.readFileSync(path.join(__dirname, 'out', date, 'posts.json'), 'utf8'));
+const base = `https://raw.githubusercontent.com/zeusmess/Gasp/${sha}/instagram-content/out/${date}`;
+const byId = id => posts.find(p => p.id === id);
+const even = Math.floor(Date.parse(date + 'T12:00:00Z') / 864e5) % 2 === 0;
+const hadith = byId('hadith');
+const plan = [
+  [hadith, hadith && hadith.time],
+  [byId(even ? 'sunset' : 'evening'), '17:00'],
+  [byId('reel2'), '21:00'],
+];
+const res = [];
+for (const [p, time] of plan) {
+  if (!p || !p.tiktokFile) { console.error('missing TikTok video for', p ? p.id : '?'); continue; }
+  const dueAt = `${date}T${time}:00+02:00`;
+  if (Date.parse(dueAt) < Date.now() + 3 * 60e3) { console.error(`skip ${p.id}: ${time} already passed`); continue; }
+  const text = p.tiktokCaption;
+  res.push({ id: `${p.id}-tiktok`, dueAt, kind: 'video', url: `${base}/${p.tiktokFile}`, text,
+    altText: text.split('\n').filter(Boolean).slice(0, 2).join(': ').replace(/[🤲🤍🎧]/g, '').trim() });
+}
 console.log(JSON.stringify(res, null, 1));

@@ -20,7 +20,7 @@ for (const p of posts) {
     shortener: false, smartLinkData: { ids: [] }, mediaAltText: [],
     publicationDate: { dateTime: `${date}T${p.time}:00`, timezone: 'Africa/Cairo' } };
   const tiktokData = extra => ({ privacyOption: 'PUBLIC_TO_EVERYONE', disableComment: false, disableDuet: false, disableStitch: false,
-    commercialContentThirdParty: false, commercialContentOwnBrand: false, autoAddMusic: false, title: p.title || 'الباقيات الصالحات', ...extra });
+    commercialContentThirdParty: false, commercialContentOwnBrand: false, autoAddMusic: false, title: p.title || 'باقيات', ...extra });
   const entry = (id, info) => out.push({ id, time: p.time, audio: p.audio, blogId: '7891780', date: `${date}T${p.time}:00+02:00`, info });
   if (p.kind === 'story') {
     // Instagram Story (a Story on its own carries no text); the same image as a TikTok photo post
@@ -47,7 +47,7 @@ for (const p of posts) {
     tiktokData: {
       privacyOption: 'PUBLIC_TO_EVERYONE', disableComment: false, disableDuet: false, disableStitch: false,
       commercialContentThirdParty: false, commercialContentOwnBrand: false, autoAddMusic: false,
-      title: p.title || 'الباقيات الصالحات', ...(video ? {} : { photoCoverIndex: 0 }),
+      title: p.title || 'باقيات', ...(video ? {} : { photoCoverIndex: 0 }),
     },
   };
   if (video) info.videoThumbnailUrl = `${base}/${p.cover}`;

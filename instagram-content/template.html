@@ -257,6 +257,11 @@ window.setSegT = (t) => {
   const fadeOut = i < SEG.length - 1 ? clamp((sg.end - t) / 0.35) : 1;
   const show = (id, a0, a1) => { const k = win(t, a0, a1) * fadeOut; const e = document.getElementById(id);
     e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 14}px)`; };
+  if (first) {  // the first ayah is fully on screen from frame 0 (no slow intro)
+    ['label', 'sub', 'note', 'source'].forEach(id => { const e = document.getElementById(id); e.style.opacity = fadeOut; e.style.transform = ''; });
+    words.forEach(w => { w.style.opacity = fadeOut; w.style.transform = ''; w.style.filter = ''; });
+    return;
+  }
   const s0 = sg.start + 0.05;
   show('label', s0, s0 + 0.6); show('sub', s0 + 0.2, s0 + 0.8);
   const span = Math.min((sg.end - sg.start) * 0.55, Math.max(1.2, words.length * 0.28));

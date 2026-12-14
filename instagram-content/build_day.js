@@ -22,7 +22,8 @@ const fileUrl = f => f ? 'file://' + f : null;   // null: no clip, the colour ba
 
 const START = '2026-11-05', END = '2026-12-31';
 const TZ = 'Africa/Cairo';
-const FPS = 30, INTRO = 0.3, OUTRO = 1.8;
+const FPS = 30, INTRO = 0, OUTRO = 1.8;   // recitation starts on the first frame
+const TK_MIN = 10, TK_MAX = 15;          // TikTok videos are 10–15 seconds
 const RECITER = 'Minshawy_Murattal_128kbps';
 const AUDIO_URL = (f, r = RECITER) => `https://everyayah.com/data/${r}/${f}`;
 // reciters that take turns under the TikTok photo-videos
@@ -58,11 +59,12 @@ const CTAS = [
   '💬 ابعته لحد بتحبه.', '🤍 تابع الحساب عشان يوصلك كل يوم.',
 ];
 const TAGS = {
-  dua: '#دعاء #أدعية #ذكر_الله #اسلام #الباقيات_الصالحات',
-  reel: '#قرآن #تلاوة_خاشعة #قرآن_كريم #الباقيات_الصالحات',
-  hadith: '#حديث_شريف #سنة_نبوية #حديث #اسلام #الباقيات_الصالحات',
-  qdua: '#دعاء #أدعية_قرآنية #قرآن #ربنا #الباقيات_الصالحات',
-  ayah: '#آية #قرآن #آيات_قرآنية #تدبر #الباقيات_الصالحات',
+  // the page is «باقيات»: #باقيات plus three topic tags
+  dua: '#باقيات #دعاء #أدعية #ذكر_الله',
+  reel: '#باقيات #قرآن #تلاوة_خاشعة #قرآن_كريم',
+  hadith: '#باقيات #حديث_شريف #سنة_نبوية #حديث_اليوم',
+  qdua: '#باقيات #دعاء #أدعية_قرآنية #قرآن',
+  ayah: '#باقيات #آية #قرآن #تدبر',
 };
 const REEL_HOOKS = ['اسمعها للآخر 🎧', 'تلاوة تريّح القلب 🤍', 'آية النهارده 🎧', 'خد دقيقة مع كلام الله 🤍', 'تلاوة خاشعة 🎧'];
 
@@ -147,6 +149,7 @@ async function buildReel(page, plan, post, base, cache) {
   const label = `سورة ${surahName(s)}`, sub = '';  // no reciter name on the design
   const segs = []; let t = INTRO;
   for (const p of pieces) {
+    p.t0 = t;
     const total = audio ? duration(p.path) : p.texts.reduce((x, y) => x + Math.max(3.5, y.length * 0.11), 0);
     const len = p.texts.reduce((x, y) => x + y.length, 0);
     p.texts.forEach((tx, k) => {
@@ -155,6 +158,7 @@ async function buildReel(page, plan, post, base, cache) {
         source: p.basmala ? '' : (a === b ? `الآية ${ar(a)}` : `الآية ${ar(p.n)}`) });
       t += d;
     });
+    p.t1 = t;
   }
   segs[0].start = 0;
   segs[segs.length - 1].end = t + OUTRO;
@@ -184,11 +188,24 @@ async function buildReel(page, plan, post, base, cache) {
   await page.evaluate(x => window.setSegT(x), Math.max(segs[0].end - 0.5, 3));
   await page.screenshot({ path: base + '-cover.png' });
 
+  // TikTok cut: 10–15 s from the first frame, ending on an ayah boundary when one falls in that window
+  const ends = pieces.map(p => p.t1 + 0.6).filter(e => e >= TK_MIN && e <= TK_MAX);
+  const cut = T <= TK_MAX ? T : ends.length ? ends[ends.length - 1] : TK_MAX;
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', base + '.mp4', '-t', cut.toFixed(2),
+    '-af', `afade=t=out:st=${(cut - 1).toFixed(2)}:d=1`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'medium', '-crf', '19',
+    '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', base + '-tiktok.mp4']);
+  const heard = pieces.filter(p => !p.basmala && p.t0 < cut - 1).map(p => p.n);
+  const tkAyah = [s, heard[0] || a, heard[heard.length - 1] || a];
+  const tiktokCaption = [pick(REEL_HOOKS, plan.idx + 2), '', `﴿${ayahRange(tkAyah)}﴾`, refShort(tkAyah).replace('[', '[سورة '),
+    '', pick(CTAS, plan.idx + 1), '', TAGS.reel].join('\n');
+  fs.writeFileSync(base + '-tiktok.txt', tiktokCaption + '\n');
+
   const caption = [pick(REEL_HOOKS, plan.idx + (post.id === 'reel2' ? 2 : 0)), '',
     `﴿${ayahRange(post.ayah)}﴾`, refShort(post.ayah).replace('[', '[سورة '),
     '',
     pick(CTAS, plan.idx + (post.id === 'reel2' ? 1 : 0)), '', TAGS.reel].filter(x => x !== null).join('\n');
   return { audio, seconds: +T.toFixed(1), caption, file: path.basename(base) + '.mp4', cover: path.basename(base) + '-cover.png',
+    tiktokFile: path.basename(base) + '-tiktok.mp4', tiktokCaption, tiktokSeconds: +cut.toFixed(1),
     title: `${label} | تلاوة خاشعة` };
 }
 
@@ -236,13 +253,13 @@ async function buildPhotoVideo(page, plan, post, base, cache, card, caption) {
     catch (e) { fs.rmSync(f, { force: true }); console.warn('audio unavailable', rc.dir, file); }
   }
   if (!audioPath) rc = post.reciter;
-  const T = Math.max(8, (audioPath ? duration(audioPath) : 8) + 1.5);
+  const T = Math.min(TK_MAX, Math.max(TK_MIN, (audioPath ? duration(audioPath) : 0) + 1.2));
   await page.setViewportSize({ width: 1080, height: 1920 });
   const bgf = BG.frames(post.bg, 1080, 1920);
   await page.evaluate(s => window.setBg(s), fileUrl(bgf.at(0)));
   await page.evaluate(([p, d]) => window.setup(p, d, true), [{ theme: post.theme, pill: post.pill, prayer: '', ...card }, plan.label]);
   const args = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-'];
-  if (audioPath) args.push('-i', audioPath, '-filter_complex', `[1:a]aresample=44100,adelay=400:all=1,apad,afade=t=out:st=${(T - 1).toFixed(2)}:d=1[a]`, '-map', '0:v', '-map', '[a]');
+  if (audioPath) args.push('-i', audioPath, '-filter_complex', `[1:a]aresample=44100,apad,afade=t=out:st=${(T - 1).toFixed(2)}:d=1[a]`, '-map', '0:v', '-map', '[a]');
   else args.push('-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-map', '0:v', '-map', '1:a');
   args.push('-t', T.toFixed(2), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'medium', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', base + '-tiktok.mp4');
   const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
@@ -255,7 +272,7 @@ async function buildPhotoVideo(page, plan, post, base, cache, card, caption) {
   if (await new Promise(r => ff.on('close', r)) !== 0) throw new Error('ffmpeg failed for ' + post.id);
   await page.screenshot({ path: base + '-tiktok-cover.png' });
   const lines = caption.split('\n'), tags = lines.pop();
-  const tkCaption = [...lines, audioPath ? `🎧 في الخلفية: ${refShort(post.bgAyah).replace('[', '[سورة ')}` : null, '', tags + ' #قرآن_كريم']
+  const tkCaption = [...lines, audioPath ? `🎧 في الخلفية: ${refShort(post.bgAyah).replace('[', '[سورة ')}` : null, '', tags]
     .filter(x => x !== null).join('\n').replace(/\n{3,}/g, '\n\n');
   return { tiktokFile: path.basename(base) + '-tiktok.mp4', tiktokCover: path.basename(base) + '-tiktok-cover.png',
     tiktokCaption: tkCaption, audio: !!audioPath, reciter: rc.name, bgAyah: post.bgAyah.slice(0, 2).join(':'), seconds: +T.toFixed(1) };
@@ -267,7 +284,7 @@ const voiceoverPath = date => path.join(__dirname, 'cache', 'voiceover', `${date
 
 // hadith of the day: the vertical design, words appearing, a narrator reading it over soft rain (no music)
 async function buildVoiceVideo(page, plan, post, base, card, caption) {
-  const vo = voiceoverPath(plan.date), D0 = 0.9, T = duration(vo) + D0 + 2.2;
+  const vo = voiceoverPath(plan.date), D0 = 0.1, T = duration(vo) + D0 + 2.2;
   await page.setViewportSize({ width: 1080, height: 1920 });
   const bgf = BG.frames(post.bg, 1080, 1920);
   await page.evaluate(s => window.setBg(s), fileUrl(bgf.at(0)));
@@ -281,7 +298,7 @@ async function buildVoiceVideo(page, plan, post, base, card, caption) {
     '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', base + '-tiktok.mp4'];
   const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = 0, n = Math.ceil(T * FPS); f < n; f++) {
-    await page.evaluate(([s, x]) => window.setBg(s).then(() => window.setT(x, 1e9)), [fileUrl(bgf.at(f / FPS)), f / FPS]);   // arch draws in, words appear one by one
+    await page.evaluate(([s, x]) => window.setBg(s).then(() => window.setT(x + 2.3, 1e9)), [fileUrl(bgf.at(f / FPS)), f / FPS]);   // words appear one by one from the first second, with the voice
     const buf = await page.screenshot({ type: 'jpeg', quality: 92 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
   }
@@ -290,7 +307,7 @@ async function buildVoiceVideo(page, plan, post, base, card, caption) {
   await page.evaluate(() => window.setT(99, 1e9));
   await page.screenshot({ path: base + '-tiktok-cover.png' });
   const lines = caption.split('\n'), tags = lines.pop();
-  const tkCaption = [...lines, '🎙️ بصوت راوٍ (صوت مُولَّد) مع صوت المطر', '', tags + ' #حديث_اليوم']
+  const tkCaption = [...lines, '🎙️ بصوت راوٍ (صوت مُولَّد) مع صوت المطر', '', tags]
     .join('\n').replace(/\n{3,}/g, '\n\n');
   return { tiktokFile: path.basename(base) + '-tiktok.mp4', tiktokCover: path.basename(base) + '-tiktok-cover.png',
     tiktokCaption: tkCaption, audio: true, reciter: 'voiceover', bgAyah: '-', voiceover: true, seconds: +T.toFixed(1) };
