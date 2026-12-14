@@ -31,7 +31,8 @@ Never delete anything already published.
    (Rawi, calm Fusha narrator), `generations_count` 1. You may add tashkeel to the hadith words for pronunciation, but never change them.
    Poll `creative_get_flow_run_status`, then `curl` the `content_url` to `cache/voiceover/$D.mp3`.
    If it fails (credits, network), skip it: the hadith post falls back to a Quran recitation.
-4. **Build.** `cd instagram-content && npm install --silent && node build_day.js $D` (about 10–15 minutes).
+4. **Build.** `cd instagram-content && npm install --silent && node build_day.js $D --only reel2,hadith,sunset,evening,dua-fajr,dua-dhuhr,dua-asr,dua-maghrib,dua-isha`
+   (only the posts still published; reel1 and sunrise are no longer posted).
    Exit code 4 means the series has not started yet, exit code 3 means it is over (after 2026-12-31): report that and stop.
    Note in the report any line saying `audio unavailable` (the Reel was rendered silent,
    usually because `everyayah.com` is not in the environment's allowed network domains).
