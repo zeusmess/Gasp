@@ -50,6 +50,19 @@
   #ctaLine i { font-style: normal; }
   #foot { position: absolute; left: 0; right: 0; bottom: 250px; text-align: center; font-family: "Readex"; font-weight: 300; font-size: 28px; color: #fff; letter-spacing: 2px; text-shadow: 0 2px 10px rgba(0,0,0,.4); }
   #foot b { font-family: "Kufi"; font-weight: 400; font-size: 40px; color: var(--acc); margin-left: 14px; letter-spacing: 0; }
+  .art { display: block; margin: 0 auto; overflow: visible; filter: drop-shadow(0 18px 30px rgba(0,0,0,.28)); }
+  #hookArt { width: 320px; height: 320px; margin-bottom: 30px; }
+  #exArt { width: 380px; height: 380px; margin: 40px auto 50px; }
+  #exText { font-family: "Kufi"; font-size: 66px; line-height: 1.55; color: #fff; min-height: 220px; text-shadow: 0 6px 24px rgba(0,0,0,.3); }
+  #exText em { font-style: normal; color: var(--acc); }
+  #dots { display: flex; justify-content: center; gap: 18px; margin-top: 40px; }
+  #dots i { width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,.35); border: 1.5px solid rgba(255,255,255,.6); }
+  #dots i.on { background: var(--acc); width: 54px; border-radius: 12px; }
+  .orn { position: absolute; width: 150px; height: 150px; top: 150px; opacity: .9; }
+  #ornR { right: 20px; } #ornL { left: 20px; }
+  .lamp { position: absolute; top: 230px; width: 90px; height: 190px; }
+  #lampR { right: 170px; } #lampL { left: 170px; }
+  #arch { position: absolute; left: 50%; top: 360px; width: 820px; height: 1060px; margin-left: -410px; opacity: .55; }
 </style>
 </head>
 <body>
@@ -58,31 +71,43 @@
   <div id="tint" class="layer"></div><div id="tint2" class="layer"></div>
   <div id="shapes" class="layer"></div>
   <div id="panel"><div id="sweep"></div></div>
+  <svg class="orn art" id="ornR" viewBox="-100 -100 200 200"></svg><svg class="orn art" id="ornL" viewBox="-100 -100 200 200"></svg>
+  <svg class="lamp art" id="lampR" viewBox="-60 -100 120 200"></svg><svg class="lamp art" id="lampL" viewBox="-60 -100 120 200"></svg>
   <div id="top"><span id="brand">باقيات</span><span id="topic"></span></div>
   <div id="bar"><i></i></div>
 
   <div class="scene" id="s-hook"><div class="in">
+    <svg class="art" id="hookArt" viewBox="-100 -100 200 200"></svg>
     <span class="pill" id="hookKick"></span><div id="hookBig"></div><div id="hookMid"></div></div></div>
-  <div class="scene" id="s-hadith"><div class="in">
+  <div class="scene" id="s-hadith">
+    <svg id="arch" viewBox="0 0 820 1060"><path d="M20 1060 V420 Q20 160 410 30 Q800 160 800 420 V1060" fill="rgba(255,255,255,.06)" stroke="rgba(255,236,170,.75)" stroke-width="4"/>
+      <path d="M60 1060 V430 Q60 200 410 80 Q760 200 760 430 V1060" fill="none" stroke="rgba(255,236,170,.4)" stroke-width="2" stroke-dasharray="6 10"/></svg>
+    <div class="in">
     <span class="pill" id="hPill"></span><div id="htext"></div><div id="hsrc"></div></div></div>
+  <div class="scene" id="s-explain"><div class="in" style="top:46%">
+    <span class="pill" id="exKick"></span><svg class="art" id="exArt" viewBox="-100 -100 200 200"></svg><div id="exText"></div><div id="dots"></div></div></div>
   <div class="scene" id="s-cta"><div class="in">
     <span class="pill" id="ctaKick"></span><div id="ctaSay"></div><div id="ctaLine"></div></div></div>
 
   <div id="foot"><b>باقيات</b> <span dir="ltr" style="unicode-bidi:isolate">@baqiiyaat</span></div>
 </div>
+<script src="motion-art.js"></script>
 <script src="motion-common.js"></script>
 <script>
 let shapes = [];
 window.TPL = {
   setup(spec) {
     $('topic').textContent = spec.topic || '';
+    $('ornR').innerHTML = $('ornL').innerHTML = ART_DEFS + ART.star;
+    $('lampR').innerHTML = $('lampL').innerHTML = ART_DEFS + ART.lantern;
     const L = $('shapes'), defs = [ // kind, x, y, size, speed, phase
       ['orb', 820, 120, 220, .5, 0], ['orb', -60, 760, 260, .4, 1.5], ['orb', 900, 1500, 180, .6, 3], ['shape', 40, 1580, 200, .35, 2],
       ['shape', 860, 900, 150, .55, 4], ['orb', 120, 330, 110, .8, 5]];
     defs.forEach(([k, x, y, s, sp, ph]) => { const e = document.createElement('div'); e.className = k;
       Object.assign(e.style, { left: x + 'px', top: y + 'px', width: s + 'px', height: s + 'px' }); L.appendChild(e); shapes.push({ e, sp, ph, k }); });
     for (const sc of spec.scenes) {
-      if (sc.type === 'hook') { $('hookKick').textContent = sc.kicker; $('hookBig').textContent = sc.big; $('hookMid').innerHTML = sc.mid; }
+      if (sc.type === 'explain') { $('exKick').textContent = sc.kicker; $('dots').innerHTML = sc.points.map(() => '<i></i>').join(''); }
+      if (sc.type === 'hook') { $('hookArt').innerHTML = ART_DEFS + (ART[sc.art] || ART.crescent); $('hookKick').textContent = sc.kicker; $('hookBig').textContent = sc.big; $('hookMid').innerHTML = sc.mid; }
       if (sc.type === 'hadith') { $('hPill').textContent = sc.pill; $('htext').innerHTML = wordsHtml(sc.text, '«', '»'); $('hsrc').textContent = sc.source; }
       if (sc.type === 'cta') { $('ctaKick').textContent = sc.kicker; $('ctaSay').innerHTML = wordsHtml(sc.say); $('ctaLine').innerHTML = sc.line; }
     }
@@ -102,18 +127,30 @@ window.TPL = {
     shapes.forEach(({ e, sp, ph, k }) => e.style.transform = `translate(${Math.sin(t * sp + ph) * 40}px, ${Math.cos(t * sp * .8 + ph) * 60}px) rotate(${k === 'shape' ? t * 12 * sp : 0}deg)`);
     $('sweep').style.left = (((t * 260) % 2400) - 600) + 'px';
     $('panel').style.transform = `rotateZ(${Math.sin(t * .3) * .4}deg)`;
+    animateArt($('ornR'), t, t); animateArt($('ornL'), t, -t);
+    animateArt($('lampR'), t, t); animateArt($('lampL'), t, t + 1.3);
     $('bar').firstElementChild.style.width = (100 * clamp(t / ctx.T)) + '%';
     for (const { sc, lt, on, out, k } of ctx.scenes) {
       const el = $('s-' + sc.type); el.style.display = on ? 'block' : 'none'; if (!on) continue;
       el.style.opacity = out; el.style.transform = out < 1 ? `translateY(${(1 - out) * -60}px)` : '';
       const rise = (e, a0, d = .6) => { const a = back((lt - a0) / d); e.style.opacity = clamp((lt - a0) / .25); e.style.transform = `translateY(${(1 - a) * 80}px) scale(${.85 + .15 * a})`; };
-      if (sc.type === 'hook') { rise($('hookKick'), 0); rise($('hookBig'), .25, .7); rise($('hookMid'), 1.1); }
+      if (sc.type === 'hook') { rise($('hookArt'), 0, .8); animateArt($('hookArt'), lt, t); rise($('hookKick'), .2); rise($('hookBig'), .25, .7); rise($('hookMid'), 1.1); }
       if (sc.type === 'hadith') {
-        rise($('hPill'), 0);
+        rise($('hPill'), 0); $('arch').style.opacity = .55 * win(lt, 0, 1); $('arch').style.transform = `scale(${.94 + .06 * ease(lt / 1.2)})`;
         [...$('htext').querySelectorAll('.w')].forEach((w, i) => { const wt = sc.words[i] ? sc.words[i].t : 0, a = back((lt - wt + .05) / .35);
           const said = i <= k; w.style.opacity = said ? 1 : .45; w.style.color = i === k ? 'var(--acc)' : '';
           w.style.transform = said ? `translateY(${(1 - a) * 20}px) scale(${i === k ? 1 + .06 * (1 - clamp((lt - wt) / .5)) : 1})` : ''; });
         const last = sc.words[sc.text.split(' ').length - 1]; $('hsrc').style.opacity = last ? win(lt, last.t + .4, last.t + 1) : 0;
+      }
+      if (sc.type === 'explain') {
+        rise($('exKick'), 0);
+        // point i shows while its spoken part plays (part 0 is the spoken lead-in)
+        let i = -1; (sc.parts || []).forEach((p, j) => { if (j > 0 && lt >= p.t - .15) i = j - 1; });
+        const P = sc.points[Math.max(0, i)], p0 = i < 0 ? .2 : (sc.parts && sc.parts[i + 1] ? sc.parts[i + 1].t - .15 : 0);
+        if ($('exArt').dataset.i !== String(i)) { $('exArt').dataset.i = i; $('exArt').innerHTML = ART_DEFS + (i < 0 ? ART.star : (ART[P.art] || ART.star)); $('exText').innerHTML = i < 0 ? '<em>ما الأجر؟</em>' : P.text; }
+        { const a = back((lt - p0) / .7); $('exArt').style.opacity = clamp((lt - p0) / .3); $('exArt').style.transform = `scale(${.4 + .6 * a}) rotate(${(1 - a) * -12}deg)`;
+          animateArt($('exArt'), lt - p0, t); rise($('exText'), p0 + .25, .6); }
+        [...$('dots').children].forEach((d, j) => d.className = j === i ? 'on' : '');
       }
       if (sc.type === 'cta') { rise($('ctaKick'), 0);
         [...$('ctaSay').querySelectorAll('.w')].forEach((w, i) => rise(w, .3 + i * .16, .5)); rise($('ctaLine'), 1.8); }

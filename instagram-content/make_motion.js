@@ -15,8 +15,15 @@ const BG = require('./bg');
 const FPS = 30, LEAD = 0.45, GAP = 0.3, TAIL = 0.6, HOLD = 1.4;
 const dur = f => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]).toString().trim();
 
+// "el:<voiceId>" parts are recorded beforehand with ElevenLabs (the agent makes them through its connector and
+// saves them at the cache path); a missing one is listed and the run stops with exit code 5.
+const missing = [];
 function tts(text, voice, out) {
-  if (fs.existsSync(out) && fs.statSync(out).size > 1000) return JSON.parse(fs.readFileSync(out + '.json', 'utf8'));
+  if (fs.existsSync(out) && fs.statSync(out).size > 1000) {
+    if (!fs.existsSync(out + '.json')) execFileSync('python3', ['-I', path.join(__dirname, 'align.py'), out, text]);
+    return JSON.parse(fs.readFileSync(out + '.json', 'utf8'));
+  }
+  if (voice.startsWith('el:')) { missing.push({ file: out, text }); return null; }
   for (let i = 0; i < 8; i++) {
     // "gemini:<Voice>" uses Google's Gemini voices (tts_gemini.py), anything else Microsoft Edge (tts.py)
     const [py, v] = voice.startsWith('gemini:') ? ['tts_gemini.py', voice.slice(7)] : ['tts.py', voice];
@@ -39,13 +46,15 @@ async function main() {
   spec.scenes.forEach((sc, si) => {
     sc.start = t; let at = t + LEAD; sc.words = [];
     sc.speak.forEach((txt, pi) => {
-      const f = path.join(work, `${si}-${pi}-${spec.voice.replace(':', '_')}.mp3`);
-      const wb = tts(txt, spec.voice, f), d = dur(f);
+      const f = path.join(work, `${si}-${pi}-${spec.voice.replace(':', '_')}-${require('crypto').createHash('sha1').update(txt).digest('hex').slice(0, 8)}.mp3`);
+      const wb = tts(txt, spec.voice, f); if (!wb) return;
+      const d = dur(f); sc.parts = sc.parts || []; sc.parts.push({ t: at - sc.start, d });
       if (pi === sc.sync) sc.words = wb.map(w => ({ t: at - sc.start + w.t, d: w.d }));
       parts.push({ f, at }); at += d + GAP;
     });
     sc.end = at - GAP + TAIL + (sc.last ? HOLD : 0); t = sc.end;
   });
+  if (missing.length) { console.log(JSON.stringify({ missing }, null, 1)); process.exit(5); }
   const T = t;
   const hd = spec.scenes.find(s => s.type === 'hadith');
   if (hd && hd.words.length !== hd.text.split(' ').length) console.warn(`word sync: ${hd.words.length} spoken vs ${hd.text.split(' ').length} shown`);

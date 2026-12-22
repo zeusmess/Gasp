@@ -28,9 +28,11 @@ const VOICES = process.env.MOTION_VOICE === 'gemini' ? ['gemini:Charon', 'gemini
 const spec = {
   id: 'motion', template: 'motion-glass.html', theme: 'dhuhr', bg: day.bg, voice: VOICES[idx % VOICES.length], topic: day.topic,
   scenes: [
-    { type: 'hook', kicker: day.hook.kicker, big: day.hook.big, mid: day.hook.mid, speak: [day.hook.spoken] },
+    { type: 'hook', art: day.hook.art, kicker: day.hook.kicker, big: day.hook.big, mid: day.hook.mid, speak: [day.hook.spoken] },
     { type: 'hadith', pill: 'قال رسول الله ﷺ', source: day.source, text: day.hadith, icons: [], iconsEnd: 99,
       speak: ['قالَ رَسُولُ اللهِ صَلّى اللهُ عَلَيْهِ وَسَلَّمَ:', day.spoken, day.sourceSpoken], sync: 1 },
+    ...(day.explain ? [{ type: 'explain', kicker: day.explain.kicker, points: day.explain.points.map(p => ({ art: p.art, text: p.text })),
+      speak: [day.explain.spoken, ...day.explain.points.map(p => p.spoken)] }] : []),
     { type: 'cta', kicker: day.cta.kicker, say: day.cta.say, line: day.cta.line, speak: [day.cta.spoken], last: true },
   ],
 };
@@ -38,7 +40,11 @@ const out = path.join(__dirname, 'out', date); fs.mkdirSync(out, { recursive: tr
 const specFile = path.join(__dirname, 'cache', 'motion', `day-${date}.json`);
 fs.mkdirSync(path.dirname(specFile), { recursive: true });
 fs.writeFileSync(specFile, JSON.stringify(spec, null, 1));
-execFileSync('node', [path.join(__dirname, 'make_motion.js'), specFile, out], { stdio: 'inherit' });
+// extra arguments go to make_motion.js (e.g. --stills 2,20 for a quick look, written to a scratch folder)
+const extra = process.argv.slice(3), preview = extra.includes('--stills');
+try { execFileSync('node', [path.join(__dirname, 'make_motion.js'), specFile, preview ? path.join(__dirname, 'cache', 'motion') : out, ...extra], { stdio: 'inherit' }); }
+catch (e) { process.exit(e.status || 1); }
+if (preview) process.exit(0);
 
 const text = [
   `${day.topic} 🤍`, '',
