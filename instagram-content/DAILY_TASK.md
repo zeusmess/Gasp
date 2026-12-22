@@ -39,7 +39,7 @@ Never delete anything already published.
    Backgrounds are moving nature/mosque clips from Mixkit (`bg.js`, downloaded from `assets.mixkit.co` into `cache/`).
    If a clip cannot be downloaded (`background unavailable`), that post falls back to the colour background: mention it in the report.
    TikTok recitations rotate Egyptian reciters only; a missing ayah falls back to the next reciter.
-4b. **Motion video (19:00).** `node motion_day.js $D` (in the background, wait for it like the build; about 5 minutes).
+4b. **Motion video (19:00) — PAUSED: skip this step until the user approves a narrator voice (he rejected the Microsoft voices on 2026-12-22).** `node motion_day.js $D` (in the background, wait for it like the build; about 5 minutes).
    It renders `out/$D/motion.mp4` in the bold-glass design with a free narrator voice (rotating Microsoft Edge voices
    Hamed / Hamdan / Laith, via `tts.py`; it needs `speech.platform.bing.com` in the allowed hosts) and writes `motion.json`
    (the caption). If the Gemini key is saved (network secret for `generativelanguage.googleapis.com`, header
