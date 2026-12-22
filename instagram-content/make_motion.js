@@ -48,7 +48,7 @@ async function main() {
     sc.speak.forEach((txt, pi) => {
       const f = path.join(work, `${si}-${pi}-${spec.voice.replace(':', '_')}-${require('crypto').createHash('sha1').update(txt).digest('hex').slice(0, 8)}.mp3`);
       const wb = tts(txt, spec.voice, f); if (!wb) return;
-      const d = dur(f); sc.parts = sc.parts || []; sc.parts.push({ t: at - sc.start, d });
+      const d = dur(f); sc.parts = sc.parts || []; sc.parts.push({ t: at - sc.start, d, text: txt, words: wb.map(w => ({ t: at - sc.start + w.t, d: w.d })) });
       if (pi === sc.sync) sc.words = wb.map(w => ({ t: at - sc.start + w.t, d: w.d }));
       parts.push({ f, at }); at += d + GAP;
     });

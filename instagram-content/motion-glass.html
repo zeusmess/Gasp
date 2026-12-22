@@ -33,7 +33,7 @@
   #bar i { position: absolute; right: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #fff, var(--acc)); border-radius: 8px; }
 
   .scene { position: absolute; inset: 0; display: none; }
-  .in { position: absolute; left: 130px; right: 130px; top: 50%; transform: translateY(-50%); text-align: center; }
+  .in { position: absolute; left: 140px; right: 150px; top: 50%; transform: translateY(-50%); text-align: center; }
   .pill { display: inline-block; font-family: "Readex"; font-weight: 500; font-size: 32px; color: #1b2340; background: var(--acc); padding: 10px 32px 13px; border-radius: 99px; box-shadow: 0 8px 30px rgba(255,224,138,.45); }
   #hookBig { font-family: "Kufi"; font-size: 170px; line-height: 1.3; color: #fff; margin-top: 30px; text-shadow: 0 10px 40px rgba(0,0,0,.3); }
   #hookMid { font-family: "Readex"; font-weight: 700; font-size: 60px; line-height: 1.55; color: #fff; margin-top: 30px; text-shadow: 0 4px 20px rgba(0,0,0,.3); }
@@ -61,6 +61,15 @@
            text-shadow: 0 0 1px rgba(255,255,255,.9), 0 6px 24px rgba(0,0,0,.18); }
   .qmark span { display: inline-block; transform: scaleX(-1); }
   #qOpen { text-align: right; margin: 40px 0 0 0; } #qClose { text-align: left; margin: 10px 0 0 0; }
+  .cap { font-family: "Readex"; font-weight: 500; font-size: 46px; line-height: 1.6; color: #fff; margin-top: 34px; text-wrap: balance;
+         text-shadow: 0 3px 16px rgba(0,0,0,.35); }
+  .cap .w { display: inline-block; white-space: pre; }
+  .cap .w.k { color: var(--acc); }
+  #exText { font-size: 58px !important; min-height: 0 !important; }
+  #rays { position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px; pointer-events: none; opacity: 0;
+          background: repeating-conic-gradient(rgba(255,240,200,.22) 0 6deg, rgba(255,240,200,0) 6deg 18deg);
+          -webkit-mask: radial-gradient(circle, #000 18%, transparent 62%); mask: radial-gradient(circle, #000 18%, transparent 62%); }
+  #exBadge { position: relative; }
   .art { display: block; margin: 0 auto; overflow: visible; filter: drop-shadow(0 8px 18px rgba(0,0,0,.18)); }
   #hookArt { width: 230px; height: 230px; }
   #exArt { width: 300px; height: 300px; }
@@ -89,16 +98,16 @@
 
   <div class="scene" id="s-hook"><div class="in">
     <div class="badge" id="hookBadge"><svg class="art" id="hookArt" viewBox="-100 -100 200 200"></svg></div>
-    <span class="pill" id="hookKick"></span><div id="hookBig"></div><div id="hookMid"></div></div></div>
+    <span class="pill" id="hookKick"></span><div id="hookBig"></div><div class="cap" id="hookCap"></div></div></div>
   <div class="scene" id="s-hadith">
     <svg id="arch" viewBox="0 0 820 1060"><path d="M20 1060 V420 Q20 160 410 30 Q800 160 800 420 V1060" fill="rgba(255,255,255,.06)" stroke="rgba(255,236,170,.75)" stroke-width="4"/>
       <path d="M60 1060 V430 Q60 200 410 80 Q760 200 760 430 V1060" fill="none" stroke="rgba(255,236,170,.4)" stroke-width="2" stroke-dasharray="6 10"/></svg>
     <div class="in">
     <span class="pill" id="hPill"></span><div class="qmark" id="qOpen"><span>❝</span></div><div id="htext"></div><div class="qmark" id="qClose"><span>❞</span></div><div id="hsrc"></div></div></div>
   <div class="scene" id="s-explain"><div class="in" style="top:46%">
-    <span class="pill" id="exKick"></span><div class="badge" id="exBadge"><svg class="art" id="exArt" viewBox="-100 -100 200 200"></svg></div><div id="exText"></div><div id="dots"></div></div></div>
+    <span class="pill" id="exKick"></span><div class="badge" id="exBadge"><div id="rays"></div><svg class="art" id="exArt" viewBox="-100 -100 200 200"></svg></div><div id="exText"></div><div class="cap" id="exCap"></div><div id="dots"></div></div></div>
   <div class="scene" id="s-cta"><div class="in">
-    <span class="pill" id="ctaKick"></span><div id="ctaSay"></div><div id="ctaLine"></div></div></div>
+    <span class="pill" id="ctaKick"></span><div id="ctaSay"></div><div class="cap" id="ctaCap"></div></div></div>
 
   <div id="foot"><b>باقيات</b> <span dir="ltr" style="unicode-bidi:isolate">@baqiiyaat</span></div>
 </div>
@@ -106,6 +115,21 @@
 <script src="motion-common.js"></script>
 <script>
 let shapes = [];
+// the words of a spoken part as they are said: said words bright, the word being said in gold, the rest faint
+const noHarakat = w => w.replace(/[\u064B-\u0650\u0652\u0670]/g, '');
+function caption(el, part, lt) {
+  if (!part) { el.innerHTML = ''; el.dataset.t = ''; return; }
+  const ws = part.text.split(/\s+/).filter(w => !/^\.+$/.test(w));
+  if (el.dataset.t !== part.text) { el.dataset.t = part.text; el.innerHTML = ws.map(w => `<span class="w">${noHarakat(w)}</span>`).join(' '); }
+  const n = part.words.length, spans = el.children;
+  for (let i = 0; i < spans.length; i++) {
+    const tw = part.words[Math.min(n - 1, Math.floor(i * n / spans.length))], t0 = tw ? tw.t : part.t;
+    const said = lt >= t0 - .05, now = said && (i === spans.length - 1 || lt < (part.words[Math.min(n - 1, Math.floor((i + 1) * n / spans.length))] || {}).t - .05);
+    spans[i].style.opacity = said ? 1 : .28; spans[i].className = now ? 'w k' : 'w';
+    spans[i].style.transform = said ? `translateY(${(1 - ease((lt - t0 + .05) / .25)) * 12}px)` : 'translateY(12px)';
+  }
+}
+const partAt = (sc, lt) => { let p = null; (sc.parts || []).forEach(x => { if (lt >= x.t - .2) p = x; }); return p; };
 window.TPL = {
   setup(spec) {
     $('topic').textContent = spec.topic || '';
@@ -118,16 +142,16 @@ window.TPL = {
       Object.assign(e.style, { left: x + 'px', top: y + 'px', width: s + 'px', height: s + 'px' }); L.appendChild(e); shapes.push({ e, sp, ph, k }); });
     for (const sc of spec.scenes) {
       if (sc.type === 'explain') { $('exKick').textContent = sc.kicker; $('dots').innerHTML = sc.points.map(() => '<i></i>').join(''); }
-      if (sc.type === 'hook') { $('hookArt').innerHTML = ART_DEFS + (ART[sc.art] || ART.crescent); $('hookKick').textContent = sc.kicker; $('hookBig').textContent = sc.big; $('hookMid').innerHTML = sc.mid; }
+      if (sc.type === 'hook') { $('hookArt').innerHTML = ART_DEFS + (ART[sc.art] || ART.crescent); $('hookKick').textContent = sc.kicker; $('hookBig').textContent = sc.big; }
       if (sc.type === 'hadith') { $('hPill').textContent = sc.pill; $('htext').innerHTML = wordsHtml(sc.text); $('hsrc').textContent = sc.source; }
-      if (sc.type === 'cta') { $('ctaKick').textContent = sc.kicker; $('ctaSay').innerHTML = wordsHtml(sc.say); $('ctaLine').innerHTML = sc.line; }
+      if (sc.type === 'cta') { $('ctaKick').textContent = sc.kicker; $('ctaSay').innerHTML = wordsHtml(sc.say); }
     }
   },
   async fit() { // hadith text as large as fits in the panel (short hadith big, long ones smaller); big words on one line
     const sc = $('s-hadith'); sc.style.display = 'block'; let fs = 120; $('htext').style.fontSize = fs + 'px';
     while (fs > 44 && $('s-hadith').querySelector('.in').offsetHeight > 1100) { fs -= 2; $('htext').style.fontSize = fs + 'px'; }
     sc.style.display = 'none';
-    for (const [id, max] of [['hookBig', 170], ['ctaSay', 104]]) { const e = $(id), p = e.closest('.scene'); p.style.display = 'block';
+    for (const [id, max] of [['hookBig', 150], ['ctaSay', 96]]) { const e = $(id), p = e.closest('.scene'); p.style.display = 'block';
       let f = max; e.style.fontSize = f + 'px'; e.style.whiteSpace = 'nowrap'; e.style.display = 'inline-block';
       while (f > 60 && e.scrollWidth > 820) { f -= 4; e.style.fontSize = f + 'px'; }
       if (id === 'ctaSay' && f <= 60) { e.style.whiteSpace = ''; e.style.fontSize = max * .8 + 'px'; }
@@ -145,7 +169,7 @@ window.TPL = {
       const el = $('s-' + sc.type); el.style.display = on ? 'block' : 'none'; if (!on) continue;
       el.style.opacity = out; el.style.transform = out < 1 ? `translateY(${(1 - out) * -60}px)` : '';
       const rise = (e, a0, d = .6) => { const a = back((lt - a0) / d); e.style.opacity = clamp((lt - a0) / .25); e.style.transform = `translateY(${(1 - a) * 80}px) scale(${.85 + .15 * a})`; };
-      if (sc.type === 'hook') { rise($('hookBadge'), 0, .8); animateArt($('hookArt'), lt, t); rise($('hookKick'), .2); rise($('hookBig'), .25, .7); rise($('hookMid'), 1.1); }
+      if (sc.type === 'hook') { rise($('hookBadge'), 0, .8); animateArt($('hookArt'), lt, t); rise($('hookKick'), .2); rise($('hookBig'), .25, .7); caption($('hookCap'), partAt(sc, lt), lt); }
       if (sc.type === 'hadith') {
         rise($('hPill'), 0); rise($('qOpen'), .2); $('arch').style.opacity = .55 * win(lt, 0, 1); $('arch').style.transform = `scale(${.94 + .06 * ease(lt / 1.2)})`;
         [...$('htext').querySelectorAll('.w')].forEach((w, i) => { const wt = sc.words[i] ? sc.words[i].t : 0, a = back((lt - wt + .05) / .35);
@@ -162,10 +186,12 @@ window.TPL = {
         if ($('exArt').dataset.i !== String(i)) { $('exArt').dataset.i = i; $('exArt').innerHTML = ART_DEFS + (i < 0 ? ART.star : (ART[P.art] || ART.star)); $('exText').innerHTML = i < 0 ? '<em>ما الأجر؟</em>' : P.text; }
         { const a = back((lt - p0) / .7); $('exBadge').style.opacity = clamp((lt - p0) / .3); $('exBadge').style.transform = `scale(${.4 + .6 * a})`; $('exArt').style.transform = `rotate(${(1 - a) * -12}deg)`;
           animateArt($('exArt'), lt - p0, t); rise($('exText'), p0 + .25, .6); }
+        caption($('exCap'), i >= 0 ? sc.parts[i + 1] : null, lt);
+        $('rays').style.opacity = i === sc.points.length - 1 ? win(lt, p0, p0 + 1) : 0; $('rays').style.transform = `rotate(${t * 8}deg)`;
         [...$('dots').children].forEach((d, j) => d.className = j === i ? 'on' : '');
       }
       if (sc.type === 'cta') { rise($('ctaKick'), 0);
-        [...$('ctaSay').querySelectorAll('.w')].forEach((w, i) => rise(w, .3 + i * .16, .5)); rise($('ctaLine'), 1.8); }
+        [...$('ctaSay').querySelectorAll('.w')].forEach((w, i) => rise(w, .3 + i * .16, .5)); caption($('ctaCap'), partAt(sc, lt), lt); }
     }
   }
 };
