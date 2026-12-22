@@ -1,7 +1,8 @@
 // TikTok posts for Buffer: node tiktok_entries.js <date> <sha>
-// Three posts a day (Cairo time), from the day's posts.json:
+// Four posts a day (Cairo time), from the day's posts.json (and motion.json):
 //   12:30 (Friday 13:30)  hadith of the day
 //   17:00                 verse of the day (even days) or a dua from the Quran (odd days)
+//   19:00                 motion video (made by motion_day.js)
 //   21:00                 recitation (the evening Reel, cut to 10–15 s)
 // Prints one JSON entry per post still in the future: { id, dueAt, kind: 'video', url, text, altText }.
 const fs = require('fs');
@@ -26,5 +27,13 @@ for (const [p, time] of plan) {
   const text = p.tiktokCaption;
   res.push({ id: `${p.id}-tiktok`, dueAt, kind: 'video', url: `${base}/${p.tiktokFile}`, text,
     altText: text.split('\n').filter(Boolean).slice(0, 2).join(': ').replace(/[🤲🤍🎧]/g, '').trim() });
+}
+const motionJson = path.join(__dirname, 'out', date, 'motion.json');
+if (fs.existsSync(motionJson)) {
+  const m = JSON.parse(fs.readFileSync(motionJson, 'utf8')), dueAt = `${date}T${m.time}:00+02:00`;
+  if (Date.parse(dueAt) < Date.now() + 3 * 60e3) console.error(`skip motion: ${m.time} already passed`);
+  else res.push({ id: 'motion-tiktok', dueAt, kind: 'video', url: `${base}/${m.file}`, text: m.caption,
+    altText: m.caption.split('\n').filter(Boolean).slice(0, 2).join(': ').replace(/[🤲🤍🎧]/g, '').trim() });
+  res.sort((x, y) => x.dueAt.localeCompare(y.dueAt));
 }
 console.log(JSON.stringify(res, null, 1));

@@ -18,7 +18,9 @@ const dur = f => +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'form
 function tts(text, voice, out) {
   if (fs.existsSync(out) && fs.statSync(out).size > 1000) return JSON.parse(fs.readFileSync(out + '.json', 'utf8'));
   for (let i = 0; i < 8; i++) {
-    try { execFileSync('python3', ['-I', path.join(__dirname, 'tts.py'), text, voice, out], { stdio: ['ignore', 'ignore', 'pipe'] }); break; }
+    // "gemini:<Voice>" uses Google's Gemini voices (tts_gemini.py), anything else Microsoft Edge (tts.py)
+    const [py, v] = voice.startsWith('gemini:') ? ['tts_gemini.py', voice.slice(7)] : ['tts.py', voice];
+    try { execFileSync('python3', ['-I', path.join(__dirname, py), text, v, out], { stdio: ['ignore', 'ignore', 'pipe'] }); break; }
     catch (e) { if (i === 7) throw e; execFileSync("sleep", [String(3 + i * 4)]); }
   }
   return JSON.parse(fs.readFileSync(out + '.json', 'utf8'));
@@ -37,7 +39,7 @@ async function main() {
   spec.scenes.forEach((sc, si) => {
     sc.start = t; let at = t + LEAD; sc.words = [];
     sc.speak.forEach((txt, pi) => {
-      const f = path.join(work, `${si}-${pi}-${spec.voice}.mp3`);
+      const f = path.join(work, `${si}-${pi}-${spec.voice.replace(':', '_')}.mp3`);
       const wb = tts(txt, spec.voice, f), d = dur(f);
       if (pi === sc.sync) sc.words = wb.map(w => ({ t: at - sc.start + w.t, d: w.d }));
       parts.push({ f, at }); at += d + GAP;

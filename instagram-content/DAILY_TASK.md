@@ -39,6 +39,14 @@ Never delete anything already published.
    Backgrounds are moving nature/mosque clips from Mixkit (`bg.js`, downloaded from `assets.mixkit.co` into `cache/`).
    If a clip cannot be downloaded (`background unavailable`), that post falls back to the colour background: mention it in the report.
    TikTok recitations rotate Egyptian reciters only; a missing ayah falls back to the next reciter.
+4b. **Motion video (19:00).** `node motion_day.js $D` (in the background, wait for it like the build; about 5 minutes).
+   It renders `out/$D/motion.mp4` in the bold-glass design with a free narrator voice (rotating Microsoft Edge voices
+   Hamed / Hamdan / Laith, via `tts.py`; it needs `speech.platform.bing.com` in the allowed hosts) and writes `motion.json`
+   (the caption). If the Gemini key is saved (network secret for `generativelanguage.googleapis.com`, header
+   `x-goog-api-key`), run it as `MOTION_VOICE=gemini node motion_day.js $D` for Google's clearer voices; if that fails, run it
+   again without `MOTION_VOICE`. The day's content is in `motion/days.json` (written by hand, through 2026-12-31);
+   no entry means no motion video that day: say so in the report. Never edit a hadith's wording there.
+   The entry scripts in steps 6b/6c pick the video up automatically when `motion.json` exists.
 5. **Push.** `git add instagram-content/out/$D && git commit -m "Daily posts for $D"` and
    `git push origin claude/instagram-post-scheduling-lh0001`. Take the commit SHA.
 6. **Schedule.** `node payloads.js $D <sha>` prints one entry per post that is still in the future.
@@ -47,13 +55,13 @@ Never delete anything already published.
    While Metricool is blocked by its account limit (every publish fails), skip this and rely on steps 6b and 6c.
    Note: `payloads.js` still lists the old full schedule (every post on both networks); if Metricool is used again,
    send only the posts that `tiktok_entries.js` and `instagram_entries.js` print, at their times.
-6b. **TikTok on Buffer.** `node tiktok_entries.js $D <sha>` prints the day's 3 TikTok posts still in the future
-   (12:30 hadith, 17:00 verse or Quranic dua, 21:00 recitation). For each, Buffer `create_post` on the TikTok channel
+6b. **TikTok on Buffer.** `node tiktok_entries.js $D <sha>` prints the day's TikTok posts still in the future
+   (12:30 hadith, 17:00 verse or Quranic dua, 19:00 motion video, 21:00 recitation). For each, Buffer `create_post` on the TikTok channel
    `6aff60adece6dfde5f252ec4`, `schedulingType: automatic`, `mode: customScheduled`, `dueAt` as printed, `text` unchanged,
-   and one asset `{video:{url}}`. Three posts always fit in Buffer's 10-post limit, so no `send_later` is needed for TikTok.
+   and one asset `{video:{url}}`. Four posts always fit in Buffer's 10-post limit, so no `send_later` is needed for TikTok.
    Skip a post already scheduled on Buffer at that time.
 6c. **Instagram on Buffer.** `node instagram_entries.js $D <sha>` prints the day's Instagram posts still in the future
-   (5 dua Stories and 2 Reels: 12:30 hadith, 21:00 recitation). For each, Buffer `create_post` on the Instagram channel `6b205295b77058c040c32105`
+   (5 dua Stories and 3 Reels: 12:30 hadith, 19:00 motion video, 21:00 recitation). For each, Buffer `create_post` on the Instagram channel `6b205295b77058c040c32105`
    (@baqiiyaat, business), `schedulingType: automatic`, `mode: customScheduled`, `dueAt` as printed, and:
    - story: `metadata:{instagram:{type:'story', shouldShareToFeed:false}}`, no text,
      asset `{image:{url, metadata:{altText:'دعاء بعد الصلاة'}}}`;
