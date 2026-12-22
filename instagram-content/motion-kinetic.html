@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- B) kinetic typography on dark: gold geometry that draws itself, words slam in to the voice -->
+<style>
+  @font-face { font-family: "Kufi"; src: url(fonts/ReemKufi-SemiBold.ttf); }
+  @font-face { font-family: "Readex"; src: url(fonts/ReadexPro-Light.ttf); font-weight: 300; }
+  @font-face { font-family: "Readex"; src: url(fonts/ReadexPro-Medium.ttf); font-weight: 500; }
+  @font-face { font-family: "Readex"; src: url(fonts/ReadexPro-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: "Amiri"; src: url(fonts/Amiri-Bold.ttf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #000; overflow: hidden; }
+  #card { position: relative; width: 1080px; height: 1920px; overflow: hidden; --gold: #e9c46a; --gold2: #f6dfa0; --ink: #f7f1e3;
+          background: radial-gradient(90% 60% at 50% 45%, #16203a 0%, #0a0f1d 55%, #05070d 100%); }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  #bgimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .14; filter: grayscale(1) contrast(1.2); mix-blend-mode: luminosity; }
+  #glow { background: radial-gradient(45% 28% at 50% 46%, rgba(233,196,106,.20), rgba(233,196,106,0) 70%); }
+  #geo { position: absolute; left: 50%; top: 46%; width: 1300px; height: 1300px; margin: -650px 0 0 -650px; }
+  #geo path, #geo circle, #geo polygon { fill: none; stroke: var(--gold); }
+  #grid { opacity: .07; }
+  #stage { position: absolute; inset: 0; }
+  .scene { position: absolute; inset: 0; display: none; }
+  .center { position: absolute; left: 60px; right: 60px; top: 46%; transform: translateY(-50%); text-align: center; }
+  .tag { display: inline-block; font-family: "Readex"; font-weight: 500; font-size: 32px; color: #0a0f1d; background: var(--gold);
+         padding: 10px 30px 13px; border-radius: 10px; }
+  .slam { font-family: "Kufi"; color: var(--gold2); text-shadow: 0 0 40px rgba(233,196,106,.45), 0 10px 0 rgba(0,0,0,.35); }
+  #hookBig { font-size: 260px; line-height: 1.2; margin-top: 30px; }
+  #hookMid { font-family: "Readex"; font-weight: 700; font-size: 62px; line-height: 1.55; color: var(--ink); margin-top: 20px; }
+  #hookMid .w, #ctaLine .w { display: inline-block; white-space: pre; }
+  #hookMid em { font-style: normal; color: var(--gold); }
+
+  #now { font-size: 190px; line-height: 1.25; height: 260px; white-space: nowrap; }
+  #trail { font-family: "Amiri"; font-size: 54px; line-height: 1.75; color: var(--ink); margin-top: 50px; min-height: 300px; }
+  #trail .w { display: inline-block; white-space: pre; }
+  #trail .orn { color: var(--gold); }
+  #src { font-family: "Readex"; font-weight: 300; font-size: 30px; color: var(--gold); margin-top: 16px; letter-spacing: 1px; }
+
+  #ctaSay { font-size: 120px; line-height: 1.45; margin-top: 30px; }
+  #ctaSay .ln { display: block; }
+  #ctaLine { font-family: "Readex"; font-weight: 500; font-size: 38px; color: var(--ink); margin-top: 50px; }
+  #ctaLine i { font-style: normal; }
+
+  #foot { position: absolute; left: 110px; right: 110px; bottom: 280px; display: flex; justify-content: space-between; align-items: center;
+          font-family: "Readex"; font-weight: 300; font-size: 26px; color: rgba(247,241,227,.7); }
+  #foot b { font-family: "Kufi"; font-weight: 400; font-size: 40px; color: var(--gold); }
+  #ticks { position: absolute; left: 110px; right: 110px; top: 170px; display: flex; gap: 12px; }
+  #ticks i { flex: 1; height: 6px; border-radius: 6px; background: rgba(247,241,227,.15); overflow: hidden; position: relative; }
+  #ticks i u { position: absolute; right: 0; top: 0; bottom: 0; background: var(--gold); }
+</style>
+</head>
+<body>
+<div id="card">
+  <img id="bgimg" alt="">
+  <svg id="grid" class="layer" style="width:100%;height:100%"><defs><pattern id="g8" width="120" height="120" patternUnits="userSpaceOnUse">
+    <g fill="none" stroke="#e9c46a" stroke-width="1.2" transform="translate(60 60)"><rect x="-28" y="-28" width="56" height="56"/><rect x="-28" y="-28" width="56" height="56" transform="rotate(45)"/></g>
+  </pattern></defs><rect width="100%" height="100%" fill="url(#g8)"/></svg>
+  <div id="glow" class="layer"></div>
+  <svg id="geo" viewBox="-300 -300 600 600"></svg>
+  <div id="ticks"></div>
+  <div id="stage">
+    <div class="scene" id="s-hook"><div class="center">
+      <span class="tag" id="hookKick"></span>
+      <div class="slam" id="hookBig"></div>
+      <div id="hookMid"></div>
+    </div></div>
+    <div class="scene" id="s-hadith"><div class="center">
+      <span class="tag" id="hPill"></span>
+      <div class="slam" id="now"></div>
+      <div id="trail"></div>
+      <div id="src"></div>
+    </div></div>
+    <div class="scene" id="s-cta"><div class="center">
+      <span class="tag" id="ctaKick"></span>
+      <div class="slam" id="ctaSay"></div>
+      <div id="ctaLine"></div>
+    </div></div>
+  </div>
+  <div id="foot"><span dir="ltr">@baqiiyaat</span><b>باقيات</b></div>
+</div>
+<script src="motion-common.js"></script>
+<script>
+let geoEls = [], hookWords = [], beats = [];
+function star(n, r1, r2, rot = 0) { // n-pointed star polygon
+  const p = []; for (let i = 0; i < n * 2; i++) { const a = rot + i * Math.PI / n, r = i % 2 ? r2 : r1; p.push(`${(Math.sin(a) * r).toFixed(1)},${(-Math.cos(a) * r).toFixed(1)}`); }
+  return `<polygon points="${p.join(' ')}"/>`;
+}
+window.TPL = {
+  setup(spec) {
+    const g = $('geo');
+    g.innerHTML = [star(8, 270, 205), star(8, 270, 205, Math.PI / 8), '<circle r="280"/>', '<circle r="292" stroke-dasharray="3 9"/>',
+      star(8, 150, 112), star(8, 150, 112, Math.PI / 8), '<circle r="98"/>', star(16, 60, 45)].join('');
+    geoEls = [...g.children].map((e, i) => { const L = e.getTotalLength ? e.getTotalLength() : 1800; e.style.strokeDasharray = L; e.style.strokeWidth = i < 4 ? 1.6 : 1.2; return { e, L, i }; });
+    $('ticks').innerHTML = spec.scenes.map(() => '<i><u></u></i>').join('');
+    for (const sc of spec.scenes) {
+      if (sc.type === 'hook') { $('hookKick').textContent = sc.kicker; $('hookBig').textContent = sc.big;
+        $('hookMid').innerHTML = sc.mid.split('<br>').map(l => l.replace(/([^\s<>]+)(?![^<]*>)/g, '<span class="w">$1</span>')).join('<br>'); }
+      if (sc.type === 'hadith') { $('hPill').textContent = sc.pill; $('trail').innerHTML = wordsHtml(sc.text, '«', '»'); $('src').textContent = sc.source;
+        sc.words.forEach(w => beats.push(sc.start + w.t)); }
+      if (sc.type === 'cta') { $('ctaKick').textContent = sc.kicker;
+        $('ctaSay').innerHTML = sc.say.split('، ').map((l, i, a) => `<span class="ln">${l}${i < a.length - 1 ? '،' : ''}</span>`).join('');
+        $('ctaLine').innerHTML = sc.line; }
+    }
+  },
+  frame(t, ctx) {
+    // geometry draws itself, turns slowly and pulses on every spoken word
+    const beat = beats.reduce((m, b) => (t >= b && t - b < .35 ? Math.max(m, 1 - (t - b) / .35) : m), 0);
+    geoEls.forEach(({ e, L, i }) => { e.style.strokeDashoffset = L * (1 - ease((t - i * .18) / 2.2)); e.style.opacity = .55; });
+    $('geo').style.transform = `rotate(${t * 4}deg) scale(${1 + beat * .035})`;
+    $('glow').style.opacity = .7 + beat * .5;
+    $('bgimg').style.transform = `scale(${1.05 + t * .004})`;
+    const ticks = [...$('ticks').children];
+    let shake = 0;
+
+    ctx.scenes.forEach(({ sc, lt, on, out, k }, si) => {
+      ticks[si].firstChild.style.width = (100 * clamp(lt / (sc.end - sc.start))) + '%';
+      const el = $('s-' + sc.type); el.style.display = on ? 'block' : 'none'; if (!on) return;
+      el.style.opacity = out; el.style.transform = out < 1 ? `scale(${1 + (1 - out) * .12})` : '';
+      const slam = (e, a0, s0 = 3, d = .45) => { const a = ease((lt - a0) / d); e.style.opacity = clamp((lt - a0) / .12);
+        e.style.transform = `scale(${s0 - (s0 - 1) * a})`; e.style.filter = a < 1 ? `blur(${(1 - a) * 12}px)` : '';
+        if (lt >= a0 + d * .8 && lt < a0 + d * .8 + .35) shake = Math.max(shake, 1 - (lt - a0 - d * .8) / .35); };
+      const pop = (e, a0) => { const a = back((lt - a0) / .45); e.style.opacity = clamp((lt - a0) / .15); e.style.transform = `translateY(${(1 - a) * 50}px) scale(${.6 + .4 * a})`; };
+
+      if (sc.type === 'hook') { pop($('hookKick'), 0); slam($('hookBig'), .3);
+        [...$('hookMid').querySelectorAll('.w')].forEach((w, i) => pop(w, 1.1 + i * .16)); }
+
+      if (sc.type === 'hadith') {
+        pop($('hPill'), 0);
+        const ws = sc.text.split(' '), kk = Math.max(0, k), now = $('now');
+        const word = ws[kk].replace(/[،:؛.]/g, '');
+        if (now.dataset.k !== String(k)) { now.dataset.k = k; now.textContent = k < 0 ? '' : word; }
+        if (k >= 0) { const wt = sc.words[k].t; const a = back((lt - wt + .02) / .3, 2.2);
+          now.style.opacity = clamp((lt - wt + .02) / .08); now.style.transform = `scale(${.4 + .6 * a}) rotate(${(1 - a) * (k % 2 ? 6 : -6)}deg)`;
+          // shrink a long word so it stays on one line
+          now.style.fontSize = Math.min(190, 1500 / Math.max(3, word.length)) + 'px'; }
+        [...$('trail').querySelectorAll('.w')].forEach((w, i) => { w.style.opacity = i <= k ? 1 : .16; w.style.color = i === k ? 'var(--gold)' : ''; });
+        $('trail').style.opacity = win(lt, .2, .8);
+        const last = sc.words[ws.length - 1]; $('src').style.opacity = last ? win(lt, last.t + .5, last.t + 1.1) : 0;
+      }
+
+      if (sc.type === 'cta') { pop($('ctaKick'), 0);
+        [...$('ctaSay').querySelectorAll('.ln')].forEach((l, i) => slam(l, .35 + i * .7, 2.4));
+        pop($('ctaLine'), 2.1); }
+    });
+    const r = rnd(Math.floor(t * 30) + 3); $('stage').style.transform = shake ? `translate(${(r() - .5) * 24 * shake}px, ${(r() - .5) * 24 * shake}px)` : '';
+  }
+};
+</script>
+</body>
+</html>

@@ -25,9 +25,12 @@ function tts(text, voice, out) {
 }
 
 async function main() {
-  const specFile = process.argv[2], spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
-  const outDir = process.argv[3] || path.join(__dirname, 'out', 'motion'); fs.mkdirSync(outDir, { recursive: true });
-  const work = path.join(__dirname, 'cache', 'motion', spec.id); fs.mkdirSync(work, { recursive: true });
+  const argv = process.argv.slice(2), opt = k => { const i = argv.indexOf('--' + k); return i >= 0 ? argv.splice(i, 2)[1] : null; };
+  const template = opt('template'), voice = opt('voice'), id = opt('id'), stills = opt('stills'), bg = opt('bg');
+  const specFile = argv[0], spec = JSON.parse(fs.readFileSync(specFile, 'utf8'));
+  if (template) spec.template = template; if (voice) spec.voice = voice; if (id) spec.id = id; if (bg) spec.bg = +bg;
+  const outDir = argv[1] || path.join(__dirname, 'out', 'motion'); fs.mkdirSync(outDir, { recursive: true });
+  const work = path.join(__dirname, 'cache', 'motion', path.basename(specFile, '.json')); fs.mkdirSync(work, { recursive: true });
 
   // 1) voice every part, lay the scenes out on a timeline
   let t = 0; const parts = [];
@@ -63,10 +66,19 @@ async function main() {
   // 3) frames
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-  await page.goto('file://' + path.join(__dirname, 'motion.html'));
+  await page.goto('file://' + path.join(__dirname, spec.template || 'motion.html'));
   const bgf = BG.frames(spec.bg, 1080, 1920);
   await page.evaluate(s => window.setBg(s), bgf.at(0) ? 'file://' + bgf.at(0) : null);
   await page.evaluate(s => window.setup(s), { theme: spec.theme, topic: spec.topic, total: T, scenes: spec.scenes });
+  if (stills) {   // quick look: a few frames as one contact sheet instead of the video
+    const ts = stills.split(',').map(Number), files = [];
+    for (const x of ts) { const src = bgf.at(x); await page.evaluate(([s, x]) => window.setBg(s).then(() => window.setT(x)), [src ? 'file://' + src : null, x]);
+      const f = path.join(work, `still-${x}.jpg`); await page.screenshot({ path: f, type: 'jpeg', quality: 85 }); files.push(f); }
+    const sheet = path.join(outDir, `${spec.id}-sheet.jpg`);
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...files.flatMap(f => ['-i', f]), '-filter_complex',
+      files.map((_, i) => `[${i}]scale=300:-1[s${i}]`).join(';') + ';' + files.map((_, i) => `[s${i}]`).join('') + `hstack=${files.length}`, sheet]);
+    await browser.close(); console.log(sheet); return;
+  }
   const out = path.join(outDir, `${spec.id}.mp4`);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-i', a,
     '-map', '0:v', '-map', '1:a', '-t', T.toFixed(2), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'medium', '-crf', '19',

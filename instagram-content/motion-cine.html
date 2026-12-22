@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<!-- A) cinematic typography: full-screen footage, no cards, calligraphy titles with light and blur -->
+<style>
+  @font-face { font-family: "Ruqaa"; src: url(fonts/ArefRuqaa-Bold.ttf); }
+  @font-face { font-family: "Amiri"; src: url(fonts/Amiri-Bold.ttf); }
+  @font-face { font-family: "Readex"; src: url(fonts/ReadexPro-Light.ttf); font-weight: 300; }
+  @font-face { font-family: "Readex"; src: url(fonts/ReadexPro-Medium.ttf); font-weight: 500; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #000; overflow: hidden; }
+  #card { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #05070d; --gold: #f1d08f; --gold2: #b8873e; }
+  #bgimg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 45%; }
+  .layer { position: absolute; inset: 0; pointer-events: none; }
+  #grade { background: radial-gradient(120% 70% at 50% 45%, rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 70%, rgba(0,0,0,.85) 100%),
+                       linear-gradient(180deg, rgba(5,8,20,.35), rgba(5,8,20,.1) 40%, rgba(5,8,20,.55)); }
+  #flare { background: radial-gradient(40% 18% at var(--fx, 50%) 46%, rgba(255,220,150,.35), rgba(255,220,150,0) 70%); mix-blend-mode: screen; }
+  .bar { position: absolute; left: 0; right: 0; height: 0; background: #000; }
+  #barT { top: 0; } #barB { bottom: 0; }
+  #dust .p { position: absolute; border-radius: 50%; background: #fff3d6; }
+
+  .scene { position: absolute; inset: 0; display: none; }
+  .mid { position: absolute; left: 70px; right: 70px; top: 50%; transform: translateY(-50%); text-align: center; }
+  .gold, .g { background: linear-gradient(180deg, #fff4d6 0%, var(--gold) 45%, var(--gold2) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+          filter: drop-shadow(0 8px 30px rgba(0,0,0,.7)); }
+  .kick { font-family: "Readex"; font-weight: 300; font-size: 34px; letter-spacing: 6px; color: rgba(255,240,215,.85); }
+  .kick::before, .kick::after { content: ""; display: inline-block; width: 70px; height: 1.5px; background: var(--gold); vertical-align: middle; margin: 0 22px; opacity: .8; }
+  #hookBig { font-family: "Ruqaa"; font-size: 250px; line-height: 1.3; margin-top: 10px; }
+  #hookMid { font-family: "Amiri"; font-size: 60px; line-height: 1.6; color: #fff6e6; text-shadow: 0 4px 24px rgba(0,0,0,.8); margin-top: 10px; }
+  #hookMid em { font-style: normal; color: var(--gold); }
+
+  #hPill { font-family: "Readex"; font-weight: 500; font-size: 32px; color: rgba(255,240,215,.9); letter-spacing: 2px; }
+  #phrase { font-family: "Ruqaa"; font-size: 118px; line-height: 1.45; margin-top: 40px; min-height: 360px; }
+  #phrase .w { display: inline-block; white-space: pre; margin: 0 .1em; }
+  #hFull { position: absolute; left: 110px; right: 110px; bottom: 360px; text-align: center; font-family: "Amiri"; font-size: 40px; line-height: 1.8; color: rgba(255,246,230,.9); text-shadow: 0 2px 12px #000; }
+  #hFull .w { display: inline-block; white-space: pre; }
+  #hSrc { font-family: "Readex"; font-weight: 300; font-size: 28px; color: var(--gold); margin-top: 14px; letter-spacing: 1px; }
+
+  #ctaKick { }
+  #ctaSay { font-family: "Ruqaa"; font-size: 130px; line-height: 1.5; margin-top: 30px; }
+  #ctaSay .w { display: inline-block; white-space: pre; }
+  #ctaLine { font-family: "Readex"; font-weight: 300; font-size: 36px; color: #fff6e6; margin-top: 50px; text-shadow: 0 2px 12px #000; }
+
+  #sig { position: absolute; left: 0; right: 0; bottom: 250px; text-align: center; font-family: "Readex"; font-weight: 300; font-size: 26px; color: rgba(255,240,215,.75); letter-spacing: 3px; }
+  #sig b { font-family: "Ruqaa"; font-weight: 400; font-size: 44px; color: var(--gold); letter-spacing: 0; margin-left: 16px; vertical-align: -4px; }
+</style>
+</head>
+<body>
+<div id="card">
+  <img id="bgimg" alt="">
+  <div id="grade" class="layer"></div>
+  <div id="flare" class="layer"></div>
+  <div id="dust" class="layer"></div>
+
+  <div class="scene" id="s-hook"><div class="mid">
+    <div class="kick" id="hookKick"></div>
+    <div class="gold" id="hookBig"></div>
+    <div id="hookMid"></div>
+  </div></div>
+
+  <div class="scene" id="s-hadith">
+    <div class="mid" style="top:42%">
+      <div id="hPill"></div>
+      <div id="phrase"></div>
+    </div>
+    <div id="hFull"><div id="hFullText"></div><div id="hSrc"></div></div>
+  </div>
+
+  <div class="scene" id="s-cta"><div class="mid">
+    <div class="kick" id="ctaKick"></div>
+    <div id="ctaSay"></div>
+    <div id="ctaLine"></div>
+  </div></div>
+
+  <div id="sig"><b>باقيات</b> <span dir="ltr" style="unicode-bidi:isolate">@baqiiyaat</span></div>
+  <div class="bar" id="barT"></div><div class="bar" id="barB"></div>
+</div>
+<script src="motion-common.js"></script>
+<script>
+let dust = [];
+window.TPL = {
+  setup(spec) {
+    for (const sc of spec.scenes) {
+      if (sc.type === 'hook') { $('hookKick').textContent = sc.kicker; $('hookBig').textContent = sc.big; $('hookMid').innerHTML = sc.mid; }
+      if (sc.type === 'hadith') { $('hPill').textContent = sc.pill; $('hFullText').innerHTML = wordsHtml(sc.text, '«', '»'); $('hSrc').textContent = sc.source; }
+      if (sc.type === 'cta') { $('ctaKick').textContent = sc.kicker; $('ctaSay').innerHTML = wordsHtml(sc.say).replace(/class="w"/g, 'class="w g"'); $('ctaLine').innerHTML = sc.line; }
+    }
+    const r = rnd(31), d = $('dust');
+    for (let i = 0; i < 70; i++) { const e = document.createElement('div'); e.className = 'p'; const s = 1.5 + r() * 4.5;
+      Object.assign(e.style, { width: s + 'px', height: s + 'px', filter: s > 4 ? 'blur(1.5px)' : '' }); d.appendChild(e);
+      dust.push({ e, x: r() * 1080, y: r() * 1920, vx: -6 + r() * 12, vy: -8 - r() * 16, ph: r() * 6.28 }); }
+  },
+  frame(t, ctx) {
+    // slow push-in, letterbox in/out, drifting dust and a moving light
+    $('bgimg').style.transform = `scale(${1.08 + t * 0.006}) translate(${Math.sin(t * .05) * 20}px, ${-t * 1.2}px)`;
+    const lb = 110 * (1 - win(t, 0, 1.2)) + 0;
+    $('barT').style.height = $('barB').style.height = lb + 'px';
+    $('flare').style.setProperty('--fx', `${50 + Math.sin(t * .4) * 30}%`); $('flare').style.opacity = .6 + .4 * Math.sin(t * .7);
+    dust.forEach(p => { const x = ((p.x + t * p.vx) % 1080 + 1080) % 1080, y = ((p.y + t * p.vy) % 1920 + 1920) % 1920;
+      p.e.style.transform = `translate(${x}px, ${y}px)`; p.e.style.opacity = .25 + .45 * (.5 + .5 * Math.sin(t * 1.3 + p.ph)); });
+    $('sig').style.opacity = win(t, .6, 1.6) * .9;
+
+    for (const { sc, lt, on, out, k } of ctx.scenes) {
+      const el = $('s-' + sc.type); el.style.display = on ? 'block' : 'none'; if (!on) continue;
+      el.style.opacity = out; el.style.filter = out < 1 ? `blur(${(1 - out) * 18}px)` : '';
+      // a cinematic reveal: from blurred and large to sharp
+      const reveal = (e, a0, d = 1.1, s0 = 1.25) => { const a = ease((lt - a0) / d);
+        e.style.opacity = clamp((lt - a0) / (d * .6)); e.style.transform = `scale(${s0 - (s0 - 1) * a})`; e.style.filter = a < 1 ? `blur(${(1 - a) * 22}px)` : ''; };
+
+      if (sc.type === 'hook') { reveal($('hookKick'), 0, .8, 1.1); reveal($('hookBig'), .25, 1.4, 1.5); reveal($('hookMid'), 1.2, 1, 1.08); }
+
+      if (sc.type === 'hadith') {
+        reveal($('hPill'), 0, .8, 1.1);
+        const ph = sc.phrases, pi = Math.max(0, ph.findIndex(p => k <= p.to)), P = ph[pi < 0 ? ph.length - 1 : pi];
+        const ws = sc.text.split(' ');
+        if ($('phrase').dataset.i !== String(pi)) { $('phrase').dataset.i = pi; $('phrase').innerHTML = ws.slice(P.from, P.to + 1).map(w => `<span class="w g">${w}</span>`).join(' '); }
+        const p0 = sc.words[P.from] ? sc.words[P.from].t - 0.15 : 0;
+        [...$('phrase').querySelectorAll('.w')].forEach((w, j) => { const i = P.from + j, wt = sc.words[i] ? sc.words[i].t - 0.1 : p0;
+          const a = ease((lt - wt) / .55); w.style.opacity = clamp((lt - wt) / .3); w.style.transform = `translateY(${(1 - a) * 40}px) scale(${1.25 - .25 * a})`;
+          w.style.filter = a < 1 ? `blur(${(1 - a) * 14}px)` : ''; });
+        // the whole hadith underneath, lit as it is read
+        [...$('hFullText').querySelectorAll('.w')].forEach((w, i) => { w.style.opacity = i <= k ? 1 : .35; w.style.color = i === k ? 'var(--gold)' : ''; });
+        $('hFull').style.opacity = win(lt, .4, 1.2);
+        const last = sc.words[ws.length - 1]; $('hSrc').style.opacity = last ? win(lt, last.t + .4, last.t + 1.1) : 0;
+      }
+
+      if (sc.type === 'cta') {
+        reveal($('ctaKick'), 0, .8, 1.1);
+        [...$('ctaSay').querySelectorAll('.w')].forEach((w, i) => { const a = ease((lt - .3 - i * .22) / .9);
+          w.style.opacity = clamp((lt - .3 - i * .22) / .5); w.style.transform = `scale(${1.3 - .3 * a})`; w.style.filter = a < 1 ? `blur(${(1 - a) * 16}px)` : ''; });
+        reveal($('ctaLine'), 1.8, .9, 1.05);
+      }
+    }
+  }
+};
+</script>
+</body>
+</html>
