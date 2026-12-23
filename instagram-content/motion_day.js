@@ -23,7 +23,9 @@ if (a.length !== b.length || a.some((w, i) => w !== b[i].replace(/[إأآ]/g, '�
 // the free narrator voices chosen by the user, one per day in turn
 // (Microsoft Edge); with MOTION_VOICE=gemini, Google's Gemini voices (needs the AI Studio key saved as a
 // network secret for generativelanguage.googleapis.com)
-const VOICES = process.env.MOTION_VOICE === 'gemini' ? ['gemini:Charon', 'gemini:Orus', 'gemini:Algenib']
+// MOTION_VOICE=el:<voiceId> uses one ElevenLabs voice (its parts are recorded through the connector first)
+const MV = process.env.MOTION_VOICE || '';
+const VOICES = MV.startsWith('el:') ? [MV] : MV === 'gemini' ? ['gemini:Charon', 'gemini:Orus', 'gemini:Algenib']
   : ['ar-SA-HamedNeural', 'ar-AE-HamdanNeural', 'ar-SY-LaithNeural'];
 const spec = {
   id: 'motion', template: 'motion-glass.html', theme: 'dhuhr', bg: day.bg, voice: VOICES[idx % VOICES.length], topic: day.topic,
