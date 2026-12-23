@@ -3,14 +3,13 @@
 Runs once a day (early morning, Cairo time) until 2026-12-31. The series started
 2026-11-05; Nov 5–6 were built by hand.
 
-Instagram gets 5 Stories + **2 Reels a day**, TikTok **3 posts a day** (Youssef's engagement plan, 2026-12-14:
-posting ~11 a day left most posts with almost no reach; on TikTok weekly views fell 47%).
+Instagram and TikTok get **the same posts at the same times, 3 a day** (4 once the motion video runs).
+No Instagram Stories. (Youssef, 2026-12-14 and 2026-12-23: more posts a day were lowering reach.)
 
 | time (Cairo) | Instagram | TikTok |
 |---|---|---|
-| after each of the 5 prayers | dua / dhikr Story | — |
 | 12:30 (Friday 13:30) | hadith of the day Reel | hadith of the day |
-| 17:00 | — | verse of the day (even days) or Quranic dua (odd days): the sunset / 20:00 video |
+| 17:00 | the same video as TikTok, as a Reel | verse of the day (even days) or Quranic dua (odd days): the sunset / 20:00 video |
 | 21:00 | recitation Reel (`*-reel2.mp4`, full) | recitation: the same Reel cut to 10–15 s (`*-reel2-tiktok.mp4`) |
 
 TikTok videos are 10–15 s; recitation audio and the ayah text start on the first frame (no silent or slow intro).
@@ -31,8 +30,8 @@ Never delete anything already published.
    (Rawi, calm Fusha narrator), `generations_count` 1. You may add tashkeel to the hadith words for pronunciation, but never change them.
    Poll `creative_get_flow_run_status`, then `curl` the `content_url` to `cache/voiceover/$D.mp3`.
    If it fails (credits, network), skip it: the hadith post falls back to a Quran recitation.
-4. **Build.** `cd instagram-content && npm install --silent && node build_day.js $D --only reel2,hadith,sunset,evening,dua-fajr,dua-dhuhr,dua-asr,dua-maghrib,dua-isha`
-   (only the posts still published; reel1 and sunrise are no longer posted).
+4. **Build.** `cd instagram-content && npm install --silent && node build_day.js $D --only reel2,hadith,sunset,evening`
+   (only the posts still published; the dua Stories, reel1 and sunrise are no longer posted).
    Exit code 4 means the series has not started yet, exit code 3 means it is over (after 2026-12-31): report that and stop.
    Note in the report any line saying `audio unavailable` (the Reel was rendered silent,
    usually because `everyayah.com` is not in the environment's allowed network domains).
@@ -61,16 +60,12 @@ Never delete anything already published.
    and one asset `{video:{url}}`. Four posts always fit in Buffer's 10-post limit, so no `send_later` is needed for TikTok.
    Skip a post already scheduled on Buffer at that time.
 6c. **Instagram on Buffer.** `node instagram_entries.js $D <sha>` prints the day's Instagram posts still in the future
-   (5 dua Stories and 3 Reels: 12:30 hadith, 19:00 motion video, 21:00 recitation). For each, Buffer `create_post` on the Instagram channel `6b205295b77058c040c32105`
-   (@baqiiyaat, business), `schedulingType: automatic`, `mode: customScheduled`, `dueAt` as printed, and:
-   - story: `metadata:{instagram:{type:'story', shouldShareToFeed:false}}`, no text,
-     asset `{image:{url, metadata:{altText:'دعاء بعد الصلاة'}}}`;
-   - reel: `metadata:{instagram:{type:'reel', shouldShareToFeed:true}}`, `text` unchanged, asset `{video:{url}}`.
-   Buffer's free plan holds at most 10 scheduled posts per channel: first check `list_posts` (status scheduled), schedule only
-   as many as fit, earliest first, and for the rest call `send_later` at 08:00 Cairo time asking to schedule the remaining
-   Instagram posts of $D on Buffer (by id).
+   (the same as TikTok, all Reels: 12:30 hadith, 17:00 verse or dua, 19:00 motion video, 21:00 recitation). For each, Buffer `create_post` on the Instagram channel `6b205295b77058c040c32105`
+   (@baqiiyaat, business), `schedulingType: automatic`, `mode: customScheduled`, `dueAt` as printed,
+   `metadata:{instagram:{type:'reel', shouldShareToFeed:true}}`, `text` unchanged, asset `{video:{url}}`.
+   Four posts always fit in Buffer's 10-post limit. Skip a post already scheduled on Buffer at that time.
    Create posts one at a time; after a worker restart check `list_posts` before continuing, so nothing is duplicated.
-7. **Report.** One short message in Egyptian Arabic: the times of the posts and stories, the ayah of each Reel,
+7. **Report.** One short message in Egyptian Arabic: the times of the posts, the ayah of each Reel,
    whether the recitation audio was included, how many TikTok and Instagram posts went to Buffer, and any post that failed
    (check Buffer `list_posts` with status error/sent for the previous day).
 
