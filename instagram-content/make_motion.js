@@ -60,7 +60,7 @@ async function main() {
   if (hd && hd.words.length !== hd.text.split(' ').length) console.warn(`word sync: ${hd.words.length} spoken vs ${hd.text.split(' ').length} shown`);
 
   // 2) audio: voice parts + soft brown-noise ambience + a gentle whoosh on each scene change
-  const a = path.join(work, 'mix.m4a');
+  const a = path.join(work, `mix-${spec.voice.replace(':', '_')}.m4a`);
   const inputs = [], filt = [];
   parts.forEach((p, i) => { inputs.push('-i', p.f); filt.push(`[${i}:a]aresample=44100,adelay=${Math.round(p.at * 1000)}:all=1[v${i}]`); });
   const n = parts.length;
