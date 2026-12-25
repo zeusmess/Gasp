@@ -21,10 +21,13 @@ Never delete anything already published.
 1. **Repo.** Work in `/home/user/Gasp` on branch `claude/instagram-post-scheduling-lh0001`.
    If the repo is not there, attach `zeusmess/Gasp` with push access and clone that branch.
    Then `git pull origin claude/instagram-post-scheduling-lh0001`.
-2. **Date.** `D=$(TZ=Africa/Cairo date +%F)`.
-   If `instagram-content/out/$D/posts.json` exists with `"version": 2` and those posts are
-   already scheduled in Metricool (check `getScheduledPosts` for brand 7891780 on that date),
-   stop: the day is done.
+2. **Dates.** Each run covers two days: today `D=$(TZ=Africa/Cairo date +%F)` and tomorrow
+   `D=$(TZ=Africa/Cairo date -d tomorrow +%F)`, so Buffer's queue never runs empty overnight
+   (Buffer e-mails the user when it does). Run steps 3–6c once per day, today first.
+   A day is done when `instagram-content/out/$D/` is already committed and its posts are already scheduled on Buffer
+   (`list_posts` for both channels with `dueAt` on that date): skip it, do not rebuild it.
+   If `out/$D/` exists but some posts are missing on Buffer, skip steps 3–4 and only schedule the missing ones.
+   Two days of 4 posts is 8 per channel, within Buffer's 10-post limit.
 3. **Voice-over.** `node build_day.js $D --voiceover-text` prints the narrator's script for today's hadith.
    Generate it with ElevenLabs `creative_generate_speech`: model `eleven_multilingual_v2`, voice `F2jHHIMyJTh1pdwoLzNQ`
    (Rawi, calm Fusha narrator), `generations_count` 1. You may add tashkeel to the hadith words for pronunciation, but never change them.
